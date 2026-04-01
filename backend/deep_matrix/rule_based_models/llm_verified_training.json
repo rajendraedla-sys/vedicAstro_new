@@ -1,0 +1,195 @@
+{
+  "results": {
+    "marriage": {
+      "cv_r2": 0.6252479329437863,
+      "test_r2": 0.6253577932281764,
+      "n_rules": 30,
+      "top_features": [
+        [
+          "7th lord_in_house_8",
+          0.059426811202623435
+        ],
+        [
+          "7th lord_in_house_6",
+          0.05928870084730665
+        ],
+        [
+          "Moon_in_house_7",
+          0.05577040743719693
+        ],
+        [
+          "Rahu_in_house_7",
+          0.040392104491974404
+        ],
+        [
+          "5th lord_in_house_12",
+          0.03847307813153643
+        ]
+      ]
+    },
+    "career": {
+      "cv_r2": 0.7399871045514527,
+      "test_r2": 0.7723013142103152,
+      "n_rules": 23,
+      "top_features": [
+        [
+          "5th lord_in_house_2",
+          0.08881866515639537
+        ],
+        [
+          "aspect_benefic_to_lOth lord",
+          0.07278598201577471
+        ],
+        [
+          "lOth lord_in_house_10",
+          0.062117605124648125
+        ],
+        [
+          "9th lord_in_house_fall or combustion",
+          0.060723738582479675
+        ],
+        [
+          "10th lord_in_house_bereft of strength",
+          0.04844868346044937
+        ]
+      ]
+    },
+    "wealth": {
+      "cv_r2": 0.6683869282736172,
+      "test_r2": 0.6874280891991082,
+      "n_rules": 28,
+      "top_features": [
+        [
+          "Jupiter_in_house_2",
+          0.0851110265605661
+        ],
+        [
+          "11th lord_in_house_2",
+          0.06382643706565497
+        ],
+        [
+          "2nd lord_in_house_11",
+          0.05495790688620017
+        ],
+        [
+          "Mars_in_house_2",
+          0.04533731696798179
+        ],
+        [
+          "Chapa_in_house_10",
+          0.042650421615950916
+        ]
+      ]
+    },
+    "health": {
+      "cv_r2": 0.8370909422941768,
+      "test_r2": 0.8681017851104995,
+      "n_rules": 13,
+      "top_features": [
+        [
+          "6th lord_in_house_8",
+          0.18735126325077964
+        ],
+        [
+          "6th lord_in_house_6",
+          0.08195368949210437
+        ],
+        [
+          "Mercury_in_house_2",
+          0.08192316062368869
+        ],
+        [
+          "Saturn_in_house_1",
+          0.0790087285517462
+        ],
+        [
+          "Pranapada_in_house_8",
+          0.07573861814505713
+        ]
+      ]
+    },
+    "spiritual": {
+      "cv_r2": 0.9306060040173924,
+      "test_r2": 0.9157483462032971,
+      "n_rules": 4,
+      "top_features": [
+        [
+          "yoga_unknown",
+          0.31769571564767146
+        ],
+        [
+          "Jupiter_dignity_exalted",
+          0.2485418386929741
+        ],
+        [
+          "Dhwaja_in_house_9",
+          0.2227355714677337
+        ],
+        [
+          "9th lord_in_house_11",
+          0.19522844487390467
+        ],
+        [
+          "Saturn_in_house_angle",
+          0.0010643487539278144
+        ]
+      ]
+    },
+    "longevity": {
+      "cv_r2": 0.7846925745995597,
+      "test_r2": 0.8000086855935813,
+      "n_rules": 14,
+      "top_features": [
+        [
+          "8th lord_in_house_8",
+          0.1588813565536144
+        ],
+        [
+          "Jupiter_in_house_11",
+          0.0796399079232513
+        ],
+        [
+          "8th lord_in_house_angle",
+          0.07652113184262221
+        ],
+        [
+          "Jupiter_in_house_10",
+          0.07108822978810274
+        ],
+        [
+          "conjunction_unknown_unknown",
+          0.06293123315742122
+        ]
+      ]
+    },
+    "family": {
+      "cv_r2": 0.8133275428355538,
+      "test_r2": 0.8257184086428494,
+      "n_rules": 16,
+      "top_features": [
+        [
+          "5th lord_in_house_5",
+          0.05359432658898459
+        ],
+        [
+          "Sun_in_house_3",
+          0.051381517416903146
+        ],
+        [
+          "5th lord_in_house_12",
+          0.05074248539473024
+        ],
+        [
+          "female_planet_in_house_3",
+          0.05031706908057237
+        ],
+        [
+          "ascendant_lord_in_house_9",
+          0.04900899455147357
+        ]
+      ]
+    }
+  },
+  "total_rules": 209,
+  "training_samples": 5000
+}

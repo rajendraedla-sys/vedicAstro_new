@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vedic Astrology Report — Aquarius Lagna · Born 26 November 2001</title>
+<style>
+  :root {
+    --bg:#ffffff;--bg2:#f7f6f2;--bg3:#f1efe8;
+    --border:rgba(0,0,0,0.12);--border2:rgba(0,0,0,0.22);
+    --text:#1a1a18;--text2:#5f5e5a;--text3:#888780;
+    --radius-md:8px;--radius-lg:12px;
+  }
+  @media(prefers-color-scheme:dark){
+    :root{--bg:#1c1c1a;--bg2:#242422;--bg3:#2c2c2a;
+    --border:rgba(255,255,255,0.12);--border2:rgba(255,255,255,0.22);
+    --text:#e8e6de;--text2:#b4b2a9;--text3:#888780;}
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;background:var(--bg3);color:var(--text);line-height:1.6}
+  .page{max-width:760px;margin:0 auto;padding:2rem 1rem 4rem}
+
+  .rhdr{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;margin-bottom:1.25rem}
+  .rhdr h1{font-size:20px;font-weight:500;margin-bottom:4px}
+  .rhdr p{font-size:13px;color:var(--text2);margin-bottom:1rem}
+  .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .metric{background:var(--bg2);border-radius:var(--radius-md);padding:10px 12px;text-align:center}
+  .mv{font-size:15px;font-weight:500}.ml{font-size:10px;color:var(--text2);margin-top:3px;line-height:1.4}
+
+  .soul-banner{background:var(--bg);border:2px solid #1D9E75;border-radius:var(--radius-lg);padding:1rem 1.25rem;margin-bottom:1.25rem}
+  .soul-title{font-size:13px;font-weight:500;color:#0F6E56;margin-bottom:6px}
+  .soul-text{font-size:12px;color:var(--text2);line-height:1.65}
+  @media(prefers-color-scheme:dark){.soul-banner{border-color:#0F6E56}.soul-title{color:#5DCAA5}}
+
+  .tab-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem}
+  .tab{padding:6px 15px;border-radius:20px;border:0.5px solid var(--border2);font-size:12px;cursor:pointer;color:var(--text2);background:transparent;transition:all .15s}
+  .tab.on{background:#E6F1FB;border-color:#B5D4F4;color:#0C447C;font-weight:500}
+  @media(prefers-color-scheme:dark){.tab.on{background:#042C53;border-color:#185FA5;color:#85B7EB}}
+  .panel{display:none}.panel.on{display:block}
+
+  .era{padding:8px 14px;border-radius:var(--radius-md);margin-bottom:8px;border:0.5px solid transparent}
+  .era-ketu{background:#F1EFE8;border-color:#D3D1C7}
+  .era-venus{background:#E1F5EE;border-color:#9FE1CB}
+  .era-title{font-size:12px;font-weight:500}.era-sub{font-size:11px;margin-top:1px;opacity:.8}
+  .era-ketu .era-title,.era-ketu .era-sub{color:#5F5E5A}
+  .era-venus .era-title,.era-venus .era-sub{color:#085041}
+  @media(prefers-color-scheme:dark){
+    .era-ketu{background:#2C2C2A;border-color:#5F5E5A}.era-ketu .era-title,.era-ketu .era-sub{color:#B4B2A9}
+    .era-venus{background:#04342C;border-color:#0F6E56}.era-venus .era-title,.era-venus .era-sub{color:#5DCAA5}
+  }
+
+  .card{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius-lg);margin-bottom:8px;overflow:hidden;cursor:pointer;transition:border-color .15s}
+  .card:hover{border-color:var(--border2)}
+  .card.now{border-color:#0F6E56;border-width:1.5px}
+  .card.peak-card{border-color:#BA7517}
+  .card.warn-card{border-color:#E24B4A}
+  .card-head{padding:12px 14px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .card-left{flex:1}
+  .card-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:4px;display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+  .card-meta{font-size:11px;color:var(--text2)}
+  .card-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0}
+  .stars{font-size:13px;letter-spacing:1px}
+  .s5{color:#0F6E56}.s4{color:#185FA5}.s3{color:#BA7517}.s2{color:#993C1D}.s1{color:#A32D2D}
+  .chev{font-size:10px;color:var(--text3);transition:transform .2s;display:inline-block}
+  .card.open .chev{transform:rotate(180deg)}
+
+  .badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:500;line-height:1.4}
+  .b-now{background:#E1F5EE;color:#085041}
+  .b-past{background:var(--bg2);color:var(--text3)}
+  .b-peak{background:#FAEEDA;color:#633806}
+  .b-warn{background:#FCEBEB;color:#A32D2D}
+  .b-fut{background:#E6F1FB;color:#185FA5}
+  .b-yoga{background:#EEEDFE;color:#3C3489}
+  .b-soul{background:#E1F5EE;color:#085041}
+  @media(prefers-color-scheme:dark){
+    .b-now{background:#04342C;color:#5DCAA5}.b-past{background:#2C2C2A;color:#888780}
+    .b-peak{background:#412402;color:#FAC775}.b-warn{background:#501313;color:#F09595}
+    .b-fut{background:#042C53;color:#85B7EB}.b-yoga{background:#26215C;color:#AFA9EC}
+    .b-soul{background:#04342C;color:#5DCAA5}
+  }
+
+  .card-body{display:none;padding:0 14px 14px;border-top:0.5px solid var(--border)}
+  .card.open .card-body{display:block}
+  .body-text{font-size:12px;color:var(--text2);line-height:1.7;margin-top:10px}
+  .body-text p{margin-bottom:8px}.body-text p:last-child{margin-bottom:0}
+
+  .hl{border-radius:6px;padding:8px 12px;font-size:11px;line-height:1.6;margin-top:10px}
+  .hl-gold{background:#FAEEDA;color:#633806}
+  .hl-blue{background:#E6F1FB;color:#185FA5}
+  .hl-teal{background:#E1F5EE;color:#085041}
+  .hl-red{background:#FCEBEB;color:#A32D2D}
+  .hl-gray{background:var(--bg2);color:var(--text2)}
+  .hl-purple{background:#EEEDFE;color:#3C3489}
+  .hl-green{background:#EAF3DE;color:#27500A}
+  @media(prefers-color-scheme:dark){
+    .hl-gold{background:#412402;color:#FAC775}.hl-blue{background:#042C53;color:#85B7EB}
+    .hl-teal{background:#04342C;color:#5DCAA5}.hl-red{background:#501313;color:#F09595}
+    .hl-gray{background:#2C2C2A;color:#B4B2A9}.hl-purple{background:#26215C;color:#AFA9EC}
+    .hl-green{background:#173404;color:#97C459}
+  }
+
+  .ibox{background:var(--bg2);border-radius:var(--radius-md);padding:12px 14px;margin-bottom:8px}
+  .it{font-size:12px;font-weight:500;color:var(--text);margin-bottom:4px}
+  .ix{font-size:12px;color:var(--text2);line-height:1.65}
+
+  .footer{margin-top:3rem;padding-top:1.5rem;border-top:0.5px solid var(--border);font-size:11px;color:var(--text3);text-align:center;line-height:1.7}
+
+  @media(max-width:480px){
+    .metrics{grid-template-columns:1fr 1fr}
+    .metrics .metric:last-child{grid-column:span 2}
+    .page{padding:1rem 0.75rem 3rem}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- HEADER -->
+<div class="rhdr">
+  <h1>Vedic Astrology Deep Report</h1>
+  <p>Aquarius lagna &nbsp;·&nbsp; Born 26 November 2001 &nbsp;·&nbsp; Age 24 &nbsp;·&nbsp; Five-domain prediction 2016–2036</p>
+  <div class="metrics">
+    <div class="metric"><div class="mv" style="color:#0F6E56">Venus MD</div><div class="ml">Began Aug 2025<br>Yogakaraka + Soul planet</div></div>
+    <div class="metric"><div class="mv" style="color:#BA7517">Venus–Venus AD</div><div class="ml">Aug 2025 – Dec 2028<br>Most concentrated era</div></div>
+    <div class="metric"><div class="mv" style="color:#534AB7">Gaja-Kesari</div><div class="ml">Strong yoga active<br>Prosperity + wisdom</div></div>
+  </div>
+</div>
+
+<!-- SOUL BANNER -->
+<div class="soul-banner">
+  <div class="soul-title">The most important fact about this chart: Venus just became Mahadasha lord</div>
+  <div class="soul-text">In August 2025 — just months ago — the Venus Mahadasha began. Venus is your yogakaraka (ruling H4 home and H9 fortune) AND your Atmakaraka, the planet carrying your soul's deepest purpose. A 20-year era governed by your most important planet has just opened. Every major life event — career establishment, marriage, children, financial peak, and health stabilisation — unfolds within this 20-year Venus era. The chart's greatest promise is not a distant future; it began last year.</div>
+</div>
+
+<!-- TABS -->
+<div class="tab-row">
+  <button class="tab on" onclick="sw('career',this)">Career</button>
+  <button class="tab" onclick="sw('marriage',this)">Marriage</button>
+  <button class="tab" onclick="sw('children',this)">Children</button>
+  <button class="tab" onclick="sw('finance',this)">Finance</button>
+  <button class="tab" onclick="sw('health',this)">Health</button>
+</div>
+
+
+<!-- ═══════════════════ CAREER ═══════════════════ -->
+<div class="panel on" id="p-career">
+
+<div class="ibox">
+  <div class="it">Career chart fingerprint</div>
+  <div class="ix">Mars is your Amatyakaraka (Jaimini career significator) ruling H3 (courage, communication) and H10 (career), but sitting in H12 (foreign, overseas, behind-the-scenes, research). Your primary career channel is not domestic, conventional, or institutional — it is foreign, overseas, hidden, or depth-based. H10 has only 23 Sarva Ashtakavarga bindus (average) — the weakest major house — confirming career does not flow through conventional paths. However, Sun (VARGOTTAMA + PUSHKARA in D9) and Mercury (D9 EXALTED) both occupy H10, forming the Budha-Aditya yoga which gives communication brilliance and intellectual depth that powers career despite the structural challenge. Venus as yogakaraka (H4+H9) entering as Mahadasha lord creates the 20-year fortune and stability channel that allows career to finally build properly.</div>
+</div>
+
+<div class="era era-ketu">
+  <div class="era-title">Ketu Mahadasha · Aug 2018 – Aug 2025 · The formation and searching years</div>
+  <div class="era-sub">Ketu in H11 (Sagittarius, Mula) · dissolution of conventional expectations · career searching, identity formation · Saturn AD (2023–2024) brought first real structure</div>
+</div>
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="card-left">
+      <div class="card-title">Mercury MD · Saturn AD <span class="badge b-past">Dec 2015 – Aug 2018</span></div>
+      <div class="card-meta">Ages 14–17 &nbsp;·&nbsp; School years — intelligence emerges, career seeds planted</div>
+    </div>
+    <div class="card-right"><div class="stars s3">★★★☆☆</div><div class="chev">▼</div></div>
+  </div>
+  <div class="card-body">
+    <div class="body-text">
+      <p>Mercury Mahadasha with Saturn antardasha marked the final school years. Mercury rules H5 (intelligence) and H8 (depth, research, transformation) — sitting in H10 with the Budha-Aditya yoga. This period sharpened the analytical, communicative, and depth-seeking qualities that define your career potential. Saturn as antardasha lord (yogakaraka, H4+H9 lord) in H4 Rohini brought discipline and structure into education. Saturn's D9 is in own sign (Capricorn), rescuing its very weak Shadbala. Venus PD (Nov 2016–May 2017) was the brightest career sub-window — yogakaraka Atmakaraka briefly illuminating the path ahead at age 15.</p>
+    </div>
+    <div class="hl hl-gray">Mercury's H8 rulership + Budha-Aditya yoga in H10: the intellectual depth and communication brilliance that will power your career was being sharpened here. The subject matter you were drawn to during school years signals your real career domain.</div>
+  </div>
+</div>
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="card-left">
+      <div class="card-title">Ketu · Venus AD <span class="badge b-past">Jan 2019 – Mar 2020</span></div>
+      <div class="card-meta">Ages 17–18 &nbsp;·&nbsp; First real career clarity</div>
+    </div>
+    <div class="card-right"><div class="stars s4">★★★★☆</div><div class="chev">▼</div></div>
+  </div>
+  <div class="card-body">
+    <div class="body-text">
+      <p>Venus as antardasha lord is your Atmakaraka AND yogakaraka — the most important planet in your chart. Even within Ketu's dissolving energy, Venus antardasha brought genuine career direction: the creative, relational, and aesthetic dimensions of your professional identity became visible. The type of work that genuinely excited you — rather than what seemed merely practical — became clearer. Jupiter PD (Aug–Oct 2019) and Saturn PD (Oct–Dec 2019) were the most productive sub-windows: Jupiter's Vargottama quality pushing career vision, Saturn's D9 own-sign structuring it into realistic direction.</p>
+    </div>
+    <div class="hl hl-gold">Venus Atmakaraka + Yogakaraka as AD: the work direction that felt most aligned with your soul became visible here. What excited you professionally at ages 17–18 is the directional signal for your entire Venus Mahadasha ahead.</div>
+  </div>
+</div>
+
+<div class="card warn-card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="card-left">
+      <div class="card-title">Ketu · Sun + Moon + Mars ADs <span class="badge b-warn">Mar 2020 – Jul 2021</span></div>
+      <div class="card-meta">Ages 18–19 &nbsp;·&nbsp; COVID years — disruption, identity questioning</div>
+    </div>
+    <div class="card-right"><div class="stars s2">★★☆☆☆</div><div class="chev">▼</div></div>
+  </div>
+  <div class="card-body">
+    <div class="body-text">
+      <p>Sun rules H7 (partnerships) — COVID hit precisely at Sun AD's start; career through institutional authority was blocked or disrupted. Moon rules H6 (service) — routine-based work without clear direction. Mars as your Amatyakaraka in H12 as antardasha lord brought isolation, behind-the-scenes work, and remote/digital-only channels as the primary career mode. The chart's H12 was literally the only open career path during global lockdown. Mars's BAV in H12 is only 3 (weak) — career efforts in this period felt unrewarded despite the work put in. The digital, research, and remote skills built here were not wasted — they became the foundation of the Venus MD career mode.</p>
+    </div>
+    <div class="hl hl-red">Amatyakaraka Mars in H12 + COVID timing: career through isolation and independent work was both imposed and necessary. The digital, research, and remote skills built here were not wasted — they became the foundation of the Venus MD career mode.</div>
+  </div>
+</div>
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="card-left">
+      <div class="card-title">Ketu · Jupiter AD <span class="badge b-past">Jul 2022 – Jul 2023</span></div>
+      <div class="card-meta">Ages 20–21 &nbsp;·&nbsp; Career vision expands, wisdom-based work</div>
+    </div>
+    <div class="card-right"><div class="stars s4">★★★★☆</div><div class="chev">▼</div></div>
+  </div>
+  <div class="card-body">
+    <div class="body-text">
+      <p>Jupiter rules H2 (wealth, speech) and H11 (gains, networks) — Vargottama in H5 (intelligence, creativity), forming a strong Gaja-Kesari yoga with Moon in H2. As antardasha lord within Ketu MD, Jupiter brought career expansion through wisdom, communication, and intellectual networks. Teaching, mentoring, counselling, writing, or knowledge-based work roles opened. Venus PD (Jan–Mar 2023) was the most career-productive sub-window: soul planet amplifying Jupiter's wealth and gains channels simultaneously. This was likely the first period where career income felt genuinely meaningful rather than just functional.</p>
+    </div>
+    <div class="hl hl-gold">Jupiter Vargottama H5 + Gaja-Kesari (strong): wisdom-based, teaching, research, or counselling work is where this chart's career naturally gravitates. Jupiter's H11 rulership means networks and community connections were key career assets here.</div>
+  </div>
+</div>
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="card-left">
+      <div class="card-title">Ketu · Saturn AD <span class="badge b-past">Jul 2023 – Aug 2024</span></div>
+      <div class="card-meta">Ages 21–22 &nbsp;·&nbsp; First real career structure — Rohini foundation</div>
+    </div>
+    <div class="card-right"><div class="stars s4">★★★★☆</div><div class="chev">▼</div></div>
+  </div>
+  <div class="card-body">
+    <div class="body-text">
+      <p>Saturn in H4 Taurus Rohini with BAV score of 7 (excellent — the single highest BAV score for any planet in any house in this chart). As antardasha lord within Ketu dasha, Saturn brought the first genuine professional structure: a real job, committed training, or a defined career path that felt durable. Rohini nakshatra is ruled by Venus — Saturn in Rohini in Ketu dasha was like planting seeds in the most fertile soil just before the spring of Venus MD arrived. Venus PD (Nov 2023–Jan 2024) was the brightest career sub-window of the entire Ketu dasha era.</p>
+    </div>
+    <div class="hl hl-teal">Saturn in H4 Rohini (BAV H4=7, excellent): the career foundation laid in this 13-month period is the most durable of the Ketu era. What you committed to professionally between Jul 2023 and Aug 2024 is what Venus MD builds upon.</div>
+  </div>
+</div>
+
+<div class="era era-venus" style="margin-top:16px">
+  <div class="era-title">Venus Mahadasha · Aug 2025 – Aug 2045 · The 20-year professional era</div>
+  <div class="era-sub">Venus: yogakaraka (H4+H9) + Atmakaraka (soul) + Vishakha nakshatra · AmK Mars in H12 = overseas/research/foreign career pathway dominates · Sun+Mercury in H10 (Vargottama+Pushkara / D9 exalted) deliver through Venus MD's fortune channel</div>
+</div>
+
+<div class="card now" onclick="tog(this)">
+  <div class="card-head">
+    <div class="card-left">
+      <div class="card-title">Venus · Venus AD <span class="badge b-now">CURRENT · Aug 2025 – Dec 2028</span> <span class="badge b-soul">Soul planet MD+AD</span></div>
+      <div class="card-meta">Ages 24–27 &nbsp;·&nbsp; Career identity fully arrives — most concentrated Venus expression</div>
+    </div>
+    <div class="card-right"><div class="stars s5">★★★★★</div><div class="chev">▼</div></div>
+  </div>
+  <div class="card-body">
+    <div class="body-text">
+      <p>Venus as both Mahadasha and antardasha lord — yogakaraka AND Atmakaraka — opens the most concentrated career-identity window of your lifetime. Venus rules H4 (home, foundation, stability) and H9 (fortune, dharma, higher learning), sits in H9 in Libra in Vishakha nakshatra — "the forked branch, ambition and determination that does not give up." At 24, the career form that was searching through the Ketu years suddenly has a clear, purposeful direction. Work that feels wrong, no matter how lucrative, will simply not hold during this era. Work that feels like calling, even if slower to build, will sustain and grow for 20 years.</p>
+      <p>The practical career direction: Amatyakaraka Mars in H12 means the primary career channel remains overseas, foreign-linked, research-based, or behind-the-scenes. Venus in H9 activates cross-cultural, philosophical, educational, or advisory roles. Budha-Aditya yoga in H10 means communication excellence and intellectual depth are the career tools. Sub-period highlights: Saturn PD (Sep 2027–Apr 2028) — H4 BAV=7, property and career structure cemented; Jupiter PD (Apr–Sep 2027) — H2+H11 lord, income and career gains peak; Mercury PD (Apr–Sep 2028) — Budha-Aditya amplified, communication and research output peaks.</p>
+    </div>
+    <div class="hl hl-teal">Venus Atmakaraka + Yogakaraka as both MD and AD: Vishakha's message — once committed to the right work, don't branch. Go deep. The career direction that feels most aligned with your soul right now is the one to build for 20 years.</div>
+    <div class="hl hl-blue" style="margin-top:8px">AmK Mars in H12 confirms: overseas clients, foreign organisations, remote international work, research, and depth-based roles are categorically your strongest career channels — more than any domestic conventional employment path.</div>
+  </div>
+</div>
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="card-left">
+      <div class="card-title">Venus · Sun AD <span class="badge b-fut">Dec 2028 – Dec 2029</span></div>
+      <div class="card-meta">Ages 27–28 &nbsp;·&nbsp; Career authority and public recognition</div>
+    </div>
+    <div class="card-right"><div class="stars s4">★★★★☆</div><div class="chev">▼</div></div>
+  </div>
+  <div class="card-body">
+    <div class="body-text">
+      <p>Sun rules H7 (partnerships, Leo) and sits in H10 with VARGOTTAMA + PUSHKARA dignity in the D9 — the most powerfully placed planet for career delivery in the chart. As antardasha lord in Venus MD, Sun activates career recognition, authority, and public visibility. By age 27–28 the career foundation built in Venus-Venus is visible to the world. Leadership roles, institutional recognition, or a significant public-facing career moment arrives. Venus PD (Oct–Dec 2029) within this antardasha gives a yogakaraka+Atmakaraka closing surge — the year ends with career and soul fully aligned.</p>
+    </div>
+    <div class="hl hl-gold">Sun VARGOTTAMA + PUSHKARA in H10: the chart's most potent career recognition placement. Sun AD within Venus MD is where the career the soul has been building becomes visible and externally recognised.</div>
+  </div>
+</div>
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="card-left">
+      <div class="card-title">Venus · Mars AD <span class="badge b-fut">Aug 2031 – Oct 2032</span></div>
+      <div class="card-meta">Ages 30–31 &nbsp;·&nbsp; Amatyakaraka — career significator at peak</div>
+    </div>
+    <div class="card-right"><div class="stars s4">★★★★☆</div><div class="chev">▼</div></div>
+  </div>
+  <div class="card-body">
+    <div class="body-text">
+      <p>Mars is your Amatyakaraka — the Jaimini career significator — ruling H3 (courage, communication) and H10 (career). Despite its H12 placement making conventional career difficult, Mars as antardasha lord in Venus MD activates both career and courage directly. Ages 30–31 are when professional assertiveness, bold moves, and claiming career authority come forward. Mars in Dhanishtha nakshatra ("the most wealthy") means career income here comes from assertive, disciplined, internationally-connected work. Saturn PD (Dec 2031–Mar 2032) is the most structured career sub-window — yogakaraka with H4 stability delivering in Venus MD's framework.</p>
+    </div>
+    <div class="hl hl-blue">Amatyakaraka Mars as AD in Venus MD: the career significator's direct activation. Ages 30–31 are when the career form this chart was built for — overseas, research-based, depth-focused — is expressed most assertively and rewardingly.</div>
+  </div>
+</div>
+
+<div class="card peak-card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="card-left">
+      <div class="card-title">Venus · Jupiter AD <span class="badge b-peak">Oct 2035 – Jun 2038</span></div>
+      <div class="card-meta">Ages 34–36 &nbsp;·&nbsp; Gaja-Kesari activates — career peak of the Venus era</div>
+    </div>
+    <div class="card-right"><div class="stars s5">★★★★★</div><div class="chev">▼</div></div>
+  </div>
+  <div class="card-body">
+    <div class="body-text">
+      <p>Jupiter rules H2 (wealth, speech) and H11 (gains, income, networks) — Vargottama in H5 (intelligence, creativity), forming the strong Gaja-Kesari yoga with Moon. When Jupiter runs as antardasha lord within Venus Mahadasha, the Gaja-Kesari yoga fully activates: prosperity, good name, wisdom, and career recognition converge. Punarvasu nakshatra — "the return of light" — means everything blocked or delayed in career arrives restored and upgraded. The wealth houses (H2+H11) being ruled by Jupiter means income peaks during Jupiter AD in Venus MD. Jupiter's Vargottama quality ensures delivery at full strength. Ages 34–36 will likely represent a significant professional landmark.</p>
+    </div>
+    <div class="hl hl-gold">Jupiter Vargottama + Gaja-Kesari (strong) + H2+H11 lord in Venus MD: career peak of the Venus era. Income, recognition, and professional wisdom all converge. The work done from 2025 onward delivers its maximum external recognition in this window.</div>
+  </div>
+</div>
+
+</div><!-- /career -->
+
+
+<!-- ═══════════════════ MARRIAGE ═══════════════════ -->
+<div class="panel" id="p-marriage">
+
+<div class="ibox">
+  <div class="it">Marriage chart fingerprint</div>
+  <div class="ix">Sun rules your H7 (marriage, partnerships, Leo) and sits in H10 with VARGOTTAMA + PUSHKARA dignity in the D9 — the most powerfully placed planet for marriage delivery. Mercury is your Darakaraka (Jaimini spouse significator), also in H10 with D9 EXALTED dignity. The Upapada Lagna (marriage signature) is in H8 (Virgo) — lord Mercury. Spouse brings Virgo/Mercury energy: analytical, precise, communicative, deep, possibly in healing or research fields. Marriage strength is rated "moderate" — meaningful but with some delays or complexity. Jupiter's D9 Vargottama in Gemini adds a strong marriage indicator. Venus as Atmakaraka means the soul's deepest lesson is "relationship balance and understanding divine love through human connections" — committed partnership is a soul priority, not just a social milestone. The most marriage-ready window in this 20-year span is the Sun PD currently active (Feb–Apr 2026).</div>
+</div>
+
+<div class="era era-ketu">
+  <div class="era-title">Ketu Mahadasha · 2018–2025 · Relationship searching and learning</div>
+  <div class="era-sub">Ketu's separative quality made committed partnership difficult · relationships were teachers in this era · Venus AD (2019–2020) brought the most meaningful connection of the Ketu era</div>
+</div>
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="card-left">
+      <div class="card-title">Ketu · Venus AD <span class="badge b-past">Jan 2019 – Mar 2020</span></div>
+      <div class="card-meta">Ages 17–18 &nbsp;·&nbsp; First deeply meaningful connection</div>
+    </div>
+    <div class="card-right"><div class="stars s4">★★★★☆</div><div class="chev">▼</div></div>
+  </div>
+  <div class="card-body">
+    <div class="body-text">
+      <p>Venus as antardasha lord is your Atmakaraka and yogakaraka. Venus in Vishakha nakshatra in H9 means the soul's deepest expression is through relationship balance, beauty, and understanding divine love. When Venus ran as antardasha, the 7th house themes of deep partnership stirred meaningfully for the first time. Relationships entered during this period carried genuine depth and soul-recognition quality — the feeling of having always known someone. Ketu's separative energy meant these connections may not have been sustained in conventional form, but they were formative — teaching you what genuine partnership feels like and what your soul requires.</p>
+    </div>
+    <div class="hl hl-gold">Venus Atmakaraka in H9 Vishakha: relationships during this period had the quality of soul recognition. These connections were the chart's way of preparing you for the committed partnership arriving in Venus MD.</div>
+  </div>
+</div>
+
+<div class="era era-venus" style="margin-top:16px">
+  <div class="era-title">Venus Mahadasha · 2025–2045 · The partnership era</div>
+  <div class="era-sub">Sun H7 lord (Vargottama+Pushkara) is the chart's strongest marriage signifier · most natural windows: Venus-Venus-Sun PD (NOW Feb-Apr 2026), Venus-Sun AD (2028-2029), Venus-Moon AD (2029-2031)</div>
+</div>
+
+<div class="card now peak-card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="card-left">
+      <div class="card-title">Venus-Venus AD · Sun PD <span class="badge b-now">NOW · Feb – Apr 2026</span> <span class="badge b-peak">Strongest window</span></div>
+      <div class="card-meta">Age 24 &nbsp;·&nbsp; The chart's most concentrated marriage timing</div>
+    </div>
+    <div class="card-right"><div class="stars s5">★★★★★</div><div class="chev">▼</div></div>
+  </div>
+  <div class="card-body">
+    <div class="body-text">
+      <p>Right now — February to April 2026 — you are in Venus-Venus antardasha with Sun pratyantardasha. Sun rules your H7 (marriage house, Leo) and is VARGOTTAMA (same sign Scorpio in D1 and D9) AND PUSHKARA (nourishing, amplifying point). These two qualities together make Sun the chart's single most powerful marriage delivery planet. When Sun runs as PD within the most concentrated Venus period (Venus MD + Venus AD), the H7 marriage house activates at the highest intensity available in the 20-year span.</p>
+      <p>Your Darakaraka (Jaimini spouse significator) is Mercury — also in H10 with Sun, forming the Budha-Aditya yoga, and Mercury is D9 EXALTED. The Upapada Lagna in H8 with Mercury as lord means the spouse brings depth, research ability, healing capacity, or transformational wisdom — analytical, communicative, deeply intelligent, possibly in health or research fields. The Moon PD that follows (Apr–Aug 2026) continues the momentum — Moon in H2 (D9 exalted) as H6 lord brings service-oriented relationship bonding and emotional depth.</p>
+    </div>
+    <div class="hl hl-teal">Sun VARGOTTAMA + PUSHKARA as H7 lord in PD within Venus-Venus: this is the single most concentrated marriage window in the 20-year Venus Mahadasha. A relationship entering or deepening right now carries maximum alignment with your soul's partnership design.</div>
+    <div class="hl hl-gold" style="margin-top:8px">Darakaraka Mercury (D9 exalted) + Upapada Lagna in H8 (Virgo): the spouse is analytical, deep, and possibly in healthcare, research, counselling, or a technical precision field. The quality of partnership is intellectual depth and transformational growth — not comfort, but wisdom.</div>
+  </div>
+</div>
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="card-left">
+      <div class="card-title">Venus · Venus AD · Rahu PD <span class="badge b-fut">Oct 2026 – Apr 2027</span></div>
+      <div class="card-meta">Age 25 &nbsp;·&nbsp; Relationship intensity — depth versus disruption</div>
+    </div>
+    <div class="card-right"><div class="stars s3">★★★☆☆</div><div class="chev">▼</div></div>
+  </div>
+  <div class="card-body">
+    <div class="body-text">
+      <p>Rahu in H5 as pratyantardasha lord brings intensity and unconventionality into partnership. Relationships feel both magnetic and complicated — Rahu amplifies desire and attraction but can distort clarity about what is genuinely right versus what is intensely felt. For those already in a committed relationship from the Sun PD (Feb–Apr 2026), this period tests depth and authenticity. For those still searching, Rahu PD can bring encounters that feel fated but require discernment. Jupiter PD (Apr–Sep 2027) immediately following this provides the philosophical clarity that grounds whatever Rahu PD created.</p>
+    </div>
+    <div class="hl hl-gray">Rahu H5: the relationship that arrives in Rahu PD feels destined and intense. Apply discernment: does the intensity come from genuine soul connection (Gaja-Kesari wisdom) or from Rahu's amplified desire? The Jupiter PD that follows will clarify.</div>
+  </div>
+</div>
+
+<div class="card peak-card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="card-left">
+      <div class="card-title">Venus · Sun AD <span class="badge b-peak">Dec 2028 – Dec 2029</span></div>
+      <div class="card-meta">Ages 27–28 &nbsp;·&nbsp; Marriage formalisation window</div>
+    </div>
+    <div class="card-right"><div class="stars s5">★★★★★</div><div class="chev">▼</div></div>
+  </div>
+  <div class="card-body">
+    <div class="body-text">
+      <p>Sun as antardasha lord (H7 lord, Vargottama+Pushkara in D9) within Venus MD is the most sustained marriage-activation period in the 20-year span — a full 12 months where the H7 lord runs as antardasha. This is the natural timing for marriage formalisation: an existing committed relationship reaching its official recognition, or a new connection moving rapidly toward commitment because both people are ready. The D9 marriage chart (Navamsa lagna: Pisces, Jupiter Vargottama) adds its strongest support here. Venus PD (Oct–Dec 2029) closing this antardasha gives a yogakaraka+Atmakaraka surge — the year ends with partnership and soul fully aligned.</p>
+    </div>
+    <div class="hl hl-teal">Sun H7 lord (Vargottama+Pushkara) as antardasha in Venus MD: if Sun PD (Feb–Apr 2026) was where connection was first sealed, Sun AD (Dec 2028–Dec 2029) is where it is formally celebrated and publicly recognised. Both windows serve different functions in the same marriage arc.</div>
+  </div>
+</div>
+
+<div class="card peak-card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="card-left">
+      <div class="card-title">Venus · Moon AD <span class="badge b-peak">Dec 2029 – Aug 2031</span></div>
+      <div class="card-meta">Ages 28–30 &nbsp;·&nbsp; Deepening of married life and emotional foundation</div>
+    </div>
+    <div class="card-right"><div class="stars s5">★★★★★</div><div class="chev">▼</div></div>
+  </div>
+  <div class="card-body">
+    <div class="body-text">
+      <p>Moon rules H6 (service, daily routine) and sits in H2 (Pisces, Revati) with D9 EXALTED in Taurus — Moon's exaltation, making this the most powerful D9 dignity available. As antardasha lord in Venus MD, Moon activates both the marital home (daily life, shared routine, emotional depth) and children's possibilities simultaneously. The Gaja-Kesari yoga (Moon H2 + Jupiter H5) fires during this period — prosperity, emotional wisdom, and family happiness all converge. Jupiter PD (Jun–Aug 2030) is the standout sub-window: wisdom, family, and gains all activating together. The married life becomes genuinely abundant and joyful.</p>
+    </div>
+    <div class="hl hl-gold">Moon D9 exalted (Taurus) + Gaja-Kesari yoga + Putrakaraka: the married life deepens into genuine emotional nourishment. Ages 28–30 are where partnership moves beyond romance into true shared life — home, family, and the building of something lasting together.</div>
+  </div>
+</div>
+
+</div><!-- /marriage -->
+
+
+<!-- ═══════════════════ CHILDREN ═══════════════════ -->
+<div class="panel" id="p-children">
+
+<div class="ibox">
+  <div class="it">Children chart fingerprint</div>
+  <div class="ix">Your Putrakaraka (Jaimini children significator) is Moon — placed in H2 (Pisces, Revati nakshatra), D9 EXALTED in Taurus. This is the strongest possible D9 dignity for Moon, indicating a profound and nourishing bond with children. H5 lord is Mercury (rules H5+H8) — Mercury is D9 EXALTED in Virgo. Jupiter (natural karaka for children) is in H5 itself — Vargottama in Gemini — forming a strong Gaja-Kesari yoga with Moon. Rahu also sits in H5 with Jupiter, which amplifies H5 energy but can introduce delays or unconventionality. H5 Ashtakavarga = 29 bindus (strong). The overall picture is deeply positive — when children arrive, the bond is extraordinary. Primary arrival window: Venus-Moon AD (Dec 2029–Aug 2031), ages 28–30.</div>
+</div>
+
+<div class="era era-venus">
+  <div class="era-title">Venus Mahadasha · children timing</div>
+  <div class="era-sub">Best arrival windows: Venus-Moon AD (2029–2031) and Venus-Jupiter AD (2035–2038) · Jupiter Vargottama H5 + Gaja-Kesari yoga = children carry extraordinary wisdom and fortune</div>
+</div>
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="card-left">
+      <div class="card-title">Venus · Venus AD · Jupiter PD <span class="badge b-fut">Apr – Sep 2027</span></div>
+      <div class="card-meta">Age 25–26 &nbsp;·&nbsp; Natural children karaka activates — readiness window</div>
+    </div>
+    <div class="card-right"><div class="stars s4">★★★★☆</div><div class="chev">▼</div></div>
+  </div>
+  <div class="card-body">
+    <div class="body-text">
+      <p>Jupiter is the natural karaka for children in Vedic astrology, sits in H5 Vargottama (Gemini in D1 and D9), and forms the strong Gaja-Kesari yoga with Moon. As pratyantardasha lord within Venus-Venus AD, Jupiter PD activates H5 directly — children consciousness at its most expansive and optimistic. For couples in established relationships, this is a natural first-discussion or conception-readiness window. Jupiter's Vargottama quality means his delivery on children signification is at full strength. Punarvasu nakshatra (Jupiter's placement) adds the "return of light" quality — children as a form of light and renewal entering life.</p>
+    </div>
+    <div class="hl hl-gold">Jupiter Vargottama in H5 + Gaja-Kesari (strong) as PD in Venus-Venus AD: this 5-month window in 2027 is the chart's first genuinely strong children timing. Most natural for first pregnancy discussions or conception between April and September 2027.</div>
+  </div>
+</div>
+
+<div class="card peak-card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="card-left">
+      <div class="card-title">Venus · Moon AD <span class="badge b-peak">Dec 2029 – Aug 2031</span></div>
+      <div class="card-meta">Ages 28–30 &nbsp;·&nbsp; Putrakaraka as antardasha — primary children arrival window</div>
+    </div>
+    <div class="card-right"><div class="stars s5">★★★★★</div><div class="chev">▼</div></div>
+  </div>
+  <div class="card-body">
+    <div class="body-text">
+      <p>Moon as antardasha lord (Putrakaraka, D9 exalted in Taurus) within Venus Mahadasha is the primary children timing window of this 20-year span. Moon's D9 exaltation in Taurus — Venus's own sign, the most fertile and nurturing of all signs — makes this the most nourishing possible environment for children's arrival and early development. At age 28–30, the practical foundation is in place. The Gaja-Kesari yoga fires with Moon as AD lord — family warmth, intellectual stimulation, and material prosperity simultaneously active. Children arriving in this 20-month window carry the full blessing of this yoga. Key sub-windows: Jupiter PD (Jun–Aug 2030) — natural karaka supporting early development; Saturn PD (Aug–Nov 2030) — structured, stable family home; Venus PD (Mar–Jul 2031) — family life at its most abundantly warm.</p>
+    </div>
+    <div class="hl hl-teal">Putrakaraka Moon D9 exalted in Taurus + Gaja-Kesari yoga as AD: this is the chart's lifetime peak for children. First child most naturally timed between Dec 2029 and Aug 2031, ages 28–30. Children born in this window carry extraordinary wisdom and good fortune through the Gaja-Kesari quality.</div>
+  </div>
+</div>
+
+<div class="card peak-card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="card-left">
+      <div class="card-title">Venus · Jupiter AD <span class="badge b-peak">Oct 2035 – Jun 2038</span></div>
+      <div class="card-meta">Ages 34–36 &nbsp;·&nbsp; Children's development peaks — wisdom parenting</div>
+    </div>
+    <div class="card-right"><div class="stars s5">★★★★★</div><div class="chev">▼</div></div>
+  </div>
+  <div class="card-body">
+    <div class="body-text">
+      <p>Jupiter as antardasha lord (natural karaka for children, Vargottama H5, Gaja-Kesari yoga) within Venus MD is the most complete children flourishing window. By age 34–36, children are in their early school years — their intelligence, creativity, and personality fully emerging. Jupiter's H5 placement means the parent-child relationship has a quality of mutual intellectual stimulation. The Gaja-Kesari yoga in full expression means children are noticeably bright, confident, and well-regarded. Jupiter's Punarvasu nakshatra quality — "return of light" — means children in this period bring renewal and spiritual nourishment to the entire family. Second child timing also naturally supported: Jupiter PD within (Oct 2035–Feb 2036).</p>
+    </div>
+    <div class="hl hl-gold">Jupiter Vargottama H5 + Gaja-Kesari yoga as antardasha in Venus MD: children's brilliance and the depth of parent-child connection are at their peak. Ages 34–36 are where the parenting dimension of this chart delivers its full joy and meaning.</div>
+  </div>
+</div>
+
+</div><!-- /children -->
+
+
+<!-- ═══════════════════ FINANCE ═══════════════════ -->
+<div class="panel" id="p-finance">
+
+<div class="ibox">
+  <div class="it">Finance chart fingerprint</div>
+  <div class="ix">Jupiter rules H2 (wealth, accumulation) and H11 (gains, income) — sits in H5 Vargottama (Gemini) and forms the strong Gaja-Kesari yoga with Moon in H2. This yoga is specifically associated with prosperity, good name, and wealth through wisdom. Your H4 is your strongest house (34 bindus, excellent) — Saturn sits there in Rohini nakshatra with BAV score of 7 (the single highest house-score in the chart). H9 (fortune) has 32 bindus (excellent) — Venus sits here as yogakaraka and Atmakaraka. H6 has 33 bindus (excellent). Primary wealth channels: Jupiter's H2+H11 Vargottama rulership (Gaja-Kesari), Venus's H9 fortune placement, and Saturn's H4 property foundation (BAV=7). Income comes most naturally through wisdom-based work, fortune-aligned dharmic activity, overseas connections, and property investment.</div>
+</div>
+
+<div class="era era-ketu">
+  <div class="era-title">Ketu Mahadasha · 2018–2025 · Financial foundation under construction</div>
+  <div class="era-sub">Ketu's separative quality created income irregularity · Saturn AD (2023–2024) H4 BAV=7 was the strongest wealth-building window · Venus MD opening brings full financial liberation</div>
+</div>
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="card-left">
+      <div class="card-title">Ketu · Saturn AD <span class="badge b-past">Jul 2023 – Aug 2024</span></div>
+      <div class="card-meta">Ages 21–22 &nbsp;·&nbsp; Property and structural wealth — strongest Ketu-era finance</div>
+    </div>
+    <div class="card-right"><div class="stars s4">★★★★☆</div><div class="chev">▼</div></div>
+  </div>
+  <div class="card-body">
+    <div class="body-text">
+      <p>Saturn in H4 Rohini with BAV score of 7 — the single highest BAV score for any planet in any house in this chart — makes Saturn the most powerful wealth-building placement. As antardasha lord, Saturn activated property, home, and foundational wealth. Even at age 21–22, financial decisions about foundation-building (savings, property thinking, long-term financial structure) were more productive than speculative or income-growth moves. Rohini nakshatra's Venus-ruled quality brought material fertility to whatever was invested with patience and care. Venus PD (Nov 2023–Jan 2024) was the brightest finance sub-window — yogakaraka amplifying the already-strong Saturn in H4 energy.</p>
+    </div>
+    <div class="hl hl-gold">Saturn H4 BAV=7 (chart's highest house score): the property and foundation wealth channel is this chart's single most structurally supported financial pathway. Decisions about home, property, or savings in Saturn AD periods consistently overperform.</div>
+  </div>
+</div>
+
+<div class="era era-venus" style="margin-top:16px">
+  <div class="era-title">Venus Mahadasha · Aug 2025 – Aug 2045 · The 20-year wealth era</div>
+  <div class="era-sub">Venus H9 (fortune, 32 bindus) as yogakaraka · Gaja-Kesari yoga (Jupiter H2+H11 Vargottama) activates fully · H4 property channel (BAV=34 excellent) strongest house overall · income through overseas, creative, and wisdom-based work</div>
+</div>
+
+<div class="card now" onclick="tog(this)">
+  <div class="card-head">
+    <div class="card-left">
+      <div class="card-title">Venus · Venus AD <span class="badge b-now">CURRENT · Aug 2025 – Dec 2028</span></div>
+      <div class="card-meta">Ages 24–27 &nbsp;·&nbsp; Fortune channel opens — income aligns with soul</div>
+    </div>
+    <div class="card-right"><div class="stars s5">★★★★★</div><div class="chev">▼</div></div>
+  </div>
+  <div class="card-body">
+    <div class="body-text">
+      <p>Venus as both MD and AD lord activates H9 (fortune, dharma, overseas income) — with 32 Sarva bindus (excellent) — as the primary income channel. Venus in H9 Vishakha means income comes most naturally through fortune-aligned, dharmic, and internationally-connected work. The H4 channel (property, home, Saturn in Rohini — 34 bindus, strongest house) is simultaneously amplified by Venus as H4 lord. Property investment, home-related wealth, and foundation-building decisions all perform well throughout this 40-month period.</p>
+      <p>Key finance sub-windows within Venus AD: Saturn PD (Sep 2027–Apr 2028) — H4 BAV=7 fully supported, best property investment timing in the 20-year span; Jupiter PD (Apr–Sep 2027) — H2+H11 lord activating Gaja-Kesari, direct wealth and income gains; Mercury PD (Apr–Sep 2028) — Budha-Aditya yoga in H10, communication and expertise income peaks closing the antardasha.</p>
+    </div>
+    <div class="hl hl-teal">Venus H9 (fortune, 32 bindus) as yogakaraka MD+AD: income aligned with soul's purpose flows more easily now than at any previous point. The wealth potential compressed through Ketu dasha opens fully in Venus-Venus.</div>
+    <div class="hl hl-gold" style="margin-top:8px">Saturn PD (Sep 2027–Apr 2028) within current Venus AD: property investment is the single most supported financial decision available during this specific 7-month sub-period. H4 BAV=34 + Saturn BAV H4=7 + Venus H4 lord as MD = the chart's strongest property timing alignment.</div>
+  </div>
+</div>
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="card-left">
+      <div class="card-title">Venus · Moon AD <span class="badge b-fut">Dec 2029 – Aug 2031</span></div>
+      <div class="card-meta">Ages 28–30 &nbsp;·&nbsp; Gaja-Kesari activates fully — family and wealth converge</div>
+    </div>
+    <div class="card-right"><div class="stars s4">★★★★☆</div><div class="chev">▼</div></div>
+  </div>
+  <div class="card-body">
+    <div class="body-text">
+      <p>Moon in H2 (direct wealth house) with D9 EXALTED in Taurus — as antardasha lord, Moon activates the H2 wealth channel directly. Moon's D9 exaltation in Taurus (the sign of material abundance, Venus's own sign) at its strongest possible dignity makes this a genuinely abundant financial period. The Gaja-Kesari yoga fires: income grows, reputation expands, and the financial picture feels abundant and well-directed. Moon rules H6 (service income) — income through service-oriented work also flows well. Jupiter PD (Jun–Aug 2030) is the standout finance sub-window: H2+H11 lord activating within Gaja-Kesari, income and wealth gains at their most natural peak.</p>
+    </div>
+    <div class="hl hl-gold">Moon D9 exalted (Taurus) in H2 + Gaja-Kesari yoga: the H2 wealth house directly activated with the most powerful possible D9 dignity. Income and accumulated wealth during Venus-Moon AD reflects the fullest expression of the Gaja-Kesari prosperity yoga.</div>
+  </div>
+</div>
+
+<div class="card peak-card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="card-left">
+      <div class="card-title">Venus · Jupiter AD <span class="badge b-peak">Oct 2035 – Jun 2038</span></div>
+      <div class="card-meta">Ages 34–36 &nbsp;·&nbsp; Financial peak of the Venus Mahadasha era</div>
+    </div>
+    <div class="card-right"><div class="stars s5">★★★★★</div><div class="chev">▼</div></div>
+  </div>
+  <div class="card-body">
+    <div class="body-text">
+      <p>Jupiter as antardasha lord (H2+H11 ruler, Vargottama, Gaja-Kesari active) within Venus Mahadasha is the financial summit of this 20-year era. Jupiter's Vargottama quality means delivery is at full strength across both wealth houses — H2 (direct accumulation) and H11 (income, gains, networks). Property assets built from 2025–2032 are now generating returns; income from career and partnerships is at peak; the social and professional network (H11) delivers genuine financial opportunity. Jupiter PD (Oct 2035–Feb 2036) opening this antardasha is the most concentrated wealth window — H2+H11 lord as both AD and PD simultaneously. Saturn PD (Feb–Jul 2036) immediately following: yogakaraka structuring the Jupiter gains into permanent asset form.</p>
+    </div>
+    <div class="hl hl-teal">Jupiter Vargottama H2+H11 lord in Venus MD: the chart's greatest financial promise delivers at ages 34–36. All wealth channels — property, career income, network gains, partnership income, and fortune — are simultaneously at peak. This is what the entire Venus era was building toward financially.</div>
+  </div>
+</div>
+
+</div><!-- /finance -->
+
+
+<!-- ═══════════════════ HEALTH ═══════════════════ -->
+<div class="panel" id="p-health">
+
+<div class="ibox">
+  <div class="it">Health chart fingerprint</div>
+  <div class="ix">Saturn as lagna lord (H1, Aquarius) with very weak Shadbala (3.58/5.0) is the primary health flag — constitutional sensitivity particularly related to joints, bones, nervous system, chronic fatigue, and immune function. Saturn in H4 with D9 own-sign (Capricorn) partially mitigates this. H6 (health, immunity) = Cancer, lord Moon — Moon is in H2 Pisces with D9 EXALTED, meaning your immune system and recovery capacity are stronger than Saturn's weakness might suggest. H6 Sarva Ashtakavarga = 33 bindus (excellent) — the second highest house in the chart — confirming strong capacity to overcome illness. H8 (chronic conditions) = Virgo, lord Mercury — Mercury is D9 EXALTED. H8 BAV=28 (strong). Mars in H12 as Amatyakaraka: career-related stress and chronic depletion through sustained output and insufficient rest is the primary ongoing health vulnerability. Sade Sati is NOT active — no Saturn-Moon pressure on health right now.</div>
+</div>
+
+<div class="era era-ketu">
+  <div class="era-title">Ketu Mahadasha · 2018–2025 · Health during searching years</div>
+  <div class="era-sub">Ketu in H11 generally positive for health — H6 BAV=33 enabled strong recovery throughout · COVID period (Ketu-Sun AD 2020) was the most acute health challenge</div>
+</div>
+
+<div class="card warn-card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="card-left">
+      <div class="card-title">Ketu · Sun AD + COVID <span class="badge b-warn">Mar – Jul 2020</span></div>
+      <div class="card-meta">Age 18 &nbsp;·&nbsp; Most acute health period of the Ketu dasha</div>
+    </div>
+    <div class="card-right"><div class="stars s2">★★☆☆☆</div><div class="chev">▼</div></div>
+  </div>
+  <div class="card-body">
+    <div class="body-text">
+      <p>Sun in the Ketu-Sun antardasha within Ketu MD created an H8-adjacent activation (Sun's vitality being temporarily suppressed by Ketu's dissolving energy). COVID arrived globally at this exact moment. The chart's H6 BAV of 33 (excellent) was the protective factor — recovery capacity and immune resilience were genuinely strong, meaning this period, while difficult, did not lead to serious long-term health complications. Ketu in Mula nakshatra's dissolving quality meant pre-existing stress patterns or immune depletion were cleared in this period, even if the acute experience was challenging.</p>
+    </div>
+    <div class="hl hl-gray">H6 BAV=33 (excellent immunity/recovery): the protective factor during the most health-challenging period. What felt like health crisis was actually the immune system completing a clearing and reset — H6's excellent bindus enabled full recovery.</div>
+  </div>
+</div>
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="card-left">
+      <div class="card-title">Ketu · Saturn AD <span class="badge b-past">Jul 2023 – Aug 2024</span></div>
+      <div class="card-meta">Ages 21–22 &nbsp;·&nbsp; Constitutional health attention — joints, nervous system</div>
+    </div>
+    <div class="card-right"><div class="stars s3">★★★☆☆</div><div class="chev">▼</div></div>
+  </div>
+  <div class="card-body">
+    <div class="body-text">
+      <p>Saturn as lagna lord running as antardasha lord brings constitutional health themes to the surface. Saturn antardasha activates its domains: joints, bones, spine, immune system, and chronic fatigue themes. At 21–22, this is the chart's invitation to establish health foundations: physical discipline, sleep hygiene, joint care (yoga, swimming), and nervous system regulation. What is established as health routine during Saturn antardasha periods becomes permanent and highly protective. The H4 placement means rest-based health practices — sleep quality, home environment, nourishing food — are the specific medicine for the Saturn health archetype.</p>
+    </div>
+    <div class="hl hl-teal">Saturn lagna lord in H4 Rohini: the constitutional vulnerability is Saturn-type (joints, spine, fatigue, nervous system). The medicine is Rohini-type — nourishment, rest, beauty, comfort. Establishing these habits in Saturn antardasha creates permanent protective benefit.</div>
+  </div>
+</div>
+
+<div class="era era-venus" style="margin-top:16px">
+  <div class="era-title">Venus Mahadasha · 2025–2045 · Health through the life-building years</div>
+  <div class="era-sub">Venus as Atmakaraka in H9 = health through soul alignment · Mars AmK in H12 = chronic overwork vulnerability throughout · most protective: Venus-Moon AD (H6 lord, D9 exalted) · primary caution: Venus-Rahu AD (2032–2035)</div>
+</div>
+
+<div class="card now" onclick="tog(this)">
+  <div class="card-head">
+    <div class="card-left">
+      <div class="card-title">Venus · Venus AD <span class="badge b-now">CURRENT · Aug 2025 – Dec 2028</span></div>
+      <div class="card-meta">Ages 24–27 &nbsp;·&nbsp; Vitality through soul alignment — health baseline strongest</div>
+    </div>
+    <div class="card-right"><div class="stars s4">★★★★☆</div><div class="chev">▼</div></div>
+  </div>
+  <div class="card-body">
+    <div class="body-text">
+      <p>Venus as both MD and AD lord in H9 (fortune, dharma) means health in this period flows from the quality of alignment between outer life and inner soul direction. When Venus Atmakaraka is fully expressed — when you are doing work that genuinely resonates, building relationships that truly nourish — physical vitality is naturally strong. The inverse is also true: if the soul is suppressed or the life is misaligned, Venus MD can surface psychosomatic symptoms as the body signals what the soul needs. The Gaja-Kesari yoga's protective quality creates an overall buffer of emotional stability supporting immune function.</p>
+      <p>The specific health vulnerabilities during Venus-Venus AD: Mars in H12 (chronic overwork and exhaustion from career demands — the primary ongoing health risk throughout all Venus years); Saturn in H4 (joint care needed, sleep quality paramount). Saturn PD (Sep 2027–Apr 2028) within this AD is the sub-period requiring the most conscious health attention — lagna lord running as PD in yogakaraka MD is the constitutional health test window.</p>
+    </div>
+    <div class="hl hl-green">Venus Atmakaraka health principle: the most powerful health intervention in the Venus MD era is soul alignment — doing work that is truly right, maintaining relationships that genuinely nourish, and refusing to suppress the inner voice. Physical symptoms in Venus periods are usually soul signals.</div>
+    <div class="hl hl-gray" style="margin-top:8px">Mars AmK in H12 ongoing watch: career-related chronic stress and overwork depletion is the primary health vulnerability throughout all 20 Venus years. Establishing regular rest, nervous system care, and clear work boundaries early in Venus MD creates the health buffer needed for the demanding life-building years ahead.</div>
+  </div>
+</div>
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="card-left">
+      <div class="card-title">Venus · Moon AD <span class="badge b-fut">Dec 2029 – Aug 2031</span></div>
+      <div class="card-meta">Ages 28–30 &nbsp;·&nbsp; Best health period of the Venus era</div>
+    </div>
+    <div class="card-right"><div class="stars s5">★★★★★</div><div class="chev">▼</div></div>
+  </div>
+  <div class="card-body">
+    <div class="body-text">
+      <p>Moon rules H6 (health, immunity) — and in the D9, Moon is EXALTED (Taurus, the most nourishing and vital sign). When the H6 lord runs as antardasha in Venus MD with D9 exaltation, immunity and vitality are at their strongest sustained level. Moon in Revati nakshatra in H2 (Pisces) means the emotional and nutritional nourishment underlying physical health is at its most abundant. The Gaja-Kesari yoga fully active during Moon AD adds a quality of holistic well-being: physical health, emotional stability, and material abundance all supporting each other simultaneously. This is the health recovery and consolidation window after the life-building intensity of Venus-Venus and Venus-Sun ADs.</p>
+    </div>
+    <div class="hl hl-teal">Moon H6 lord D9 exalted (Taurus) + Gaja-Kesari yoga: the best sustained health period in the Venus Mahadasha era. The body is at its most naturally resilient and nourished. Use this period to establish health practices that will carry the more demanding years that follow.</div>
+  </div>
+</div>
+
+<div class="card warn-card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="card-left">
+      <div class="card-title">Venus · Rahu AD <span class="badge b-warn">Oct 2032 – Oct 2035</span></div>
+      <div class="card-meta">Ages 31–34 &nbsp;·&nbsp; Primary health caution window — stress accumulation</div>
+    </div>
+    <div class="card-right"><div class="stars s2">★★☆☆☆</div><div class="chev">▼</div></div>
+  </div>
+  <div class="card-body">
+    <div class="body-text">
+      <p>Rahu in H5 (Gemini, Mrigashira) as antardasha lord within Venus MD is the primary health caution window of the 20-year span. Rahu amplifies H5's creative and intellectual demands, creating a period of mental over-stimulation, over-commitment, and the chronic depletion that comes from simultaneously managing career demands (AmK Mars H12), young children (arrived in Venus-Moon AD 2029–2031), and relationship pressures. Rahu's nature is to amplify and intensify, not to rest. The H5 placement in Gemini (nervous system sign) means anxiety, scattered attention, and stress-related conditions (headaches, digestive issues, sleep disruption) are the primary vulnerabilities. Saturn PD (Aug 2033–Feb 2034) within this antardasha is the most health-demanding sub-window — very weak lagna lord Saturn as PD in Rahu AD creates constitutional pressure.</p>
+    </div>
+    <div class="hl hl-red">Rahu H5 Gemini as AD: stress accumulation, mental overload, and nervous system depletion are the primary health risks in this 3-year window. Proactive nervous system care (meditation, sleep regulation, physical exercise) established BEFORE this period begins — during Venus-Moon AD 2029–2031 — provides the protective buffer.</div>
+    <div class="hl hl-gray" style="margin-top:8px">The vulnerability chain: career pressure (Mars H12) + young children demands + Rahu H5 mental over-stimulation = chronic fatigue and nervous system depletion. The antidote: regular rest boundaries, delegating career tasks where possible, and maintaining physical health practices from Venus-Moon AD.</div>
+  </div>
+</div>
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="card-left">
+      <div class="card-title">Venus · Jupiter AD <span class="badge b-fut">Oct 2035 – Jun 2038</span></div>
+      <div class="card-meta">Ages 34–36 &nbsp;·&nbsp; Health recovery and vitality restoration</div>
+    </div>
+    <div class="card-right"><div class="stars s4">★★★★☆</div><div class="chev">▼</div></div>
+  </div>
+  <div class="card-body">
+    <div class="body-text">
+      <p>Jupiter as antardasha lord (H2+H11, Vargottama, Gaja-Kesari) brings genuine health recovery after the demanding Rahu AD years. Jupiter's expansive, wisdom-oriented energy creates space — physically, mentally, and emotionally — that the Rahu period compressed. Punarvasu nakshatra's "return of light" quality applies to health here: vitality restored, chronic patterns dissolved, and a renewed sense of physical well-being arrives. Jupiter's H11 (gains) rulership means health comes through positive social connections, community engagement, and the joy of fulfilled wishes. This is the convalescence and flourishing window after the Rahu AD challenge.</p>
+    </div>
+    <div class="hl hl-gold">Jupiter Vargottama + Punarvasu ("return of light") after Rahu AD: the health restoration period. What was depleted in 2032–2035 is renewed here. Jupiter brings clarity about sustainable health — not discipline for its own sake, but joy, connection, and meaningful purpose as the primary health medicine.</div>
+  </div>
+</div>
+
+</div><!-- /health -->
+
+
+<div class="footer">
+  Vedic Astrology Deep Report &nbsp;·&nbsp; Aquarius Lagna · Born 26 November 2001<br>
+  Generated 30 March 2026 &nbsp;·&nbsp; Five domains: Career · Marriage · Children · Finance · Health<br>
+  Based on Vimshottari Dasha · Jaimini Karakas · Ashtakavarga · Shadbala · Navamsa · Gochara · Yogas<br>
+  7-layer analysis: Dasha stack · Shadbala rupas · Navamsa dignity · Bhinnashtakavarga · Nakshatra · Gochara · Argala<br>
+  <br>
+  This report is for guidance only. Astrology shows tendencies and timing — free will, effort, and conscious choices shape how these energies manifest.
+</div>
+
+</div><!-- /page -->
+
+<script>
+  function tog(card) { card.classList.toggle('open'); }
+  function sw(name, btn) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+    btn.classList.add('on');
+    document.getElementById('p-' + name).classList.add('on');
+  }
+</script>
+</body>
+</html>

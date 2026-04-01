@@ -1,0 +1,115 @@
+# Session Persistence + Report Caching + Simple Auth
+
+## Context
+
+When user navigates between pages, the 20-year report is LOST (only in React state). Returning to /reports triggers a new 3-min LLM generation. Also no user auth — sessions are anonymous and ephemeral.
+
+**The 3 problems:**
+1. Report lost on navigation/refresh → save to DB + Zustand store
+2. No way to know if report already exists → check DB before regenerating
+3. No user identity → simple auth (email/phone based) for cross-device access
+
+## Phase 1: Report Caching (DB-backed, no auth needed)
+
+### New table: `generated_reports`
+```sql
+CREATE TABLE IF NOT EXISTS generated_reports (
+    id SERIAL PRIMARY KEY,
+    session_id TEXT NOT NULL,
+    report_type TEXT NOT NULL,        -- 'life_prediction_v2', 'ai_analysis'
+    chart_hash TEXT NOT NULL,          -- md5(lagna + planet_positions) for cache key
+    report_text TEXT,
+    extraction_text TEXT,
+    metadata JSONB,                    -- soul_banner, fingerprints, dasha_table, etc.
+    created_at TIMESTAMP DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_reports_session ON generated_reports(session_id);
+CREATE INDEX IF NOT EXISTS idx_reports_hash ON generated_reports(chart_hash, report_type);
+```
+
+### Backend: Save report after generation
+In `/api/horoscope/report/life` endpoint, after LLM completes:
+```python
+chart_hash = hashlib.md5(json.dumps(sorted(chart_data.get('planets',{}).items())).encode()).hexdigest()[:16]
+await execute("""
+    INSERT INTO generated_reports (session_id, report_type, chart_hash, report_text, extraction_text, metadata)
+    VALUES ($1, $2, $3, $4, $5, $6::jsonb)
+""", session_id, 'life_prediction_v2', chart_hash, report_text, extraction_text, json.dumps(metadata))
+```
+
+### Backend: Check cache before generating
+```python
+# At start of endpoint:
+existing = await fetch_one(
+    "SELECT * FROM generated_reports WHERE chart_hash=$1 AND report_type=$2 ORDER BY created_at DESC LIMIT 1",
+    chart_hash, 'life_prediction_v2'
+)
+if existing:
+    return {cached report data}  # INSTANT — no LLM call
+```
+
+### Frontend: Persist report in Zustand store
+In `store.js`, add `lifeReport` to persisted state so it survives navigation:
+```javascript
+lifeReport: null,
+setLifeReport: (report) => set({ lifeReport: report }),
+```
+ReportsScreen reads from store first, only generates if null.
+
+### API: Add session_id to life report request
+Frontend sends `session_id` with the report request. Backend uses it for cache lookup.
+
+## Phase 2: Simple Auth (email-based)
+
+### New table: `user_profiles`
+```sql
+CREATE TABLE IF NOT EXISTS user_profiles (
+    id SERIAL PRIMARY KEY,
+    email TEXT UNIQUE,
+    phone TEXT,
+    display_name TEXT,
+    session_ids TEXT[],              -- Array of session_ids linked to this user
+    created_at TIMESTAMP DEFAULT NOW(),
+    last_login TIMESTAMP DEFAULT NOW()
+);
+```
+
+### Flow:
+1. User lands on app → anonymous session (current behavior, unchanged)
+2. After chart is computed, show: "Save your chart? Enter email to access from any device"
+3. User enters email → backend links session_id to user_profile
+4. On return visit: "Welcome back! Enter email to load your chart" → loads session + chart + reports
+5. No passwords — simple email-based identity (like magic link but simpler)
+
+### Backend endpoints:
+- `POST /auth/link` — link email to session_id
+- `POST /auth/lookup` — find session by email, return chart + reports
+- `GET /auth/sessions/{email}` — list all sessions for an email
+
+## Phase 3: Multi-session support
+- One user can have multiple charts (different DOBs)
+- Each chart = separate session_id
+- User profile links to array of session_ids
+- Frontend: session switcher dropdown
+
+## Files to Modify
+
+| File | Change |
+|------|--------|
+| `database.py` | Add `generated_reports` + `user_profiles` tables |
+| `main.py` | Add cache check in life report endpoint + auth endpoints |
+| `store.js` | Add `lifeReport` to persisted state |
+| `ReportsScreen.jsx` | Read report from store, skip generation if exists |
+| `BirthEntry.jsx` or `ChartScreen.jsx` | Add "Save with email" prompt |
+
+## Implementation Order
+1. Report caching (DB + store) — stops regeneration, biggest UX win
+2. Zustand persistence of report — survives navigation
+3. Simple auth (email link) — cross-device access
+4. Multi-session support — multiple charts per user
+
+## Verification
+1. Generate report → navigate away → come back → report shows instantly (no LLM)
+2. Refresh browser → report still there (from store)
+3. New browser → same session_id in localStorage → report loaded from DB
+4. Enter email → link session → open on phone → chart + report load

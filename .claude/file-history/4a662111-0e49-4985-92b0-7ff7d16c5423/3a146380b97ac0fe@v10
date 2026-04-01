@@ -1,0 +1,129 @@
+# Fix Stale Cache + User Auth (Max 5 Charts) + Chart Recompute
+
+## Context
+
+Three critical UX issues:
+1. **Stale cache**: localStorage persists old `chartDigest`, `researchFindings`, `lifeReport` across different chart inputs. User enters new birth data but sees old analysis because `setChart()` doesn't clear cached state.
+2. **No user auth**: Email save exists (backend `/auth/link` + `/auth/lookup`) but no login UI, no session restore, no multi-chart management. User can't access charts from another device.
+3. **No recompute**: After chart is computed, user can't edit birth details or recompute. Only BTR allows time changes, but user may just want to fix a typo in the birth place.
+
+## Fix 1: Stale Cache Bug
+
+### Root Cause
+`store.js:setChart()` only sets `{ chartDigest, svg, hasChart: true }` — does NOT clear `researchFindings`, `lifeReport`, `btrResult`, `isRectified`. When user computes a new chart, old analysis remains in localStorage.
+
+### Fix: `frontend/src/store.js`
+```javascript
+// Current (broken):
+setChart: (chartDigest, svg) => set({ chartDigest, svg, hasChart: true }),
+
+// Fixed:
+setChart: (chartDigest, svg) => set({
+  chartDigest, svg, hasChart: true,
+  // Clear ALL derived state when chart changes
+  researchFindings: null,
+  lifeReport: null,
+  btrResult: null,
+  isRectified: false,
+}),
+```
+
+Also fix `applyRectification` to clear `researchFindings`:
+```javascript
+applyRectification: (rectifiedTime, newChart) => set((s) => ({
+  chartDigest: newChart || s.chartDigest,
+  birthData: s.birthData ? { ...s.birthData, tob: rectifiedTime, tob_original: s.birthData.tob } : s.birthData,
+  lifeReport: null,
+  researchFindings: null,  // ADD THIS
+  isRectified: true,
+})),
+```
+
+## Fix 2: User Auth + Max 5 Charts
+
+### Existing backend
+- `POST /auth/link` — links email to session_id (main.py:1105)
+- `POST /auth/lookup` — returns past sessions for email (main.py:1141)
+- `user_profiles` table has `session_ids TEXT[]` (database.py:77)
+- Frontend has `authLinkEmail` + `authLookupEmail` in api.js
+
+### What to build
+
+**New screen: `frontend/src/screens/AuthScreen.jsx`**
+- Simple login/signup with email (no password for MVP — magic-link style)
+- Shows list of saved charts (max 5) with lagna, DOB, name
+- "New Chart" button (creates new session) — disabled if 5 charts exist
+- Click existing chart → loads it into store
+- "Delete" button per chart
+
+**Backend changes:**
+- `POST /auth/link` — enforce max 5 sessions per email. If 5 exist, return error
+- `POST /auth/lookup` — return chart summaries (lagna, dob, name, created_at) for each session
+- `GET /auth/session/{session_id}/load` — NEW endpoint: returns full chart_digest + birthData for a session
+
+**Store changes:**
+- Add `userEmail: null` to store (persisted)
+- Add `savedCharts: []` — list of {session_id, name, dob, lagna, created_at}
+- Add `setUserEmail`, `setSavedCharts`, `loadChart` actions
+
+**Nav changes:**
+- Add user icon in nav/header
+- If logged in, show email initial badge
+- Click → goes to `/auth` screen
+
+### Flow
+1. User opens app → `/home` or `/birth`
+2. After first chart, "Save with email" prompt (existing)
+3. User enters email → `POST /auth/link` → session saved
+4. Next visit → `/auth` screen → enter email → `POST /auth/lookup` → shows 1-5 charts
+5. Click chart → `GET /auth/session/{id}/load` → loads into store → navigates to `/chart`
+6. "New Chart" → `resetSession()` → navigates to `/birth`
+
+## Fix 3: Chart Recompute / Edit Birth Details
+
+### What to build
+
+**ChartScreen.jsx — "Edit Details" button:**
+- Small edit icon next to the birth details display
+- Click → navigates to `/birth` with current birth data pre-filled
+- Pre-fill: name, gender, DOB (day/month/year), time (hour/minute/AM-PM), place, ayanamsha, reliability
+
+**BirthEntry.jsx — pre-fill from existing birth data:**
+- Check `birthData` in store on mount
+- If exists + user navigated from ChartScreen → pre-fill all fields
+- On compute: calls `resetSession()` first to clear old state, then computes new chart
+- This ensures fresh research findings + no stale cache
+
+**"Recompute" button on ChartScreen:**
+- For quick recompute without changing data (e.g., after manual DB fix)
+- Calls `computeChart()` with existing birthData
+- Clears all derived state
+
+## Files to Modify
+
+| File | Change |
+|------|--------|
+| `frontend/src/store.js` | Fix `setChart()` to clear derived state. Add `userEmail`, `savedCharts`. Add `loadChart` action |
+| `frontend/src/screens/BirthEntry.jsx` | Pre-fill from existing birthData. Call clear state before recompute |
+| `frontend/src/screens/ChartScreen.jsx` | Add "Edit Details" + "Recompute" buttons |
+| `frontend/src/screens/AuthScreen.jsx` | NEW — email login, chart list, load/delete/new |
+| `frontend/src/components/Nav.jsx` | Add user icon + auth link |
+| `frontend/src/App.jsx` | Add `/auth` route |
+| `backend/main.py` | Add `GET /auth/session/{id}/load`, enforce max 5 in `/auth/link` |
+| `frontend/src/lib/api.js` | Add `loadSession`, `deleteSession` exports |
+
+## Implementation Order
+1. **Fix stale cache** — store.js `setChart()` clears derived state (5 min fix, biggest UX impact)
+2. **Add edit/recompute** — ChartScreen buttons + BirthEntry pre-fill (moderate)
+3. **Build AuthScreen** — email login + chart list + load (main feature)
+4. **Backend max 5 limit** — enforce in `/auth/link` + add `/auth/session/{id}/load`
+5. **Nav integration** — user icon + badge
+
+## Verification
+1. Enter birth data → see chart + research findings
+2. Go to /birth → enter DIFFERENT birth data → compute → research findings are FRESH (not cached)
+3. On ChartScreen → click "Edit Details" → BirthEntry pre-filled → change time → recompute → new chart
+4. Enter email → save chart → refresh browser → enter email → see chart in list → click → loads correctly
+5. Save 5 charts → try 6th → error "Maximum 5 charts reached"
+6. Delete a chart → can now save a new one
+7. BTR rectification → clears research findings → refetches with new chart

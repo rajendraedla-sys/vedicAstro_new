@@ -1,0 +1,131 @@
+# JyotishAI Makefile
+# Convenient commands for Docker management
+
+.PHONY: help build up down restart logs ps clean rebuild shell test
+
+# Default target
+help:
+	@echo "JyotishAI Docker Commands"
+	@echo "========================="
+	@echo ""
+	@echo "Setup:"
+	@echo "  make setup     - Create .env from .env.example"
+	@echo "  make build     - Build all Docker images"
+	@echo "  make rebuild   - Rebuild all images (no cache)"
+	@echo ""
+	@echo "Running:"
+	@echo "  make up        - Start all services"
+	@echo "  make up-d      - Start all services (detached)"
+	@echo "  make down      - Stop all services"
+	@echo "  make restart   - Restart all services"
+	@echo ""
+	@echo "Monitoring:"
+	@echo "  make logs      - View all logs"
+	@echo "  make logs-f    - Follow all logs"
+	@echo "  make ps        - Show running containers"
+	@echo "  make health    - Check service health"
+	@echo ""
+	@echo "Development:"
+	@echo "  make shell-backend  - Shell into backend"
+	@echo "  make shell-frontend - Shell into frontend"
+	@echo "  make test      - Run backend tests"
+	@echo ""
+	@echo "Database:"
+	@echo "  make db-shell  - PostgreSQL shell"
+	@echo "  make db-backup - Backup database"
+	@echo "  make adminer   - Start with Adminer"
+	@echo ""
+	@echo "Cleanup:"
+	@echo "  make clean     - Remove containers and volumes"
+	@echo "  make prune     - Prune Docker system"
+
+# Setup
+setup:
+	@if not exist .env copy .env.example .env
+	@echo "Created .env file. Please update with your API keys."
+
+# Build
+build:
+	docker-compose build
+
+rebuild:
+	docker-compose build --no-cache
+
+# Run
+up:
+	docker-compose up
+
+up-d:
+	docker-compose up -d
+
+down:
+	docker-compose down
+
+restart:
+	docker-compose restart
+
+# Logs
+logs:
+	docker-compose logs
+
+logs-f:
+	docker-compose logs -f
+
+logs-backend:
+	docker-compose logs -f backend
+
+logs-frontend:
+	docker-compose logs -f frontend
+
+# Status
+ps:
+	docker-compose ps
+
+health:
+	@echo "Checking service health..."
+	@curl -s http://localhost:8100/health || echo "Backend: Not responding"
+	@curl -s http://localhost:5050/health || echo "Frontend: Not responding"
+	@docker-compose exec redis redis-cli ping || echo "Redis: Not responding"
+	@docker-compose exec postgres pg_isready -U jyotishai || echo "PostgreSQL: Not responding"
+
+# Shell access
+shell-backend:
+	docker-compose exec backend /bin/bash
+
+shell-frontend:
+	docker-compose exec frontend /bin/sh
+
+# Database
+db-shell:
+	docker-compose exec postgres psql -U jyotishai -d jyotishai
+
+db-backup:
+	@mkdir -p backups
+	docker-compose exec postgres pg_dump -U jyotishai jyotishai > backups/jyotishai_$(shell date +%Y%m%d_%H%M%S).sql
+	@echo "Database backup created in backups/"
+
+# Testing
+test:
+	docker-compose exec backend pytest tests/ -v
+
+# Admin tools
+adminer:
+	docker-compose --profile admin up -d adminer
+	@echo "Adminer available at http://localhost:8180"
+
+# Cleanup
+clean:
+	docker-compose down -v --remove-orphans
+
+prune:
+	docker system prune -f
+	docker volume prune -f
+
+# Development helpers
+dev-backend:
+	docker-compose up -d postgres redis qdrant
+	@echo "Database services started. Run backend locally with:"
+	@echo "  uvicorn api.app:create_app --factory --host 0.0.0.0 --port 8100 --reload"
+
+dev-frontend:
+	cd frontend && npm run dev

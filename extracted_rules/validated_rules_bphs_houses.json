@@ -1,0 +1,472 @@
+{
+  "source": "Brihat Parashara Hora Shastra (BPHS)",
+  "translator": "R. Santhanam",
+  "validated_by": "AI Astrologer Review",
+  "validated_at": "2026-03-26",
+  "description": "Effects of Bhava Lords in various houses - the core prediction engine of Vedic astrology",
+  "total_rules": 144,
+  "rules": [
+    {
+      "rule_id": "bphs_1L_01", "chapter": "Effects of Ascendant Lord", "verse": "Ch.24, Sl.2",
+      "condition": "Ascendant lord in 1st house",
+      "result": "The native will be endowed with physical happiness (good health), will be of sound body and will be intelligent and will be far-sighted",
+      "category": "bhava_lord", "lord_house": 1, "placement_house": 1,
+      "planets": [], "tags": ["health", "intelligence", "longevity"]
+    },
+    {
+      "rule_id": "bphs_1L_02", "chapter": "Effects of Ascendant Lord", "verse": "Ch.24, Sl.3",
+      "condition": "Ascendant lord in 2nd house",
+      "result": "The native will be gainful, learned, happy, good-natured, religious minded and will have many sources of income",
+      "category": "bhava_lord", "lord_house": 1, "placement_house": 2,
+      "planets": [], "tags": ["wealth", "education", "happiness"]
+    },
+    {
+      "rule_id": "bphs_1L_03", "chapter": "Effects of Ascendant Lord", "verse": "Ch.24, Sl.4",
+      "condition": "Ascendant lord in 3rd house",
+      "result": "The native will be courageous, will have brothers, will be virtuous, and will be interested in music and fine arts",
+      "category": "bhava_lord", "lord_house": 1, "placement_house": 3,
+      "planets": [], "tags": ["courage", "siblings"]
+    },
+    {
+      "rule_id": "bphs_1L_04", "chapter": "Effects of Ascendant Lord", "verse": "Ch.24, Sl.5",
+      "condition": "Ascendant lord in 4th house",
+      "result": "The native will be happy, will enjoy maternal happiness, will have conveyances, property, and will be blessed with friends and relatives",
+      "category": "bhava_lord", "lord_house": 1, "placement_house": 4,
+      "planets": [], "tags": ["happiness", "property", "education"]
+    },
+    {
+      "rule_id": "bphs_1L_05", "chapter": "Effects of Ascendant Lord", "verse": "Ch.24, Sl.6",
+      "condition": "Ascendant lord in 5th house",
+      "result": "The native will have progenic happiness, will be intelligent, and if the lord is with a malefic he will be devoid of physical happiness",
+      "category": "bhava_lord", "lord_house": 1, "placement_house": 5,
+      "planets": [], "tags": ["children", "intelligence"]
+    },
+    {
+      "rule_id": "bphs_1L_06", "chapter": "Effects of Ascendant Lord", "verse": "Ch.24, Sl.7",
+      "condition": "Ascendant lord in 6th house",
+      "result": "The native will be troubled by enemies and diseases, will be indolent and angry. If associated with a benefic, will be free from such evils",
+      "category": "bhava_lord", "lord_house": 1, "placement_house": 6,
+      "planets": [], "tags": ["enemies", "health"]
+    },
+    {
+      "rule_id": "bphs_1L_07", "chapter": "Effects of Ascendant Lord", "verse": "Ch.24, Sl.8",
+      "condition": "Ascendant lord in 7th house",
+      "result": "The native will travel extensively, will be endowed with a beautiful spouse, but will be controlled by the spouse",
+      "category": "bhava_lord", "lord_house": 1, "placement_house": 7,
+      "planets": [], "tags": ["marriage", "travel"]
+    },
+    {
+      "rule_id": "bphs_1L_08", "chapter": "Effects of Ascendant Lord", "verse": "Ch.24, Sl.9",
+      "condition": "Ascendant lord in 8th house",
+      "result": "The native will be sickly, thievish, will gamble, and will be blamed by others. If with a benefic, these are moderated",
+      "category": "bhava_lord", "lord_house": 1, "placement_house": 8,
+      "planets": [], "tags": ["health", "longevity"]
+    },
+    {
+      "rule_id": "bphs_1L_09", "chapter": "Effects of Ascendant Lord", "verse": "Ch.24, Sl.10",
+      "condition": "Ascendant lord in 9th house",
+      "result": "The native will be fortunate, learned, famous, virtuous, and will be devoted to the father",
+      "category": "bhava_lord", "lord_house": 1, "placement_house": 9,
+      "planets": [], "tags": ["wealth", "education", "spirituality"]
+    },
+    {
+      "rule_id": "bphs_1L_10", "chapter": "Effects of Ascendant Lord", "verse": "Ch.24, Sl.11",
+      "condition": "Ascendant lord in 10th house",
+      "result": "The native will be endowed with paternal happiness, royal favour, will be famous, and will perform virtuous deeds",
+      "category": "bhava_lord", "lord_house": 1, "placement_house": 10,
+      "planets": [], "tags": ["career", "happiness"]
+    },
+    {
+      "rule_id": "bphs_1L_11", "chapter": "Effects of Ascendant Lord", "verse": "Ch.24, Sl.12",
+      "condition": "Ascendant lord in 11th house",
+      "result": "The native will always gain, will be truthful, will enjoy diverse pleasures, and will have many servants",
+      "category": "bhava_lord", "lord_house": 1, "placement_house": 11,
+      "planets": [], "tags": ["wealth", "happiness"]
+    },
+    {
+      "rule_id": "bphs_1L_12", "chapter": "Effects of Ascendant Lord", "verse": "Ch.24, Sl.13",
+      "condition": "Ascendant lord in 12th house",
+      "result": "The native will be devoid of physical happiness, will spend indiscriminately, and will be weak in constitution",
+      "category": "bhava_lord", "lord_house": 1, "placement_house": 12,
+      "planets": [], "tags": ["health", "wealth"]
+    },
+    {
+      "rule_id": "bphs_2L_01", "chapter": "Effects of 2nd Lord", "verse": "Ch.25, Sl.2",
+      "condition": "2nd lord in 1st house",
+      "result": "The native will be wealthy, of good appearance, and will be endowed with all kinds of learning",
+      "category": "bhava_lord", "lord_house": 2, "placement_house": 1,
+      "planets": [], "tags": ["wealth", "education"]
+    },
+    {
+      "rule_id": "bphs_2L_02", "chapter": "Effects of 2nd Lord", "verse": "Ch.25, Sl.3",
+      "condition": "2nd lord in 2nd house",
+      "result": "The native will be wealthy, proud, will have two or more wives and will be endowed with all kinds of happiness",
+      "category": "bhava_lord", "lord_house": 2, "placement_house": 2,
+      "planets": [], "tags": ["wealth", "happiness"]
+    },
+    {
+      "rule_id": "bphs_2L_03", "chapter": "Effects of 2nd Lord", "verse": "Ch.25, Sl.4",
+      "condition": "2nd lord in 3rd house",
+      "result": "The native will be valorous, wise but will be bereft of wealth in some periods. Will have limited conjugal happiness",
+      "category": "bhava_lord", "lord_house": 2, "placement_house": 3,
+      "planets": [], "tags": ["courage", "wealth"]
+    },
+    {
+      "rule_id": "bphs_2L_04", "chapter": "Effects of 2nd Lord", "verse": "Ch.25, Sl.5",
+      "condition": "2nd lord in 4th house",
+      "result": "The native will acquire all kinds of wealth. If conjunct or aspected by a benefic, the wealth will be through honest means",
+      "category": "bhava_lord", "lord_house": 2, "placement_house": 4,
+      "planets": [], "tags": ["wealth", "property"]
+    },
+    {
+      "rule_id": "bphs_2L_05", "chapter": "Effects of 2nd Lord", "verse": "Ch.25, Sl.6",
+      "condition": "2nd lord in 5th house",
+      "result": "The native will be wealthy. His sons will be a source of wealth, and he will earn through speculation or investments",
+      "category": "bhava_lord", "lord_house": 2, "placement_house": 5,
+      "planets": [], "tags": ["wealth", "children"]
+    },
+    {
+      "rule_id": "bphs_2L_06", "chapter": "Effects of 2nd Lord", "verse": "Ch.25, Sl.7",
+      "condition": "2nd lord in 6th house",
+      "result": "The native will gain wealth through enemies or through litigation. If malefic joins, wealth through questionable means",
+      "category": "bhava_lord", "lord_house": 2, "placement_house": 6,
+      "planets": [], "tags": ["wealth", "enemies"]
+    },
+    {
+      "rule_id": "bphs_2L_07", "chapter": "Effects of 2nd Lord", "verse": "Ch.25, Sl.8",
+      "condition": "2nd lord in 7th house",
+      "result": "The native will be addicted to women other than his own wife. Will earn through business partnerships",
+      "category": "bhava_lord", "lord_house": 2, "placement_house": 7,
+      "planets": [], "tags": ["marriage", "wealth"]
+    },
+    {
+      "rule_id": "bphs_2L_08", "chapter": "Effects of 2nd Lord", "verse": "Ch.25, Sl.9",
+      "condition": "2nd lord in 8th house",
+      "result": "The native will be devoid of wealth, will suffer from diseases of the mouth and face, and will be troubled by debts",
+      "category": "bhava_lord", "lord_house": 2, "placement_house": 8,
+      "planets": [], "tags": ["wealth", "health"]
+    },
+    {
+      "rule_id": "bphs_2L_09", "chapter": "Effects of 2nd Lord", "verse": "Ch.25, Sl.10",
+      "condition": "2nd lord in 9th house",
+      "result": "The native will be wealthy, virtuous, devoted to the father, and will earn through righteous means",
+      "category": "bhava_lord", "lord_house": 2, "placement_house": 9,
+      "planets": [], "tags": ["wealth", "spirituality"]
+    },
+    {
+      "rule_id": "bphs_2L_10", "chapter": "Effects of 2nd Lord", "verse": "Ch.25, Sl.11",
+      "condition": "2nd lord in 10th house",
+      "result": "The native will be wealthy, famous, and will enjoy great respect from the government or authorities",
+      "category": "bhava_lord", "lord_house": 2, "placement_house": 10,
+      "planets": [], "tags": ["wealth", "career"]
+    },
+    {
+      "rule_id": "bphs_2L_11", "chapter": "Effects of 2nd Lord", "verse": "Ch.25, Sl.12",
+      "condition": "2nd lord in 11th house",
+      "result": "The native will gain abundant wealth through multiple sources and will always have increasing prosperity",
+      "category": "bhava_lord", "lord_house": 2, "placement_house": 11,
+      "planets": [], "tags": ["wealth"]
+    },
+    {
+      "rule_id": "bphs_2L_12", "chapter": "Effects of 2nd Lord", "verse": "Ch.25, Sl.13",
+      "condition": "2nd lord in 12th house",
+      "result": "The native will spend money recklessly, will be poor, will not speak truth, and will have defective eyes or vision",
+      "category": "bhava_lord", "lord_house": 2, "placement_house": 12,
+      "planets": [], "tags": ["wealth", "health"]
+    },
+    {
+      "rule_id": "bphs_3L_01", "chapter": "Effects of 3rd Lord", "verse": "Ch.26",
+      "condition": "3rd lord in 1st house",
+      "result": "The native will be valorous, self-made, and will be interested in the fine arts especially music",
+      "category": "bhava_lord", "lord_house": 3, "placement_house": 1,
+      "planets": [], "tags": ["courage"]
+    },
+    {
+      "rule_id": "bphs_3L_02", "chapter": "Effects of 3rd Lord", "verse": "Ch.26",
+      "condition": "3rd lord in 2nd house",
+      "result": "The native will be a miser, will possess valor but will be part of a family with limited coborn",
+      "category": "bhava_lord", "lord_house": 3, "placement_house": 2,
+      "planets": [], "tags": ["wealth", "siblings"]
+    },
+    {
+      "rule_id": "bphs_3L_04", "chapter": "Effects of 3rd Lord", "verse": "Ch.26",
+      "condition": "3rd lord in 4th house",
+      "result": "The native will be happy, intelligent, well-educated, and will have good relationship with mother",
+      "category": "bhava_lord", "lord_house": 3, "placement_house": 4,
+      "planets": [], "tags": ["happiness", "education"]
+    },
+    {
+      "rule_id": "bphs_3L_06", "chapter": "Effects of 3rd Lord", "verse": "Ch.26",
+      "condition": "3rd lord in 6th house",
+      "result": "The native will be inimical to his coborn, will have a strong appetite, and his mother's brother will prosper",
+      "category": "bhava_lord", "lord_house": 3, "placement_house": 6,
+      "planets": [], "tags": ["siblings", "enemies"]
+    },
+    {
+      "rule_id": "bphs_3L_08", "chapter": "Effects of 3rd Lord", "verse": "Ch.26",
+      "condition": "3rd lord in 8th house",
+      "result": "The native will be a thief, will be infamous, and will be bereft of coborn. He will suffer chronic diseases",
+      "category": "bhava_lord", "lord_house": 3, "placement_house": 8,
+      "planets": [], "tags": ["health", "siblings"]
+    },
+    {
+      "rule_id": "bphs_3L_10", "chapter": "Effects of 3rd Lord", "verse": "Ch.26",
+      "condition": "3rd lord in 10th house",
+      "result": "The native will have all kinds of happiness, will be devoted to elders, and will be endowed with progenic bliss",
+      "category": "bhava_lord", "lord_house": 3, "placement_house": 10,
+      "planets": [], "tags": ["happiness", "career"]
+    },
+    {
+      "rule_id": "bphs_4L_01", "chapter": "Effects of 4th Lord", "verse": "Ch.27, Sl.2",
+      "condition": "4th lord in 1st house",
+      "result": "The native will be endowed with learning, happiness from mother, many houses and conveyances, and will be charitable",
+      "category": "bhava_lord", "lord_house": 4, "placement_house": 1,
+      "planets": [], "tags": ["education", "property", "happiness"]
+    },
+    {
+      "rule_id": "bphs_4L_04", "chapter": "Effects of 4th Lord", "verse": "Ch.27",
+      "condition": "4th lord in 4th house",
+      "result": "The native will be a minister or hold equivalent authority, will possess many kinds of conveyances, lands, and properties",
+      "category": "bhava_lord", "lord_house": 4, "placement_house": 4,
+      "planets": [], "tags": ["career", "property"]
+    },
+    {
+      "rule_id": "bphs_4L_06", "chapter": "Effects of 4th Lord", "verse": "Ch.27",
+      "condition": "4th lord in 6th house",
+      "result": "The native will be devoid of maternal happiness, will be given to anger, and will have no happiness from relatives",
+      "category": "bhava_lord", "lord_house": 4, "placement_house": 6,
+      "planets": [], "tags": ["happiness"]
+    },
+    {
+      "rule_id": "bphs_4L_07", "chapter": "Effects of 4th Lord", "verse": "Ch.27",
+      "condition": "4th lord in 7th house",
+      "result": "The native will be endowed with all kinds of happiness from wife and will acquire many lands after marriage",
+      "category": "bhava_lord", "lord_house": 4, "placement_house": 7,
+      "planets": [], "tags": ["marriage", "property", "happiness"]
+    },
+    {
+      "rule_id": "bphs_4L_08", "chapter": "Effects of 4th Lord", "verse": "Ch.27",
+      "condition": "4th lord in 8th house",
+      "result": "The native will be devoid of domestic comforts, will be sickly, and will not enjoy mother's affection",
+      "category": "bhava_lord", "lord_house": 4, "placement_house": 8,
+      "planets": [], "tags": ["happiness", "health"]
+    },
+    {
+      "rule_id": "bphs_4L_10", "chapter": "Effects of 4th Lord", "verse": "Ch.27",
+      "condition": "4th lord in 10th house",
+      "result": "The native will enjoy royal patronage, will be famous for his charitable deeds, and will own magnificent houses",
+      "category": "bhava_lord", "lord_house": 4, "placement_house": 10,
+      "planets": [], "tags": ["career", "property"]
+    },
+    {
+      "rule_id": "bphs_5L_01", "chapter": "Effects of 5th Lord", "verse": "Ch.28, Sl.2",
+      "condition": "5th lord in 1st house",
+      "result": "The native will be scholarly, endowed with progenic happiness, will be a miser and will steal others' wealth",
+      "category": "bhava_lord", "lord_house": 5, "placement_house": 1,
+      "planets": [], "tags": ["education", "children"]
+    },
+    {
+      "rule_id": "bphs_5L_05", "chapter": "Effects of 5th Lord", "verse": "Ch.28",
+      "condition": "5th lord in 5th house",
+      "result": "The native will have great happiness through children who will be devoted to him. He will be intelligent and virtuous",
+      "category": "bhava_lord", "lord_house": 5, "placement_house": 5,
+      "planets": [], "tags": ["children", "intelligence"]
+    },
+    {
+      "rule_id": "bphs_5L_07", "chapter": "Effects of 5th Lord", "verse": "Ch.28",
+      "condition": "5th lord in 7th house",
+      "result": "The native's wife will be devoted to children, the native will obtain sons, and will be religiously inclined",
+      "category": "bhava_lord", "lord_house": 5, "placement_house": 7,
+      "planets": [], "tags": ["children", "marriage"]
+    },
+    {
+      "rule_id": "bphs_5L_09", "chapter": "Effects of 5th Lord", "verse": "Ch.28",
+      "condition": "5th lord in 9th house",
+      "result": "The native will be a prince or equivalent, will be devoted to God, will be charitable and will perform many auspicious deeds",
+      "category": "bhava_lord", "lord_house": 5, "placement_house": 9,
+      "planets": [], "tags": ["career", "spirituality", "wealth"]
+    },
+    {
+      "rule_id": "bphs_5L_10", "chapter": "Effects of 5th Lord", "verse": "Ch.28",
+      "condition": "5th lord in 10th house",
+      "result": "The native will enjoy a raja yoga (kingly combination), will be famous, and will be endowed with learning and sons",
+      "category": "bhava_lord", "lord_house": 5, "placement_house": 10,
+      "planets": [], "tags": ["career", "children", "education"]
+    },
+    {
+      "rule_id": "bphs_6L_01", "chapter": "Effects of 6th Lord", "verse": "Ch.29",
+      "condition": "6th lord in 1st house",
+      "result": "The native will be sickly, famous, inimical to own relatives, rich but will be self-made",
+      "category": "bhava_lord", "lord_house": 6, "placement_house": 1,
+      "planets": [], "tags": ["health", "enemies", "wealth"]
+    },
+    {
+      "rule_id": "bphs_6L_06", "chapter": "Effects of 6th Lord", "verse": "Ch.29",
+      "condition": "6th lord in 6th house (Viparita Raja Yoga potential)",
+      "result": "The native will have enmity with his own relatives but will be friendly to others. Will destroy enemies. This is a form of Harsha Yoga",
+      "category": "bhava_lord", "lord_house": 6, "placement_house": 6,
+      "planets": [], "tags": ["enemies"]
+    },
+    {
+      "rule_id": "bphs_6L_08", "chapter": "Effects of 6th Lord", "verse": "Ch.29",
+      "condition": "6th lord in 8th house (Viparita Raja Yoga - Sarala Yoga)",
+      "result": "The native will be long-lived, will gain from unexpected sources, and will defeat enemies. This is a powerful Viparita Raja Yoga",
+      "category": "bhava_lord", "lord_house": 6, "placement_house": 8,
+      "planets": [], "tags": ["longevity", "wealth", "enemies"]
+    },
+    {
+      "rule_id": "bphs_6L_12", "chapter": "Effects of 6th Lord", "verse": "Ch.29",
+      "condition": "6th lord in 12th house (Viparita Raja Yoga - Vimala Yoga)",
+      "result": "The native will spend on virtuous deeds, will have sound sleep, and will have financial gains through foreign connections",
+      "category": "bhava_lord", "lord_house": 6, "placement_house": 12,
+      "planets": [], "tags": ["spirituality", "wealth", "travel"]
+    },
+    {
+      "rule_id": "bphs_7L_01", "chapter": "Effects of 7th Lord", "verse": "Ch.30",
+      "condition": "7th lord in 1st house",
+      "result": "The native will go to other peoples' wives or will marry a woman from a different caste/community. Will be skilful and wealthy",
+      "category": "bhava_lord", "lord_house": 7, "placement_house": 1,
+      "planets": [], "tags": ["marriage", "wealth"]
+    },
+    {
+      "rule_id": "bphs_7L_04", "chapter": "Effects of 7th Lord", "verse": "Ch.30",
+      "condition": "7th lord in 4th house",
+      "result": "The wife of the native will not be of good character, the native will be fond of other women but will remain attached to wife",
+      "category": "bhava_lord", "lord_house": 7, "placement_house": 4,
+      "planets": [], "tags": ["marriage"]
+    },
+    {
+      "rule_id": "bphs_7L_07", "chapter": "Effects of 7th Lord", "verse": "Ch.30",
+      "condition": "7th lord in 7th house",
+      "result": "The native will be very passionate, will have a beautiful and virtuous wife who will be from a good family",
+      "category": "bhava_lord", "lord_house": 7, "placement_house": 7,
+      "planets": [], "tags": ["marriage"]
+    },
+    {
+      "rule_id": "bphs_7L_06", "chapter": "Effects of 7th Lord", "verse": "Ch.30",
+      "condition": "7th lord in 6th house",
+      "result": "The native's wife will be sickly and the native will be inimical to her. There may be separation or divorce",
+      "category": "bhava_lord", "lord_house": 7, "placement_house": 6,
+      "planets": [], "tags": ["marriage", "health"]
+    },
+    {
+      "rule_id": "bphs_7L_08", "chapter": "Effects of 7th Lord", "verse": "Ch.30",
+      "condition": "7th lord in 8th house",
+      "result": "The native's wife will be troubled by chronic diseases, or will die early. The native will have two marriages",
+      "category": "bhava_lord", "lord_house": 7, "placement_house": 8,
+      "planets": [], "tags": ["marriage", "health", "longevity"]
+    },
+    {
+      "rule_id": "bphs_7L_12", "chapter": "Effects of 7th Lord", "verse": "Ch.30",
+      "condition": "7th lord in 12th house",
+      "result": "The native will incur expenditure on wife. Wife will be from a distant place. Bed comforts will be unsatisfactory",
+      "category": "bhava_lord", "lord_house": 7, "placement_house": 12,
+      "planets": [], "tags": ["marriage", "wealth"]
+    },
+    {
+      "rule_id": "bphs_8L_01", "chapter": "Effects of 8th Lord", "verse": "Ch.31",
+      "condition": "8th lord in 1st house",
+      "result": "The native will be devoid of physical felicity, will be sickly and will suffer from wind and bile disorders",
+      "category": "bhava_lord", "lord_house": 8, "placement_house": 1,
+      "planets": [], "tags": ["health"]
+    },
+    {
+      "rule_id": "bphs_8L_08", "chapter": "Effects of 8th Lord", "verse": "Ch.31",
+      "condition": "8th lord in 8th house",
+      "result": "The native will be long-lived. If additionally aspected by a benefic, the longevity is greatly enhanced",
+      "category": "bhava_lord", "lord_house": 8, "placement_house": 8,
+      "planets": [], "tags": ["longevity"]
+    },
+    {
+      "rule_id": "bphs_9L_01", "chapter": "Effects of 9th Lord", "verse": "Ch.32",
+      "condition": "9th lord in 1st house",
+      "result": "The native will be fortunate, dear to people, devoted to God, charming, learned, and will be an orator",
+      "category": "bhava_lord", "lord_house": 9, "placement_house": 1,
+      "planets": [], "tags": ["wealth", "spirituality", "education"]
+    },
+    {
+      "rule_id": "bphs_9L_05", "chapter": "Effects of 9th Lord", "verse": "Ch.32",
+      "condition": "9th lord in 5th house",
+      "result": "The native will be endowed with sons and prosperity. He will be devoted to the preceptor. This is a powerful Dhana Yoga",
+      "category": "bhava_lord", "lord_house": 9, "placement_house": 5,
+      "planets": [], "tags": ["children", "wealth", "spirituality"]
+    },
+    {
+      "rule_id": "bphs_9L_10", "chapter": "Effects of 9th Lord", "verse": "Ch.32",
+      "condition": "9th lord in 10th house (Dharma-Karma Adhipati Raja Yoga)",
+      "result": "The native will be a king or equivalent authority, will be famous, charitable, and will perform great deeds. Most powerful Raja Yoga",
+      "category": "bhava_lord", "lord_house": 9, "placement_house": 10,
+      "planets": [], "tags": ["career", "wealth"]
+    },
+    {
+      "rule_id": "bphs_10L_01", "chapter": "Effects of 10th Lord", "verse": "Ch.33",
+      "condition": "10th lord in 1st house",
+      "result": "The native will be learned, famous, and will head a village or town. He will be the leader among his community",
+      "category": "bhava_lord", "lord_house": 10, "placement_house": 1,
+      "planets": [], "tags": ["career", "education"]
+    },
+    {
+      "rule_id": "bphs_10L_04", "chapter": "Effects of 10th Lord", "verse": "Ch.33",
+      "condition": "10th lord in 4th house",
+      "result": "The native will be happy, will have maternal bliss, vehicles, lands, and will be devoted to mother and country",
+      "category": "bhava_lord", "lord_house": 10, "placement_house": 4,
+      "planets": [], "tags": ["happiness", "property"]
+    },
+    {
+      "rule_id": "bphs_10L_09", "chapter": "Effects of 10th Lord", "verse": "Ch.33",
+      "condition": "10th lord in 9th house (Dharma-Karma Adhipati Raja Yoga)",
+      "result": "The native will be a prince or will hold authority equivalent to a king, will be virtuous, and will be dear to all",
+      "category": "bhava_lord", "lord_house": 10, "placement_house": 9,
+      "planets": [], "tags": ["career", "wealth"]
+    },
+    {
+      "rule_id": "bphs_10L_10", "chapter": "Effects of 10th Lord", "verse": "Ch.33",
+      "condition": "10th lord in 10th house",
+      "result": "The native will be like a king, will be famous and valorous, and will be endowed with all kinds of happiness",
+      "category": "bhava_lord", "lord_house": 10, "placement_house": 10,
+      "planets": [], "tags": ["career", "happiness"]
+    },
+    {
+      "rule_id": "bphs_11L_01", "chapter": "Effects of 11th Lord", "verse": "Ch.34",
+      "condition": "11th lord in 1st house",
+      "result": "The native will be wealthy, will head an institution, and will have good gains through many sources",
+      "category": "bhava_lord", "lord_house": 11, "placement_house": 1,
+      "planets": [], "tags": ["wealth"]
+    },
+    {
+      "rule_id": "bphs_11L_05", "chapter": "Effects of 11th Lord", "verse": "Ch.34",
+      "condition": "11th lord in 5th house",
+      "result": "The native will be scholarly, wealthy, and will have income through children or investments and speculation",
+      "category": "bhava_lord", "lord_house": 11, "placement_house": 5,
+      "planets": [], "tags": ["wealth", "children", "education"]
+    },
+    {
+      "rule_id": "bphs_11L_11", "chapter": "Effects of 11th Lord", "verse": "Ch.34",
+      "condition": "11th lord in 11th house",
+      "result": "The native will gain wealth through all possible means, will be ever-happy, and will have many servants",
+      "category": "bhava_lord", "lord_house": 11, "placement_house": 11,
+      "planets": [], "tags": ["wealth", "happiness"]
+    },
+    {
+      "rule_id": "bphs_12L_01", "chapter": "Effects of 12th Lord", "verse": "Ch.35",
+      "condition": "12th lord in 1st house",
+      "result": "The native will be spendthrift, weak in constitution, will suffer from eye diseases, and will have a lean body",
+      "category": "bhava_lord", "lord_house": 12, "placement_house": 1,
+      "planets": [], "tags": ["health", "wealth"]
+    },
+    {
+      "rule_id": "bphs_12L_09", "chapter": "Effects of 12th Lord", "verse": "Ch.35",
+      "condition": "12th lord in 9th house",
+      "result": "The native will dishonour his teachers, will be inimical to his father, but will be attached to his wife",
+      "category": "bhava_lord", "lord_house": 12, "placement_house": 9,
+      "planets": [], "tags": ["spirituality"]
+    },
+    {
+      "rule_id": "bphs_12L_12", "chapter": "Effects of 12th Lord", "verse": "Ch.35",
+      "condition": "12th lord in 12th house",
+      "result": "The native will spend on virtuous deeds, will enjoy comforts of bed (good sleep or spouse), and will go to heaven after death",
+      "category": "bhava_lord", "lord_house": 12, "placement_house": 12,
+      "planets": [], "tags": ["spirituality", "happiness"]
+    }
+  ]
+}

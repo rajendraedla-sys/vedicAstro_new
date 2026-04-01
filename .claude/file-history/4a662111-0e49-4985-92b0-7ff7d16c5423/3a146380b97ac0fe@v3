@@ -1,0 +1,186 @@
+# JyotishAI: Complete Reasoning Architecture
+
+## The Goal
+
+Answer: "Why now → what exactly → how it unfolds → what it leads to → what to do"
+
+## `contextual_rag.py` — The Complete Pipeline
+
+### 7 Phases Per Topic
+
+```
+PHASE 1: ANCHOR
+  compute_dominant_factors()        → Top 3 planets + Top 2 houses (from chart_reasoning.py)
+  infer_life_state(age, dasha)      → "exploration phase", "career confusion"
+  generate_narrative_anchor(topic)  → 3 variants (psychological/practical/predictive), pick by topic
+
+PHASE 2: RETRIEVE
+  _build_contextual_queries()       → 5 chart-specific Qdrant queries (rules + chunks)
+
+PHASE 3: RANK + FILTER
+  _dasha_weighted_ranking()         → dasha(0.3) + transit(0.2) + strength(0.2) + house(0.15) + planet(0.1) + lagna(0.05)
+  _suppress_noise()                 → if not dasha_match and strength < 40: score *= 0.3
+  _life_stage_filter()              → Remove age-irrelevant results
+  _compress()                       → TOP 3 rules + TOP 2 passages (max 1200 tokens)
+
+PHASE 4: REASON
+  _resolve_conflicts()              → Priority: dasha > transit > shadbala > dignity
+  _meta_confidence_check()          → if contradiction_score > threshold: flag LOW CONFIDENCE
+
+PHASE 5: TRANSLATE
+  _translate_to_events(age)         → Context-aware event mapping
+  _multi_layer_event()              → Trigger → Event → Behavior → Outcome → Long-term effect
+  _generate_negative_predictions()  → "Marriage NOT likely before 2027 due to X"
+  _compute_intensity()              → mild / significant / life-changing
+  _second_order_effects()           → event → consequence → long-term impact
+
+PHASE 6: TIME
+  _narrow_event_window()            → dasha_overlap + transit_hit + ashtakavarga = "Apr 10 – May 5, 2026"
+  _generate_transition_effect()     → "Moon AD ending → Mars AD: emotional→action shift"
+
+PHASE 7: FORMAT
+  _build_reasoning_scaffold()       → 9-step structured prompt
+  _situational_remedies()           → problem→behavioral remedy (not just "chant mantra")
+
+Output: ContextualKnowledge(anchor, knowledge, events, conflicts, timing, remedies, confidence, scaffold)
+```
+
+### Ranking Formula
+
+```python
+score = base_semantic
+    + (dasha_match * 0.30)     # Rule mentions current MD/AD lord
+    + (transit_support * 0.20)  # Jupiter/Saturn transit supports topic
+    + (strength_match * 0.20)   # Planet strong by shadbala
+    + (house_match * 0.15)      # Rule relates to topic house
+    + (planet_match * 0.10)     # Rule mentions planet in chart
+    + (lagna_match * 0.05)      # Rule matches this lagna
+
+# Suppression
+if not dasha_match and strength < 40:
+    score *= 0.3
+```
+
+### Conflict Resolution Priority
+
+```
+1. Dasha activation (what's ACTIVE now overrides what EXISTS)
+2. Transit trigger (external energizer)
+3. Shadbala strength (inherent power)
+4. Dignity (sign-based strength)
+```
+
+### Multi-Layer Event Model
+
+```python
+event = {
+    "trigger": "Rahu-Moon dasha activates 7th house",
+    "event": "relationship exploration",
+    "behavior": "trying multiple connections, emotional attachment",
+    "outcome": "delayed clarity about partner choice",
+    "long_term": "discoveries now inform better choice at age 26-28",
+    "intensity": "significant",
+    "confidence": "MODERATE"
+}
+```
+
+### Negative Predictions
+
+```python
+# Explicitly state what WON'T happen
+negatives = []
+if topic == "marriage" and age < 24 and no_dasha_support_for_7th:
+    negatives.append("Marriage NOT likely before 2028 — 7th house not activated by current dasha")
+```
+
+### Situational Remedies
+
+```python
+# Map problem → behavioral remedy (not just mantras)
+BEHAVIORAL_REMEDIES = {
+    "emotional_instability": "Fixed routine: consistent sleep, journaling, avoid impulsive decisions",
+    "career_confusion": "Informational interviews in 3 fields, 30-day trial projects, mentor connection",
+    "relationship_obsession": "Set clear boundaries, delay major commitments until AD changes",
+    "financial_risk": "No speculation until Saturn transit passes, build 6-month emergency fund",
+}
+# Spiritual remedies ONLY as supplement, and ONLY for functional benefics
+```
+
+### LLM Reasoning Scaffold
+
+```
+CORE STORY: {narrative_anchor}
+
+REASONING STEPS (follow exactly):
+1. DOMINANT FACTOR: What single factor matters most? (cite planet power score)
+2. CLASSICAL EVIDENCE: Which 1-2 passages support this? (cite source)
+3. CONFLICT: Is there a contradicting factor? Which wins and WHY? (cite resolution priority)
+4. TRANSIT TRIGGER: Why is this active NOW? (cite current transit position)
+5. REAL-LIFE EVENT: Trigger → Event → Behavior → Outcome → Long-term effect
+6. WHAT WILL NOT HAPPEN: State 1 explicit negative prediction with reason
+7. TIMING: Exact month range with confidence (HIGH/MODERATE/LOW)
+8. TRANSITION: What changes internally when current AD ends?
+9. RISK: What goes wrong if energy misused? Behavioral remedy.
+10. ACTION: One specific thing to do in next 3 months.
+
+RULES:
+- Classical knowledge is SUPPORTING EVIDENCE, not the driver
+- Computed findings (planet positions, strength scores) are PRIMARY
+- Every claim must cite a specific data point from FINDINGS
+- State confidence level (HIGH/MODERATE/LOW) for every prediction
+```
+
+### Narrative Anchor Variants
+
+```python
+anchor_modes = {
+    "career": "practical",      # "Your career is entering a discovery phase..."
+    "marriage": "psychological", # "You feel pulled toward connection but uncertain..."
+    "wealth": "practical",       # "Income patterns are shifting..."
+    "health": "practical",       # "Physical energy patterns indicate..."
+    "children": "predictive",    # "The next 2 years bring..."
+    "education": "practical",    # "Learning direction becomes clear..."
+    "spiritual": "psychological" # "Inner landscape is transforming..."
+}
+```
+
+### Feedback Learning (Phase 2 — After Initial Release)
+
+```python
+# Store predictions for future validation
+prediction_log = {
+    "chart_id": "...",
+    "event": "career_start",
+    "predicted_window": "2026-04 to 2026-08",
+    "confidence": "HIGH",
+    "rules_used": ["rule_id_1", "rule_id_2"],
+    "user_feedback": None  # Filled later: "correct" / "wrong" / "partial"
+}
+
+# Future: if user_feedback == "wrong": reduce_weight(rule_sources)
+```
+
+## Files Modified
+
+| File | Change |
+|------|--------|
+| `contextual_rag.py` | **NEW** — 7-phase pipeline: anchor→retrieve→rank→reason→translate→time→format |
+| `horoscope_engine.py` | `_build_chapter_context()` — call contextual RAG, pass anchor + knowledge |
+| `chapter_assembler.py` | `ChapterContext` — add `classical_passages`, `narrative_anchor`, `event_predictions` fields |
+| `intelligent_narrative_generator.py` | System prompt + templates — add anchor, scaffold, classical knowledge section |
+
+## Verification
+
+1. Generate report: Capricorn lagna, age 22, Rahu-Moon dasha
+2. Narrative anchor appears at top ("You are in an exploration phase...")
+3. Only 3 rules + 2 passages in LLM context
+4. Rahu/Moon rules ranked higher than non-dasha rules
+5. Marriage rules suppressed for age 22
+6. Multi-layer events: trigger→event→behavior→outcome→long-term
+7. Negative prediction stated: "Marriage NOT likely before 2028"
+8. Transition effect: "When Moon AD ends, expect shift from emotional to..."
+9. Confidence labels: HIGH/MODERATE/LOW
+10. Behavioral remedies, not just mantras
+11. Classical text cited as SUPPORT, not driver
+12. LLM output follows 10-step reasoning scaffold
+13. Stop Qdrant → verify fallback works

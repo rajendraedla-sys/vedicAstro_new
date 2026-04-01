@@ -1,0 +1,92 @@
+ChartScreen.jsx:100  POST http://192.168.2.68:5000/api/horoscope/report 400 (Bad Request)
+generateReport @ ChartScreen.jsx:100
+await in generateReport
+callCallback2 @ chunk-NUMECXU6.js?v=d01ed9d2:3674
+invokeGuardedCallbackDev @ chunk-NUMECXU6.js?v=d01ed9d2:3699
+invokeGuardedCallback @ chunk-NUMECXU6.js?v=d01ed9d2:3733
+invokeGuardedCallbackAndCatchFirstError @ chunk-NUMECXU6.js?v=d01ed9d2:3736
+executeDispatch @ chunk-NUMECXU6.js?v=d01ed9d2:7014
+processDispatchQueueItemsInOrder @ chunk-NUMECXU6.js?v=d01ed9d2:7034
+processDispatchQueue @ chunk-NUMECXU6.js?v=d01ed9d2:7043
+dispatchEventsForPlugins @ chunk-NUMECXU6.js?v=d01ed9d2:7051
+(anonymous) @ chunk-NUMECXU6.js?v=d01ed9d2:7174
+batchedUpdates$1 @ chunk-NUMECXU6.js?v=d01ed9d2:18913
+batchedUpdates @ chunk-NUMECXU6.js?v=d01ed9d2:3579
+dispatchEventForPluginEventSystem @ chunk-NUMECXU6.js?v=d01ed9d2:7173
+dispatchEventWithEnableCapturePhaseSelectiveHydrationWithoutDiscreteEventReplay @ chunk-NUMECXU6.js?v=d01ed9d2:5478
+dispatchEvent @ chunk-NUMECXU6.js?v=d01ed9d2:5472
+dispatchDiscreteEvent @ chunk-NUMECXU6.js?v=d01ed9d2:5449Understand this error
+ChartScreen.jsx:118 Report generation error: Error: Failed to generate report
+    at generateReport (ChartScreen.jsx:112:15)
+generateReport @ ChartScreen.jsx:118
+await in generateReport
+callCallback2 @ chunk-NUMECXU6.js?v=d01ed9d2:3674
+invokeGuardedCallbackDev @ chunk-NUMECXU6.js?v=d01ed9d2:3699
+invokeGuardedCallback @ chunk-NUMECXU6.js?v=d01ed9d2:3733
+invokeGuardedCallbackAndCatchFirstError @ chunk-NUMECXU6.js?v=d01ed9d2:3736
+executeDispatch @ chunk-NUMECXU6.js?v=d01ed9d2:7014
+processDispatchQueueItemsInOrder @ chunk-NUMECXU6.js?v=d01ed9d2:7034
+processDispatchQueue @ chunk-NUMECXU6.js?v=d01ed9d2:7043
+dispatchEventsForPlugins @ chunk-NUMECXU6.js?v=d01ed9d2:7051
+(anonymous) @ chunk-NUMECXU6.js?v=d01ed9d2:7174
+batchedUpdates$1 @ chunk-NUMECXU6.js?v=d01ed9d2:18913
+batchedUpdates @ chunk-NUMECXU6.js?v=d01ed9d2:3579
+dispatchEventForPluginEventSystem @ chunk-NUMECXU6.js?v=d01ed9d2:7173
+dispatchEventWithEnableCapturePhaseSelectiveHydrationWithoutDiscreteEventReplay @ chunk-NUMECXU6.js?v=d01ed9d2:5478
+dispatchEvent @ chunk-NUMECXU6.js?v=d01ed9d2:5472
+dispatchDiscreteEvent @ chunk-NUMECXU6.js?v=d01ed9d2:5449Understand this error
+ChartScreen.jsx:68  POST http://192.168.2.68:5000/api/horoscope/report/intelligent/v2 400 (Bad Request)
+generateReport @ ChartScreen.jsx:68
+callCallback2 @ chunk-NUMECXU6.js?v=d01ed9d2:3674
+invokeGuardedCallbackDev @ chunk-NUMECXU6.js?v=d01ed9d2:3699
+invokeGuardedCallback @ chunk-NUMECXU6.js?v=d01ed9d2:3733
+invokeGuardedCallbackAndCatchFirstError @ chunk-NUMECXU6.js?v=d01ed9d2:3736
+executeDispatch @ chunk-NUMECXU6.js?v=d01ed9d2:7014
+processDispatchQueueItemsInOrder @ chunk-NUMECXU6.js?v=d01ed9d2:7034
+processDispatchQueue @ chunk-NUMECXU6.js?v=d01ed9d2:7043
+dispatchEventsForPlugins @ chunk-NUMECXU6.js?v=d01ed9d2:7051
+(anonymous) @ chunk-NUMECXU6.js?v=d01ed9d2:7174
+batchedUpdates$1 @ chunk-NUMECXU6.js?v=d01ed9d2:18913
+batchedUpdates @ chunk-NUMECXU6.js?v=d01ed9d2:3579
+dispatchEventForPluginEventSystem @ chunk-NUMECXU6.js?v=d01ed9d2:7173
+dispatchEventWithEnableCapturePhaseSelectiveHydrationWithoutDiscreteEventReplay @ chunk-NUMECXU6.js?v=d01ed9d2:5478
+dispatchEvent @ chunk-NUMECXU6.js?v=d01ed9d2:5472
+dispatchDiscreteEvent @ chunk-NUMECXU6.js?v=d01ed9d2:5449Understand this error
+ChartScreen.jsx:87  POST http://192.168.2.68:5000/api/horoscope/report/enhanced 400 (Bad Request)
+generateReport @ ChartScreen.jsx:87
+await in generateReport
+callCallback2 @ chunk-NUMECXU6.js?v=d01ed9d2:3674
+invokeGuardedCallbackDev @ chunk-NUMECXU6.js?v=d01ed9d2:3699
+invokeGuardedCallback @ chunk-NUMECXU6.js?v=d01ed9d2:3733
+invokeGuardedCallbackAndCatchFirstError @ chunk-NUMECXU6.js?v=d01ed9d2:3736
+executeDispatch @ chunk-NUMECXU6.js?v=d01ed9d2:7014
+processDispatchQueueItemsInOrder @ chunk-NUMECXU6.js?v=d01ed9d2:7034
+processDispatchQueue @ chunk-NUMECXU6.js?v=d01ed9d2:7043
+dispatchEventsForPlugins @ chunk-NUMECXU6.js?v=d01ed9d2:7051
+(anonymous) @ chunk-NUMECXU6.js?v=d01ed9d2:7174
+batchedUpdates$1 @ chunk-NUMECXU6.js?v=d01ed9d2:18913
+batchedUpdates @ chunk-NUMECXU6.js?v=d01ed9d2:3579
+dispatchEventForPluginEventSystem @ chunk-NUMECXU6.js?v=d01ed9d2:7173
+dispatchEventWithEnableCapturePhaseSelectiveHydrationWithoutDiscreteEventReplay @ chunk-NUMECXU6.js?v=d01ed9d2:5478
+dispatchEvent @ chunk-NUMECXU6.js?v=d01ed9d2:5472
+dispatchDiscreteEvent @ chunk-NUMECXU6.js?v=d01ed9d2:5449Understand this error
+ChartScreen.jsx:100  POST http://192.168.2.68:5000/api/horoscope/report 400 (Bad Request)
+generateReport @ ChartScreen.jsx:100
+await in generateReport
+callCallback2 @ chunk-NUMECXU6.js?v=d01ed9d2:3674
+invokeGuardedCallbackDev @ chunk-NUMECXU6.js?v=d01ed9d2:3699
+invokeGuardedCallback @ chunk-NUMECXU6.js?v=d01ed9d2:3733
+invokeGuardedCallbackAndCatchFirstError @ chunk-NUMECXU6.js?v=d01ed9d2:3736
+executeDispatch @ chunk-NUMECXU6.js?v=d01ed9d2:7014
+processDispatchQueueItemsInOrder @ chunk-NUMECXU6.js?v=d01ed9d2:7034
+processDispatchQueue @ chunk-NUMECXU6.js?v=d01ed9d2:7043
+dispatchEventsForPlugins @ chunk-NUMECXU6.js?v=d01ed9d2:7051
+(anonymous) @ chunk-NUMECXU6.js?v=d01ed9d2:7174
+batchedUpdates$1 @ chunk-NUMECXU6.js?v=d01ed9d2:18913
+batchedUpdates @ chunk-NUMECXU6.js?v=d01ed9d2:3579
+dispatchEventForPluginEventSystem @ chunk-NUMECXU6.js?v=d01ed9d2:7173
+dispatchEventWithEnableCapturePhaseSelectiveHydrationWithoutDiscreteEventReplay @ chunk-NUMECXU6.js?v=d01ed9d2:5478
+dispatchEvent @ chunk-NUMECXU6.js?v=d01ed9d2:5472
+dispatchDiscreteEvent @ chunk-NUMECXU6.js?v=d01ed9d2:5449Understand this error
+ChartScreen.jsx:118 Report generation error: Error: Failed to generate report
+    at generateReport (ChartScreen.jsx:112:15)

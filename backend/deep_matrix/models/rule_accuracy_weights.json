@@ -1,0 +1,71 @@
+{
+  "domain_accuracy": {
+    "foreign_settlement": 0.75,
+    "general": 0.546,
+    "career": 0.81,
+    "marriage": 0.765
+  },
+  "rule_weights": {
+    "foreign_settlement": {
+      "accuracy": 0.75,
+      "reliability_stars": 3,
+      "sample_count": 20,
+      "conditions": {
+        "None_lagna": 0.75
+      },
+      "improvements": []
+    },
+    "q6_health": {
+      "accuracy": 0.0,
+      "reliability_stars": 1,
+      "sample_count": 4,
+      "conditions": {
+        "None_lagna": 0.0
+      },
+      "improvements": []
+    },
+    "q12_personality": {
+      "accuracy": 1.0,
+      "reliability_stars": 3,
+      "sample_count": 4,
+      "conditions": {
+        "None_lagna": 1.0
+      },
+      "improvements": []
+    },
+    "career": {
+      "accuracy": 0.81,
+      "reliability_stars": 3,
+      "sample_count": 21,
+      "conditions": {
+        "None_lagna": 0.824
+      },
+      "improvements": []
+    },
+    "marriage": {
+      "accuracy": 0.765,
+      "reliability_stars": 3,
+      "sample_count": 17,
+      "conditions": {
+        "None_lagna": 1.0
+      },
+      "improvements": []
+    },
+    "q13_financial": {
+      "accuracy": 0.667,
+      "reliability_stars": 2,
+      "sample_count": 3,
+      "conditions": {
+        "None_lagna": 1.0
+      },
+      "improvements": []
+    }
+  },
+  "analysis_run_id": "07cb93b1",
+  "last_analysis": "2026-03-31T23:35:48.484603",
+  "feedback_count": 26,
+  "rules_analyzed": 6,
+  "conflicts": 1,
+  "hypotheses": 0,
+  "improvements": 0
+}

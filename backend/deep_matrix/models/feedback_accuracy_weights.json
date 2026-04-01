@@ -1,0 +1,10 @@
+{
+  "domain_accuracy": {
+    "research_5q": 0.7,
+    "general": 1.0,
+    "career": 1.0
+  },
+  "rule_accuracy": {},
+  "training_samples": 26,
+  "retrained_at": "2026-03-31T23:35:48.419999"
+}

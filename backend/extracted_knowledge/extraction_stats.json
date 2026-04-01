@@ -1,0 +1,21 @@
+{
+  "total_pdfs": 186,
+  "processed_pdfs": 184,
+  "failed_pdfs": 2,
+  "total_pages": 22102,
+  "total_chunks": 23986,
+  "total_rules": 16082,
+  "rules_by_type": {
+    "house_signification": 10756,
+    "timing": 5026,
+    "yoga": 300
+  },
+  "docs_by_category": {
+    "Articles": 86,
+    "Birth-detail-collections": 1,
+    "Books by Authors": 34,
+    "Classics books": 28,
+    "Good books": 8,
+    "Nadi jyotish": 27
+  }
+}

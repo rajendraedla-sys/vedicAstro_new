@@ -1,0 +1,161 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project Overview
+
+JyotishAI is an AI-powered Vedic astrology application built on the BV Raman tradition. Core UX philosophy: the user never fills a form — the AI observes their chart and declares what it sees. Data is collected through confirmation, not input.
+
+## Development Commands
+
+### Frontend (React + Vite)
+```bash
+cd frontend && npm install   # Install dependencies
+cd frontend && npm run dev   # Dev server on port 5000
+cd frontend && npm run build # Production build
+```
+
+### Backend (FastAPI + Python)
+```bash
+cd backend && python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+### Full Stack
+```bash
+bash start.sh  # Runs backend (port 8000) + frontend (port 5000) in parallel
+```
+
+### Local Services Setup
+```bash
+sudo bash setup-local.sh  # One-time: installs PostgreSQL, Redis, Qdrant locally
+make start                 # Start all local services (postgres, redis, qdrant)
+make stop                  # Stop all local services
+make status                # Check service health
+```
+
+### Makefile Commands
+```bash
+make setup       # Run setup-local.sh (requires sudo)
+make install     # Install Python + Node dependencies
+make start       # Start local services (PostgreSQL, Redis, Qdrant)
+make stop        # Stop local services
+make status      # Check service status
+make dev         # Run backend + frontend together
+make backend     # Run backend only (port 8000)
+make frontend    # Run frontend only (port 5000)
+make db-shell    # PostgreSQL shell
+make db-backup   # Backup database
+make test        # Run all tests
+make test-e2e    # Run E2E tests
+```
+
+### Tests
+```bash
+pytest tests/ -v                                    # All tests
+pytest tests/test_phase1.py -v                      # Single phase test
+pytest tests/test_intelligent_horoscope_e2e.py -v   # E2E tests
+pytest tests/test_phase1.py::TestNavamsa -v         # Single test class
+```
+
+## Architecture
+
+### Tech Stack
+- **Frontend**: React 18 + Vite + React Router + Zustand (state) + Tailwind CSS + Framer Motion + D3
+- **Backend**: FastAPI (Python 3.11+) with async PostgreSQL (AsyncPG)
+- **Chart Engine**: PyJHora for Vedic astrology chart computation
+- **LLM**: OpenAI-compatible client supporting DeepSeek (default), local LLM, OpenAI, or Replit AI Integrations — configured via `LLM_PROVIDER` env var
+- **ML Pipeline**: XGBoost + SHAP for pattern discovery (Deep Matrix system)
+- **Real-time**: FastAPI WebSocket for oracle streaming
+- **Local services**: PostgreSQL (data), Redis (caching), Qdrant (vector search) — all run locally, see `setup-local.sh`
+
+### LLM Provider Priority (`backend/openai_client.py`)
+All LLM access goes through an OpenAI-compatible client. Priority:
+1. `AI_INTEGRATIONS_*` env vars (Replit) — always wins if set
+2. DeepSeek API (default `LLM_PROVIDER=deepseek`)
+3. Local LLM server (`LLM_PROVIDER=local`)
+4. OpenAI API (`LLM_PROVIDER=openai`)
+
+Model names are in `DEFAULT_MODEL` and `FAST_MODEL` constants.
+
+### Backend Layout
+
+**Core files** (`backend/`):
+- `main.py` — FastAPI app entry, CORS, WebSocket `/session/stream`, serves frontend static files from `frontend/dist`
+- `agents.py` — 9 AI agents (Socratic, Prediction, Timing, Research, Pattern cards, etc.)
+- `chart_service.py` — PyJHora integration, South Indian SVG generation, dasha queries
+- `knowledge_base.py` — RAG from 3 PVR Narasimha Rao textbooks (rasis, planets, nakshatras, houses, yogas, dashas)
+- `pvr_case_studies.py` — Case study reasoning frameworks, planet-in-house matrix, dasha-event correlation
+- `database.py` — AsyncPG pool with `fetch_one()`, `fetch_all()`, `execute()`, `execute_returning()`
+- `models.py` — Pydantic request/response models
+- `openai_client.py` — LLM provider selection (see above)
+
+**API routes** (`backend/api/routes/`):
+- `chart.py` — `/chart/compute`, `/chart/{sessionId}`
+- `nadi_session.py` — Nadi reading flow (lagna verification, profile, events, patterns, predictions)
+- `predictions.py` — Prediction CRUD and outcome recording
+- `intelligent_feedback.py` — Feedback, retrospective validation, dasha/age probes
+- `name_analysis.py` — Phonetic, syllable, nakshatra analysis for names
+- `horoscope.py` — Full report generation with temporal chapters
+- `confidence.py` — Confidence tier system
+- `deep_matrix.py` — ML event tracking and feedback
+- `frontend.py` — Static file serving and session state
+
+**Chart computation expansion modules** (`backend/`):
+- `divisional_charts.py` — D9/D10/D7/D12/D30/D60, Vargottama detection
+- `special_lagnas.py` — Arudha, Upapada, Hora, Ghati lagnas
+- `jaimini_karakas.py` — Chara Karakas, Atmakaraka
+- `gochara.py` — Transits, Sade Sati, Jupiter transit, Vedha rules
+- `tajaka.py` — Varshaphala (annual charts), Muntha, Sahams
+
+**Deep Matrix ML system** (`backend/deep_matrix/`):
+5-phase ML pipeline that extracts 2,583 features from natal charts:
+1. Feature extraction (20+ modules)
+2. Outcome data collection (`event_service.py`, `event_api.py`)
+3. Pattern discovery via XGBoost + SHAP (`pattern_discovery.py`)
+4. 10-year prediction generation (`prediction_generator.py`)
+5. Continuous learning with feedback loop (`continuous_learning.py`, `train_models.py`)
+
+**Rule system**: `rule_retriever.py` serves 1,389 validated classical rules with context-aware matching.
+
+### Frontend Layout (`frontend/src/`)
+
+- `App.jsx` — React Router with 8 routes: `/home`, `/birth`, `/nadi`, `/chart`, `/forecast`, `/oracle`, `/feedback`, `/name-analysis`
+- `store.js` — Zustand store persisted to localStorage (`jyotishai-store` key). Holds `sessionId`, `trustScore`, `chartDigest`, `svg`, `birthData`, `predictions`, streaming state.
+- `lib/api.js` — Axios client (3-min timeout) wrapping all backend endpoints
+- `lib/websocket.js` — WebSocket manager at `/ws/session/stream` with message types: `token`, `trust_update`, `declaration`, `answer`, `prediction`, `error`
+- `screens/` — 8 screens: BirthEntry, ChartScreen, NadiSession, ForecastScreen, OracleSession, FeedbackScreen, NameAnalysisScreen, HomeDashboard
+- `components/` — TrustMeter, ChartVisualization, PredictionCard, ForecastTimeline, ErrorBoundary, Nav, etc.
+
+### Data Flow
+1. User provides birth data → backend computes chart via PyJHora → stores in PostgreSQL
+2. AI agents analyze chart using RAG knowledge base (`build_chart_context_for_agent()`)
+3. Oracle/Nadi sessions stream declarations via WebSocket
+4. Trust score gates predictions (65+ threshold)
+5. Deep Matrix extracts features → trains XGBoost → generates 10-year forecasts
+6. Feedback loop refines rules and retrains models
+
+### Key Patterns
+- All agents receive RAG context via `build_chart_context_for_agent(chart_data)` from `knowledge_base.py`
+- WebSocket message protocol uses JSON with `type` field for multiplexing
+- Frontend Zustand store hydrates from server via `hydrateFromServer()`
+- Backend serves production frontend from `frontend/dist` (built files)
+- Fullscreen routes (`/birth`, `/name-analysis`) hide header/nav in `App.jsx`
+
+## Database Schema (PostgreSQL)
+8 tables: `users`, `birth_data`, `observable_profiles`, `predictions`, `trust_scores`, `timeline_events`, `pattern_responses`, `family_charts`
+
+## Environment Variables
+
+See `.env.example` for full list. Key variables:
+```
+DATABASE_URL                          # PostgreSQL connection string
+LLM_PROVIDER                          # deepseek (default), local, openai, anthropic, mock
+DEEPSEEK_API_KEY                      # DeepSeek API key
+OPENAI_API_KEY                        # OpenAI API key (if using openai provider)
+AI_INTEGRATIONS_OPENAI_API_KEY/BASE_URL  # Replit AI integrations (overrides all)
+LOCAL_LLM_BASE_URL                    # Local LLM server URL
+REDIS_URL                             # Redis for caching
+QDRANT_URL                            # Vector DB
+TAVILY_API_KEY                        # Web search for research agent
+FEATURE_*                             # Feature flags (STREAMING, WEB_SEARCH, DASHA, YOGA, etc.)
+```

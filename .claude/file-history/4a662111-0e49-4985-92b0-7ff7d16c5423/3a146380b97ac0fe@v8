@@ -1,0 +1,152 @@
+# Feedback Analysis Agent — "Astro Data Scientist"
+
+## Context
+
+User feedback (Yes/No/Partial on 5-question research predictions) is stored in `prediction_feedback` DB table. Currently: domain-level accuracy weights are computed and saved to `feedback_accuracy_weights.json`, which `VedicResearchEngine` reads to adjust confidence. **But there is no analysis of WHY rules worked or failed** — no comparative analysis across charts, no hypothesis generation, no rule improvement proposals. The feedback data accumulates but the system only learns "this domain is X% accurate", not "rule Y fails when Saturn is weak in Cancer lagna."
+
+**The problem:** Just like BTR triangulates birth time from life events, we need an agent that triangulates **which rules are reliable** from feedback data — analyzing chart conditions where rules succeed vs fail, generating hypotheses, and proposing improvements.
+
+## Architecture: Parallel to BTR
+
+```
+BTR:      life_events → constraint_windows → intersect → rectified_time
+AGENT:    feedback → rule_validations → 7-layer_scoring → rule_weights + hypotheses
+```
+
+## New File: `backend/feedback_analysis_agent.py`
+
+### Data Structures
+- `RuleConditionKey` — composite key: (rule_key, domain, lagna, dasha_md, dasha_ad)
+- `ConditionalAccuracy` — per-rule-per-condition stats: total, accurate, partial, wrong, accuracy_rate + Wilson CI
+- `RuleReliabilityScore` — 7-layer score (mirrors `rate_dasha_period_7layer`)
+- `RuleConflict` — pair of contradicting rules + resolution
+- `Hypothesis` — LLM-generated explanation of why a rule failed + proposed condition
+- `RuleImprovement` — concrete proposal (add_condition, adjust_threshold, restrict_domain, deprecate)
+- `AnalysisResult` — complete output of one analysis run
+
+### FeedbackAnalysisAgent class — 7 phases
+
+**Phase 1: Load feedback + chart data**
+- Join `prediction_feedback` with `birth_data` via session_id to get chart_digest per feedback record
+- Parse `user_note` JSON for research validation answers + profile facts
+
+**Phase 2: Per-rule-per-condition accuracy**
+- Group by (rule_key, lagna, dasha_combo, domain)
+- Compute accuracy with **Wilson confidence interval** (safe for small samples)
+- Output: "Jupiter-MD_Saturn-AD works 91% for Cancer lagna, 38% for Aries"
+
+**Phase 3: 7-layer rule reliability scoring**
+| Layer | What | Score |
+|-------|------|-------|
+| 1 | Sample size (3/10/30+) | 0-2 |
+| 2 | Raw accuracy rate | 0-3 |
+| 3 | Condition specificity (does accuracy vary by lagna/dasha?) | 0-2 |
+| 4 | Conflict rate with other rules | 0-1 |
+| 5 | Dasha context correlation | 0-2 |
+| 6 | Planet strength correlation (via `compute_planet_effective_power`) | 0-2 |
+| 7 | Cross-domain consistency | 0-1 |
+
+Raw 0-13 → 1-5 stars (same convention as `rate_dasha_period_7layer`)
+
+**Phase 4: Conflict detection + resolution**
+- Reuse `horoscope_engine._rules_conflict()` pattern — find rules predicting opposite outcomes for same chart conditions
+- Resolve via hierarchy: match_rate > sample_size > recency > context-dependent
+- Uses `chart_reasoning.compute_planet_effective_power()` for yogakaraka > shadbala resolution
+
+**Phase 5: LLM hypothesis generation**
+- For rules with accuracy < 50%: batch chart comparisons (success vs failure cases)
+- LLM prompt shows chart conditions for both groups, asks for hypothesis
+- Output: "Rule X fails when Saturn shadbala < 1.0 rupas AND Rahu is in H10"
+- Uses `openai_client.get_openai_client()` with `FAST_MODEL`
+
+**Phase 6: Rule improvement proposals**
+- `ADD_CONDITION`: "Rule works for Cancer/Leo lagna only, add lagna filter"
+- `ADJUST_THRESHOLD`: "BAV threshold should be 28 not 24"
+- `RESTRICT_DOMAIN`: "Only accurate for foreign_settlement, not career"
+- `DEPRECATE`: "Accuracy < 25% across all conditions"
+
+**Phase 7: Persistence**
+- Write `rule_accuracy_weights.json` (extended format with per-rule weights)
+- Insert into `rule_analysis` DB table
+- VedicResearchEngine reads on next prediction
+
+### Trigger Mechanism
+- Background check every 6 hours (existing `_periodic_feedback_check`)
+- Auto-triggers when: 50+ new feedback samples, or 30+ days since last run, or accuracy drift > 10%
+- Manual trigger via `POST /api/ml/rule-analysis/run`
+
+## New DB Table: `rule_analysis`
+```sql
+CREATE TABLE IF NOT EXISTS rule_analysis (
+    id SERIAL PRIMARY KEY,
+    run_id TEXT NOT NULL,
+    started_at TIMESTAMP NOT NULL,
+    completed_at TIMESTAMP,
+    status TEXT DEFAULT 'pending',
+    feedback_count INT DEFAULT 0,
+    rules_analyzed INT DEFAULT 0,
+    conflicts_found INT DEFAULT 0,
+    hypotheses_generated INT DEFAULT 0,
+    improvements_proposed INT DEFAULT 0,
+    conditional_accuracies JSONB,
+    reliability_scores JSONB,
+    conflicts JSONB,
+    hypotheses JSONB,
+    improvements JSONB,
+    rule_weights JSONB,
+    created_at TIMESTAMP DEFAULT NOW()
+);
+```
+
+## Modifications to Existing Files
+
+### `backend/deep_matrix/feedback_bridge.py`
+- Add `compute_rule_accuracy_by_condition()` — groups by (rule, lagna, dasha, domain)
+- Add `load_feedback_with_chart_data()` — joins feedback with chart_digest
+
+### `backend/vedic_research_engine.py`
+- `_load_accuracy_weights()` (line 1242): read extended format with per-rule `rule_weights`
+- `_adjust_confidence_from_feedback()` (line 1295): apply per-rule lagna-specific adjustments, not just domain-level
+- Store `_rule_weights` dict on self, use in confidence adjustment
+
+### `backend/main.py`
+- `POST /api/ml/rule-analysis/run` — trigger full analysis (background task)
+- `GET /api/ml/rule-analysis` — get latest analysis results
+- `GET /api/ml/rule-analysis/{rule_key}` — get detail for specific rule
+- Wire into existing `_periodic_feedback_check()` background task
+
+### `backend/database.py`
+- Add `rule_analysis` table creation in `get_pool()`
+
+## Existing Code to Reuse
+
+| Component | File:Line | Reuse For |
+|-----------|-----------|-----------|
+| `calculate_dasha_match_score()` | `retrospective_scoring.py` | Phase 2: match prediction → outcome |
+| `calculate_confidence_adjustment()` | `retrospective_scoring.py` | Phase 3: compute confidence deltas |
+| `EVENT_VALIDATION_WEIGHTS` | `retrospective_scoring.py` | Phase 2: weight events by type |
+| `rate_dasha_period_7layer()` | `vedic_research_engine.py:470` | Phase 3: template for 7-layer scoring |
+| `_rules_conflict()` | `horoscope_engine.py:1311` | Phase 4: detect contradicting rules |
+| `_resolve_conflict()` | `horoscope_engine.py:1330` | Phase 4: resolve via astrological hierarchy |
+| `compute_planet_effective_power()` | `chart_reasoning.py:273` | Phase 4+6: planet strength for resolution |
+| `ComprehensiveFeatureInterpreter` | `deep_matrix/feature_interpreter.py` | Phase 5: explain features in human terms |
+| `FeedbackBridge.load_feedback_from_db()` | `deep_matrix/feedback_bridge.py:61` | Phase 1: base data loading |
+
+## Implementation Order
+1. DB table + `feedback_bridge.py` extensions (data foundation)
+2. `feedback_analysis_agent.py` Phases 1-2 (load + conditional accuracy)
+3. Phase 3 (7-layer reliability scoring)
+4. Phase 4 (conflict detection)
+5. Phase 5 (LLM hypotheses) — can be skipped if LLM unavailable
+6. Phase 6-7 (improvements + persistence)
+7. `vedic_research_engine.py` modifications (read per-rule weights)
+8. `main.py` API endpoints + trigger wiring
+
+## Verification
+1. Submit 20+ feedback sessions via `/api/research/validate`
+2. Trigger analysis: `POST /api/ml/rule-analysis/run?force=true`
+3. Check results: `GET /api/ml/rule-analysis` — should show per-rule accuracy, conflicts, hypotheses
+4. Check rule detail: `GET /api/ml/rule-analysis/Jupiter-MD_Saturn-AD`
+5. Verify VedicResearchEngine reads new weights: create a chart → check that confidence is adjusted per-rule
+6. Check `rule_accuracy_weights.json` has extended format with `rule_weights` key
+7. Submit more feedback → re-run analysis → verify weights update

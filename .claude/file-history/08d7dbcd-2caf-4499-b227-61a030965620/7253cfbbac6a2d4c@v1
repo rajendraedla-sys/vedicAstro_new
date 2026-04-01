@@ -1,0 +1,85 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project Overview
+
+JyotishAI is an AI-powered Vedic astrology application built on the BV Raman tradition. Core UX philosophy: the user never fills a form — the AI observes their chart and declares what it sees. Data is collected through confirmation, not input.
+
+## Development Commands
+
+### Frontend (React + Vite)
+```bash
+cd frontend
+npm install          # Install dependencies
+npm run dev          # Dev server on port 5000
+npm run build        # Production build
+```
+
+### Backend (FastAPI + Python)
+```bash
+cd backend
+python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+### Full Stack (Replit Workflow)
+The `.replit` config runs both services in parallel:
+- Backend API on port 8000 (exposed externally on port 80)
+- Frontend dev server on port 5000
+
+## Architecture
+
+### Tech Stack
+- **Frontend**: React 18 + Vite + React Router + Zustand (state) + Tailwind CSS
+- **Backend**: FastAPI (Python 3.11+) with async PostgreSQL
+- **Chart Engine**: PyJHora for Vedic astrology chart computation
+- **LLM**: OpenAI via Replit AI Integrations (gpt-5)
+- **Real-time**: FastAPI WebSocket for oracle streaming
+
+### Backend Structure (`backend/`)
+| File | Purpose |
+|------|---------|
+| `main.py` | FastAPI app, all REST routes, WebSocket handler, serves frontend |
+| `chart_service.py` | PyJHora integration, SVG chart generation |
+| `agents.py` | 8 AI agents (Socratic, Prediction, Research, Timing, etc.) |
+| `knowledge_base.py` | RAG module from PVR Narasimha Rao textbooks |
+| `pvr_case_studies.py` | Real horoscope case studies with dasha reasoning |
+| `database.py` | AsyncPG connection pool |
+| `models.py` | Pydantic request/response models |
+| `openai_client.py` | OpenAI client wrapper |
+
+### Frontend Structure (`frontend/src/`)
+| File/Dir | Purpose |
+|----------|---------|
+| `App.jsx` | Root component with React Router |
+| `store.js` | Zustand global state (persisted to localStorage) |
+| `screens/` | 5 main screens: BirthEntry, ChartScreen, LifeRiver, PatternsDeck, OracleSession |
+| `lib/api.js` | Axios client for all endpoints |
+| `lib/websocket.js` | WebSocket manager for oracle streaming |
+
+### Data Flow
+1. User provides birth data via natural language
+2. Backend computes chart via PyJHora → stores in PostgreSQL
+3. AI agents analyze chart using RAG knowledge base
+4. Oracle session streams declarations via WebSocket
+5. Trust score gates predictions (65+ threshold)
+
+### RAG Knowledge Base
+`knowledge_base.py` contains indexed content from 3 PVR Narasimha Rao textbooks:
+- 12 Rasis, 9 Planets, 27 Nakshatras, 12 Houses
+- Vimsottari Dasha system, Yogas, Ashtakavarga
+- Key functions: `build_chart_context_for_agent()`, `get_textbook_principles()`, `get_dasha_knowledge()`
+
+### Key API Patterns
+- REST endpoints in `main.py` handle chart computation, profiles, predictions
+- WebSocket `/session/stream` handles oracle session with message types: `token`, `trust_update`, `declaration`, `prediction`, `error`
+- All agents receive RAG context via `build_chart_context_for_agent(chart_data)`
+
+## Database Schema (PostgreSQL)
+8 tables: `users`, `birth_data`, `observable_profiles`, `predictions`, `trust_scores`, `timeline_events`, `pattern_responses`, `family_charts`
+
+## Environment Variables
+```
+DATABASE_URL, PGHOST, PGPORT, PGUSER, PGPASSWORD, PGDATABASE
+AI_INTEGRATIONS_OPENAI_API_KEY, AI_INTEGRATIONS_OPENAI_BASE_URL
+```

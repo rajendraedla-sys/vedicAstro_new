@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vedic AI Research Framework v2 — Master Reference</title>
+<style>
+  :root{--bg:#fff;--bg2:#f7f6f2;--bg3:#f1efe8;--border:rgba(0,0,0,0.12);--border2:rgba(0,0,0,0.22);--text:#1a1a18;--text2:#5f5e5a;--text3:#888780;--rmd:8px;--rlg:12px}
+  @media(prefers-color-scheme:dark){:root{--bg:#1c1c1a;--bg2:#242422;--bg3:#2c2c2a;--border:rgba(255,255,255,0.12);--border2:rgba(255,255,255,0.22);--text:#e8e6de;--text2:#b4b2a9;--text3:#888780}}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;background:var(--bg3);color:var(--text);line-height:1.65;font-size:13px}
+  .page{max-width:900px;margin:0 auto;padding:1.5rem 1rem 5rem}
+
+  /* ── HEADER ── */
+  .hdr{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--rlg);padding:1.5rem;margin-bottom:1rem}
+  .hdr h1{font-size:20px;font-weight:500;margin-bottom:4px}
+  .hdr p{font-size:12px;color:var(--text2);margin-bottom:0.75rem}
+  .version-row{display:flex;gap:8px;flex-wrap:wrap}
+  .vtag{display:inline-flex;padding:3px 10px;border-radius:10px;font-size:11px;font-weight:500}
+  .vt-new{background:#E1F5EE;color:#085041}.vt-upd{background:#FAEEDA;color:#633806}.vt-same{background:var(--bg2);color:var(--text3)}
+  @media(prefers-color-scheme:dark){.vt-new{background:#04342C;color:#5DCAA5}.vt-upd{background:#412402;color:#FAC775}.vt-same{background:#2C2C2A;color:#888780}}
+
+  /* ── TABS ── */
+  .tab-row{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:1rem;position:sticky;top:0;background:var(--bg3);padding:8px 0;z-index:10}
+  .tab{padding:6px 13px;border-radius:20px;border:0.5px solid var(--border2);font-size:11px;cursor:pointer;color:var(--text2);background:var(--bg3);transition:all .15s;white-space:nowrap}
+  .tab.on{background:#E6F1FB;border-color:#B5D4F4;color:#0C447C;font-weight:500}
+  @media(prefers-color-scheme:dark){.tab{background:var(--bg3)}.tab.on{background:#042C53;border-color:#185FA5;color:#85B7EB}}
+  .panel{display:none}.panel.on{display:block}
+
+  /* ── SECTION ELEMENTS ── */
+  h2{font-size:15px;font-weight:500;margin:0 0 0.75rem;padding-bottom:6px;border-bottom:0.5px solid var(--border)}
+  h3{font-size:13px;font-weight:500;margin:1rem 0 0.4rem;color:var(--text)}
+  h4{font-size:12px;font-weight:500;margin:0.75rem 0 0.3rem;color:var(--text2)}
+  p{color:var(--text2);margin-bottom:0.6rem;line-height:1.7}
+
+  .card{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--rlg);margin-bottom:8px;overflow:hidden;cursor:pointer}
+  .card:hover{border-color:var(--border2)}
+  .card.v2{border-color:#0F6E56;border-left-width:3px}
+  .card.new-rule{border-color:#534AB7;border-left-width:3px}
+  .card-head{padding:10px 14px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .card-left{flex:1}
+  .card-title{font-size:12px;font-weight:500;color:var(--text);margin-bottom:2px;display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+  .card-sub{font-size:11px;color:var(--text2)}
+  .card-right{flex-shrink:0}
+  .chev{font-size:9px;color:var(--text3);transition:transform .2s;display:inline-block}
+  .card.open .chev{transform:rotate(180deg)}
+  .card-body{display:none;padding:0 14px 12px;border-top:0.5px solid var(--border)}
+  .card.open .card-body{display:block}
+
+  .badge{display:inline-flex;padding:1px 7px;border-radius:8px;font-size:10px;font-weight:500}
+  .b-v2{background:#E1F5EE;color:#085041}.b-new{background:#EEEDFE;color:#3C3489}
+  .b-upd{background:#FAEEDA;color:#633806}.b-ref{background:var(--bg2);color:var(--text3)}
+  @media(prefers-color-scheme:dark){.b-v2{background:#04342C;color:#5DCAA5}.b-new{background:#26215C;color:#AFA9EC}.b-upd{background:#412402;color:#FAC775}.b-ref{background:#2C2C2A;color:#888780}}
+
+  pre{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--rmd);padding:0.85rem;font-size:11px;line-height:1.65;overflow-x:auto;color:var(--text2);margin:6px 0 10px}
+  code{font-family:'SF Mono','Fira Code','Cascadia Code',monospace}
+
+  .hl{border-radius:6px;padding:7px 11px;font-size:11px;line-height:1.6;margin:7px 0}
+  .hl-gold{background:#FAEEDA;color:#633806}.hl-teal{background:#E1F5EE;color:#085041}
+  .hl-blue{background:#E6F1FB;color:#185FA5}.hl-red{background:#FCEBEB;color:#A32D2D}
+  .hl-gray{background:var(--bg2);color:var(--text2)}.hl-purple{background:#EEEDFE;color:#3C3489}
+  @media(prefers-color-scheme:dark){.hl-gold{background:#412402;color:#FAC775}.hl-teal{background:#04342C;color:#5DCAA5}.hl-blue{background:#042C53;color:#85B7EB}.hl-red{background:#501313;color:#F09595}.hl-gray{background:#2C2C2A;color:#B4B2A9}.hl-purple{background:#26215C;color:#AFA9EC}}
+
+  table{width:100%;border-collapse:collapse;font-size:11px;margin:6px 0 10px}
+  th{background:var(--bg2);padding:6px 9px;font-weight:500;color:var(--text2);text-align:left;border-bottom:0.5px solid var(--border)}
+  td{padding:5px 9px;border-bottom:0.5px solid var(--border);vertical-align:top;color:var(--text2)}
+  tr:last-child td{border-bottom:none}
+  .hit{color:#085041;font-weight:500}.miss{color:#A32D2D}.new-td{color:#534AB7;font-weight:500}
+  @media(prefers-color-scheme:dark){.hit{color:#5DCAA5}.miss{color:#F09595}.new-td{color:#AFA9EC}}
+
+  .ibox{background:var(--bg2);border-radius:var(--rmd);padding:10px 13px;margin-bottom:8px}
+  .it{font-size:12px;font-weight:500;color:var(--text);margin-bottom:3px}
+  .ix{font-size:11px;color:var(--text2);line-height:1.65}
+
+  .syl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:4px;margin:6px 0}
+  .syl-cell{background:var(--bg2);border-radius:var(--rmd);padding:5px 6px;text-align:center}
+  .syl-nak{font-size:9px;color:var(--text3);margin-bottom:2px}
+  .syl-vals{font-size:11px;color:var(--text);font-weight:500}
+
+  .dir-compass{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;max-width:280px;margin:8px 0}
+  .dc{background:var(--bg2);border-radius:var(--rmd);padding:5px 4px;text-align:center}
+  .dc-dir{font-size:9px;color:var(--text3)}
+  .dc-planets{font-size:11px;font-weight:500;color:var(--text)}
+  .dc-primary{background:#E1F5EE}
+  @media(prefers-color-scheme:dark){.dc-primary{background:#04342C}}
+
+  .rule-num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#EEEDFE;color:#3C3489;font-size:11px;font-weight:500;flex-shrink:0;margin-right:6px}
+  @media(prefers-color-scheme:dark){.rule-num{background:#26215C;color:#AFA9EC}}
+
+  .footer{margin-top:3rem;padding-top:1.5rem;border-top:0.5px solid var(--border);font-size:11px;color:var(--text3);text-align:center;line-height:1.7}
+  @media(max-width:480px){.page{padding:1rem 0.75rem 3rem}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- HEADER -->
+<div class="hdr">
+  <h1>Vedic AI Research Framework v2 — Master Reference</h1>
+  <p>Complete methodology for 5-question Vedic astrology prediction · All algorithms · All reference tables · Agent prompt template · Validated against real-world cases</p>
+  <div class="version-row">
+    <span class="vtag vt-new">v2 NEW · H3 BAV foreign home rule</span>
+    <span class="vtag vt-new">v2 NEW · Citizenship timing formulas A+B</span>
+    <span class="vtag vt-upd">v2 CORRECTED · H4 BAV interpretation</span>
+    <span class="vtag vt-new">v2 NEW · Ketu dissolution migration rule</span>
+    <span class="vtag vt-new">v2 NEW · Family convergence rule</span>
+    <span class="vtag vt-same">Q2–Q5 algorithms unchanged from v1</span>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tab-row">
+  <button class="tab on" onclick="sw('overview',this)">Overview</button>
+  <button class="tab" onclick="sw('q1',this)">Q1 Foreign</button>
+  <button class="tab" onclick="sw('q2',this)">Q2 Promotion</button>
+  <button class="tab" onclick="sw('q3',this)">Q3 Direction</button>
+  <button class="tab" onclick="sw('q4',this)">Q4 Children</button>
+  <button class="tab" onclick="sw('q5',this)">Q5 Partner</button>
+  <button class="tab" onclick="sw('7layer',this)">7-Layer Method</button>
+  <button class="tab" onclick="sw('agent',this)">Agent Prompt</button>
+  <button class="tab" onclick="sw('ref',this)">Reference Tables</button>
+</div>
+
+
+<!-- ══════════════════════ OVERVIEW ══════════════════════ -->
+<div class="panel on" id="p-overview">
+<h2>Framework Overview &amp; Data Map</h2>
+
+<div class="ibox">
+  <div class="it">What changed from v1 → v2</div>
+  <div class="ix">v2 is a drop-in replacement for v1. Only Q1 (foreign settlement) has algorithm changes. Q2–Q5 algorithms are identical to v1. The primary v2 changes: (1) H3 BAV added as the "foreign home quality" indicator — the 4th house from H12. (2) H4 BAV reinterpreted from a penalty (-1) to a permanence indicator (+1). (3) H4 lord placement added as a rule. (4) Two citizenship timing formulas added as a separate module. (5) Ketu dissolution nakshatra rule added. (6) Family migration convergence rule added. Ground-truth validation: Australia migration 2021 (Libra 1978 + Aquarius 2001 charts) confirmed v2 correctly scores both as PERMANENT SETTLEMENT; v1 scored them as "extended stays."</div>
+</div>
+
+<h3>JSON Data Availability for Each Question</h3>
+<table>
+  <tr><th>Question</th><th>Primary JSON fields</th><th>Confidence</th><th>Gap (reduces precision)</th></tr>
+  <tr><td><strong>Q1 Foreign settlement</strong></td><td>H3/H4/H9/H12 BAV · H4 lord placement · H12 occupants · Rahu house · Ketu nakshatra · Dasha sequence</td><td class="hit">HIGH (v2)</td><td>D4 Chaturthamsa would confirm land ownership abroad</td></tr>
+  <tr><td><strong>Q2 Career promotion</strong></td><td>AmK · H10 BAV · Yogakarakas · Sun placement · H11 BAV · Dasha sequence</td><td>MODERATE</td><td>D10 Dashamsa (not exported) — career domain precision</td></tr>
+  <tr><td><strong>Q3 Direction</strong></td><td>All 9 planets (house, sign) · Jaimini karakas · D9 dignity · Vargottama flags</td><td class="hit">HIGH</td><td>None — fully derivable from existing data</td></tr>
+  <tr><td><strong>Q4 Children</strong></td><td>H5 sign/lord/BAV · PuK planet+D9 · Jupiter D9 · H5 occupants</td><td>MODERATE</td><td>D7 Saptamsa (not exported) — gender/count precision</td></tr>
+  <tr><td><strong>Q5 Partner</strong></td><td>DK planet+nakshatra+pada · UPL sign+lord+spouse_qualities · H7/H8 BAV · D9 dignity</td><td class="hit">HIGH</td><td>Minor: D9 7th house lord sometimes null in JSON</td></tr>
+</table>
+
+<h3>Confidence Scale</h3>
+<table>
+  <tr><th>Level</th><th>Meaning</th><th>Requirement</th></tr>
+  <tr><td><strong>HIGH</strong></td><td>3+ independent indicators agree</td><td>Publish prediction</td></tr>
+  <tr><td><strong>MODERATE</strong></td><td>2 indicators agree; 1 data gap</td><td>Publish with caveat</td></tr>
+  <tr><td><strong>LOW</strong></td><td>1 indicator only, or key divisional chart gap</td><td>Flag as tendency, not prediction</td></tr>
+</table>
+
+<h3>The 7 Data Layers Applied to Every Period</h3>
+<pre><code>LAYER 1 — PLANET PLACEMENT    house, sign, nakshatra, pada
+LAYER 2 — DIGNITY MODULATION  Shadbala rupas + D9 override rules
+LAYER 3 — HOUSE STRENGTH      Bhinnashtakavarga score in relevant house
+LAYER 4 — KARAKA ID           Jaimini AK / AmK / DK / PuK etc.
+LAYER 5 — DASHA TIMING        MD → AD → PD 3-level stack
+LAYER 6 — NAKSHATRA FLAVOUR   qualitative texture of each period
+LAYER 7 — GOCHARA OVERLAY     Jupiter and Saturn transit as ±1 modifier
+
+D9 Override Rules:
+  very_weak Shadbala + D9 exalted   → effective ~80%
+  very_weak Shadbala + D9 vargottama → effective ~85%
+  any Shadbala + D9 pushkara        → effective ~90%
+  mrityu_bhaga in D9                → hidden danger in that planet's periods</code></pre>
+</div><!-- /overview -->
+
+
+<!-- ══════════════════════ Q1 FOREIGN ══════════════════════ -->
+<div class="panel" id="p-q1">
+<h2>Q1 — Foreign Settlement &amp; Citizenship (v2)</h2>
+
+<div class="hl hl-gold">v2 changes from v1: H3 BAV added (+2/+1 new rule) · H4 BAV reinterpreted (was −1, now +1) · H4 lord placement added (+2/+1) · Ketu dissolution nakshatra added (+1) · Two citizenship timing formulas added · Family convergence module added.</div>
+
+<h3>Core scoring algorithm v2</h3>
+<pre><code>def foreign_settlement_v2(chart):
+    BAV   = chart['ashtakavarga']['sarvashtakavarga']
+    BBAV  = chart['ashtakavarga']['bhinnashtakavarga']
+    planets = chart['planets']
+    lagna   = chart['lagna']
+    AmK     = chart['jaimini_karakas']['amatyakaraka']['planet']
+    Ketu_nak = planets['Ketu']['nakshatra']
+
+    H3  = int(BAV['3'])   # ★ NEW v2: 4th from H12 = foreign home quality
+    H4  = int(BAV['4'])   # CORRECTED v2: measures home permanence, NOT native pull
+    H9  = int(BAV['9'])   # long journeys / dharma abroad
+    H12 = int(BAV['12'])  # overseas channel
+
+    H4_lord       = get_house_lord(4, lagna)
+    H12_lord      = get_house_lord(12, lagna)
+    H4_lord_house = planets[H4_lord]['house']
+    Rahu_house    = planets['Rahu']['house']
+    AmK_house     = planets[AmK]['house']
+    H12_occ       = chart['houses']['12']['planets']
+
+    DISSOLUTION_NAK = ['Mula','Ardra','Ashlesha','Krittika']  # root-cutting
+
+    score   = 0
+    reasons = []
+
+    # ── SECTION A: STRUCTURAL INDICATORS (unchanged from v1) ──────────────
+    if H12 >= 32:   score += 2; reasons.append(f'H12={H12} ≥32 excellent +2')
+    elif H12 >= 27: score += 1; reasons.append(f'H12={H12} strong +1')
+    if H9 >= 28:    score += 1; reasons.append(f'H9={H9} ≥28 +1')
+    if H12_occ:     score += 1; reasons.append(f'H12 occupied {H12_occ} +1')
+    if H12_lord_house in [1,9,12]:
+        score += 2; reasons.append(f'H12 lord in H{H12_lord_house} +2')
+    if Rahu_house in [9,12]:
+        score += 2; reasons.append(f'Rahu in H{Rahu_house} +2')
+    if AmK_house == 12:
+        score += 2; reasons.append('AmK in H12 (career=foreign) +2')
+
+    # ── SECTION B: NEW PERMANENCE INDICATORS (v2 additions) ──────────────
+    # B1: H3 BAV — 4th from H12 = foreign home quality ★ NEW
+    if H3 >= 30:    score += 2; reasons.append(f'H3={H3} ≥30 foreign home excellent +2')
+    elif H3 >= 25:  score += 1; reasons.append(f'H3={H3} ≥25 foreign home strong +1')
+
+    # B2: H4 lord placement ★ NEW
+    if H4_lord_house in [9, 12]:
+        score += 2; reasons.append(f'H4 lord in H{H4_lord_house} (home via foreign/dharma) +2')
+    elif H4_lord_house == 11:
+        score += 1; reasons.append(f'H4 lord in H11 (home via networks) +1')
+
+    # B3: H4 BAV — CORRECTED (was -1 in v1, now +1 for permanence)
+    if H4 >= 33:
+        score += 1; reasons.append(f'H4={H4} ≥33 — PERMANENT home quality +1')
+    # NOTE: H4 high = strong, permanent home wherever settled (NOT "stays native")
+
+    # B4: Ketu dissolution nakshatra ★ NEW
+    if Ketu_nak in DISSOLUTION_NAK:
+        score += 1; reasons.append(f'Ketu in {Ketu_nak} (root-cutting migration tendency) +1')
+
+    # ── VERDICT ──────────────────────────────────────────────────────────
+    # Triple-house permanent check
+    triple_perm = (H3 >= 27 and H12 >= 27 and H4 >= 30)
+
+    if score >= 8 or triple_perm:
+        verdict = "PERMANENT SETTLEMENT — citizenship/long-term residency highly probable"
+    elif score >= 6:
+        verdict = "STRONG LONG-TERM — 5+ yr residency, PR/citizenship path"
+    elif score >= 4:
+        verdict = "EXTENDED STAYS — 2–4 yr stints, possible relocation"
+    elif score >= 2:
+        verdict = "REGULAR TRAVEL — frequent international, months at a time"
+    else:
+        verdict = "LOCAL — domestic orientation dominates"
+
+    return {'score': score, 'verdict': verdict, 'triple_perm': triple_perm,
+            'reasons': reasons}</code></pre>
+
+<h3>Citizenship timing module (NEW v2)</h3>
+<pre><code># Formula A — "foreign country becomes home"
+# H12 lord as MD + H4 lord as AD = highest specificity citizenship signal
+def citizenship_formula_A(md_lord, ad_lord, lagna):
+    H12_lord = get_house_lord(12, lagna)
+    H4_lord  = get_house_lord(4, lagna)
+    if md_lord == H12_lord and ad_lord == H4_lord:
+        return {'match': True, 'label': 'H12 lord MD + H4 lord AD = foreign country becomes home'}
+    return {'match': False}
+
+# Formula B — "official foreign recognition"
+# H7 lord (government/authority) at peak D9 as PD within foreign-context MD
+def citizenship_formula_B(md_lord, ad_lord, pd_lord, lagna, chart):
+    H7_lord  = get_house_lord(7, lagna)
+    H12_lord = get_house_lord(12, lagna)
+    H9_lord  = get_house_lord(9, lagna)
+    H7_d9    = chart['navamsa']['positions'][H7_lord]
+    H7_peak  = (H7_d9.get('d9_dignity') in ['exalted','own'] or
+                H7_d9.get('is_vargottama') or H7_d9.get('is_pushkara'))
+    if (pd_lord == H7_lord and H7_peak
+            and md_lord in [H12_lord, H9_lord]):
+        return {'match': True, 'label': f'H7 lord VARG/PUSH as PD in H12/H9 MD = official foreign recognition'}
+    return {'match': False}
+
+# Migration timing — Ketu Mula AD or Rahu AD activation
+def migration_timing_check(md_lord, ad_lord, chart):
+    Ketu_nak = chart['planets']['Ketu']['nakshatra']
+    Ketu_H   = chart['planets']['Ketu']['house']
+    Rahu_H   = chart['planets']['Rahu']['house']
+    if md_lord == 'Ketu' and Ketu_nak in ['Mula','Ardra','Ashlesha']:
+        if ad_lord == 'Rahu':
+            return 'HIGH: Ketu dissolution nak MD + Rahu AD = classic nodal migration'
+        return 'MODERATE: Ketu dissolution nak MD = root-cutting migration tendency'
+    if ad_lord in ['Rahu','Ketu'] and Rahu_H in [9,12]:
+        return 'MODERATE: Rahu in H9/H12 as AD within foreign-context MD'
+    return None
+
+# Family migration convergence — requires two charts
+def family_migration_convergence(chart_A_directions, chart_B_directions, top_n=3):
+    """Check if two related charts share same direction in their top N scores."""
+    dirs_A = [d for d, s in sorted(chart_A_directions.items(), key=lambda x:-x[1])[:top_n]]
+    dirs_B = [d for d, s in sorted(chart_B_directions.items(), key=lambda x:-x[1])[:top_n]]
+    shared = set(dirs_A) & set(dirs_B)
+    if shared:
+        return {'converge': True, 'shared_dirs': list(shared),
+                'message': f'Both charts show {shared} in top {top_n} → family migration to that direction'}
+    return {'converge': False}</code></pre>
+
+<h3>Duration and type classification</h3>
+<table>
+  <tr><th>Score</th><th>Verdict</th><th>Duration type</th><th>Citizenship probability</th></tr>
+  <tr><td>≥8 or triple_perm</td><td class="hit">PERMANENT SETTLEMENT</td><td>Full settlement, builds home</td><td class="hit">HIGH</td></tr>
+  <tr><td>6–7</td><td>STRONG LONG-TERM</td><td>5+ years, PR intention</td><td>MODERATE</td></tr>
+  <tr><td>4–5</td><td>EXTENDED STAYS</td><td>2–4 year stints</td><td>LOW</td></tr>
+  <tr><td>2–3</td><td>REGULAR TRAVEL</td><td>Weeks to months</td><td>—</td></tr>
+  <tr><td>0–1</td><td>LOCAL</td><td>Short visits only</td><td>—</td></tr>
+</table>
+</div><!-- /q1 -->
+
+
+<!-- ══════════════════════ Q2 CAREER ══════════════════════ -->
+<div class="panel" id="p-q2">
+<h2>Q2 — Career Promotion &amp; Timing</h2>
+
+<h3>Data points to extract</h3>
+<pre><code>AmK       = chart['jaimini_karakas']['amatyakaraka']   # career significator
+AmK_nak   = AmK['nakshatra']                            # career domain flavour
+AmK_ci    = AmK['career_indications']                   # pre-computed in JSON
+H10_BAV   = chart['ashtakavarga']['sarvashtakavarga']['10']
+H11_BAV   = chart['ashtakavarga']['sarvashtakavarga']['11']
+Sun_house = chart['planets']['Sun']['house']             # authority/promotion karaka
+Sun_sha   = chart['shadbala']['planets']['Sun']
+H10_lord  = get_house_lord(10, lagna)
+YKs       = chart['dasha_table']['yogakarakas']
+AK_house  = chart['atmakaraka']['d1_house']             # career ceiling</code></pre>
+
+<h3>Promotion window engine — 6-condition check</h3>
+<pre><code>def is_promotion_window(md, ad, pd, chart, lagna):
+    """Returns score 0-6. Score ≥3 = promotion window."""
+    H10_lord = get_house_lord(10, lagna)
+    H11_lord = get_house_lord(11, lagna)
+    AmK      = chart['jaimini_karakas']['amatyakaraka']['planet']
+    YKs      = chart['dasha_table']['yogakarakas']
+    BBAV     = chart['ashtakavarga']['bhinnashtakavarga']
+
+    conditions = {
+        'H10_lord_active':    H10_lord in [md, ad, pd],
+        'YK_active':          any(yk in [ad, pd] for yk in YKs),
+        'Sun_active':         'Sun' in [ad, pd],           # authority/recognition
+        'AmK_active':         AmK in [md, ad, pd],
+        'AD_BAV_H10_good':    int(BBAV[ad]['10']) >= 5,
+        'H11_lord_active':    H11_lord in [ad, pd],        # gains/recognition
+    }
+    score   = sum(conditions.values())
+    reasons = [k for k, v in conditions.items() if v]
+
+    if score >= 4: level = "STRONG PROMOTION WINDOW"
+    elif score >= 3: level = "Moderate recognition/advancement"
+    elif score >= 2: level = "Minor career progress"
+    else: level = "Maintenance phase"
+
+    return {'score': score, 'level': level, 'conditions_met': reasons}</code></pre>
+
+<h3>Career domain and ceiling</h3>
+<pre><code># Career domain: from AmK nakshatra and career_indications (pre-computed in JSON)
+career_domain = chart['jaimini_karakas']['amatyakaraka']['career_indications']
+# e.g. "Education, law, finance, consulting, publishing"
+
+# Career ceiling: AK house + AmK nakshatra + H10 lord D9
+def career_ceiling(chart, lagna):
+    AK_house     = chart['atmakaraka']['d1_house']
+    AmK_nak      = chart['jaimini_karakas']['amatyakaraka']['nakshatra']
+    H10_lord     = get_house_lord(10, lagna)
+    H10_lord_d9  = chart['navamsa']['positions'][H10_lord].get('d9_dignity','')
+    AK_lesson    = chart['atmakaraka']['life_lesson']['lesson']
+    Karakamsa    = chart['atmakaraka']['karakamsa']['interpretation']
+
+    if AK_house in [1,5,9,10] and H10_lord_d9 in ['exalted','own']:
+        return "Senior leadership / institutional authority possible"
+    elif AK_house == 11 and any(H10_lord == yk for yk in chart['dasha_table']['yogakarakas']):
+        return "High income + network authority / entrepreneurial peak"
+    elif AK_house in [9,3]:
+        return "Wisdom authority / advisory / publishing / knowledge domain"
+    elif AK_house in [4,7]:
+        return "Mid-senior through partnerships and service relationships"
+    else:
+        return "Specialist/expert recognition — depth over hierarchy"
+
+# Also check: Arudha Lagna (professional reputation location)
+AL_interp = chart['special_lagnas']['arudha_lagna']['interpretation']
+# This tells HOW the person is publicly known professionally</code></pre>
+
+<div class="hl hl-blue">Key principle: If H10 BAV &lt; 25 (average or weak), the career channel that actually delivers is whichever of H9 (fortune), H12 (overseas), or H6 (service) has the HIGHEST BAV score. Always compare H9, H10, H12 BAV — the highest is the primary career income channel regardless of convention.</div>
+</div><!-- /q2 -->
+
+
+<!-- ══════════════════════ Q3 DIRECTION ══════════════════════ -->
+<div class="panel" id="p-q3">
+<h2>Q3 — Direction of Settlement</h2>
+
+<h3>Planetary directions (classical Vedic)</h3>
+<div class="dir-compass">
+  <div class="dc"><div class="dc-dir">Northwest</div><div class="dc-planets">Moon · Ketu</div></div>
+  <div class="dc dc-primary"><div class="dc-dir">North</div><div class="dc-planets">Mercury</div></div>
+  <div class="dc dc-primary"><div class="dc-dir">Northeast</div><div class="dc-planets">Jupiter</div></div>
+  <div class="dc dc-primary"><div class="dc-dir">West</div><div class="dc-planets">Saturn</div></div>
+  <div class="dc"><div class="dc-dir">Origin</div><div class="dc-planets">—</div></div>
+  <div class="dc dc-primary"><div class="dc-dir">East</div><div class="dc-planets">Sun</div></div>
+  <div class="dc"><div class="dc-dir">Southwest</div><div class="dc-planets">Rahu</div></div>
+  <div class="dc dc-primary"><div class="dc-dir">South</div><div class="dc-planets">Mars</div></div>
+  <div class="dc dc-primary"><div class="dc-dir">Southeast</div><div class="dc-planets">Venus</div></div>
+</div>
+
+<h3>Weighted direction algorithm</h3>
+<pre><code>PLANET_DIRECTION = {
+    'Sun':'East', 'Moon':'Northwest', 'Mars':'South', 'Mercury':'North',
+    'Jupiter':'Northeast', 'Venus':'Southeast', 'Saturn':'West',
+    'Rahu':'Southwest', 'Ketu':'Northwest'
+}
+DIRECTION_WEIGHT = [
+    ('lagna_lord', 3),  # personal identity direction
+    ('AK',         3),  # soul direction
+    ('DK',         2),  # partner draws you there
+    ('H4_lord',    2),  # home foundation direction
+    ('AmK',        2),  # career draws you there
+    ('Moon',       1),  # emotional home direction
+]
+# D9 dignity bonuses (add to same planet's direction)
+# +1 for d9_dignity in ['exalted','own']
+# +1 for is_vargottama = True
+# +1 for is_pushkara = True  (adds weight to confirmation)
+
+def settlement_direction(chart, lagna):
+    scores = {d: 0 for d in PLANET_DIRECTION.values()}
+    planets = chart['planets']
+    karakas = chart['jaimini_karakas']
+
+    planet_roles = {
+        get_house_lord(1, lagna): 3,
+        chart['atmakaraka']['planet']: 3,
+        karakas['darakaraka']['planet']: 2,
+        get_house_lord(4, lagna): 2,
+        karakas['amatyakaraka']['planet']: 2,
+        'Moon': 1,
+    }
+    for planet, wt in planet_roles.items():
+        scores[PLANET_DIRECTION[planet]] += wt
+
+    # D9 bonuses
+    for planet, nav in chart['navamsa']['positions'].items():
+        bonus = 0
+        if nav.get('d9_dignity') in ['exalted','own']: bonus += 1
+        if nav.get('is_vargottama'): bonus += 1
+        if nav.get('is_pushkara'):   bonus += 1
+        if bonus and planet in PLANET_DIRECTION:
+            scores[PLANET_DIRECTION[planet]] += bonus
+
+    ranked = sorted(scores.items(), key=lambda x: -x[1])
+    return {
+        'primary':   ranked[0],
+        'secondary': ranked[1],
+        'all_scores': ranked,
+        'native_note': f'H4 BAV={int(chart["ashtakavarga"]["sarvashtakavarga"]["4"])} — {"strong home permanence wherever settled" if int(chart["ashtakavarga"]["sarvashtakavarga"]["4"])>=30 else "weaker home permanence"}'
+    }</code></pre>
+
+<h3>Country/region mapping</h3>
+<table>
+  <tr><th>Direction</th><th>Countries / Regions</th><th>Sub-continent</th></tr>
+  <tr><td>East</td><td>Japan, Korea, Thailand, East India, Singapore, Malaysia, East Africa</td><td>East Asia, SE Asia, E India</td></tr>
+  <tr><td>West</td><td>USA, UK, Canada, Western Europe, West India, West Africa</td><td>Americas, W Europe, W India</td></tr>
+  <tr><td>North</td><td>Russia, Canada, Northern Europe, Himalayan belt, North India</td><td>N Europe, N India</td></tr>
+  <tr><td>South</td><td>South India, Australia, South America, Southern Africa</td><td>S India, Oceania</td></tr>
+  <tr><td>Northeast</td><td>Nepal, Tibet, Northeast India, Scandinavia, N Japan</td><td>Himalayan belt, Scandinavia</td></tr>
+  <tr><td>Northwest</td><td>Pakistan, Central Asia, NW Europe, NW India</td><td>Central Asia, NW India</td></tr>
+  <tr><td>Southeast</td><td class="hit"><strong>Singapore, Malaysia, Indonesia, Vietnam, Thailand, S India, Australia</strong></td><td>SE Asia, Oceania, S India</td></tr>
+  <tr><td>Southwest</td><td>Arabian Peninsula, SW Africa, S America (west coast)</td><td>Gulf, SW Africa</td></tr>
+</table>
+<div class="hl hl-gold">Australia validation: Australia is Southeast of India (confirmed by Aquarius 2001 chart, Southeast score=5 dominant → migrated to Australia). Always cross-check direction with the ground-truth country when verifying. Southeast = Australia, Singapore, Malaysia, SE Asia, or southern hemisphere broadly.</div>
+</div><!-- /q3 -->
+
+
+<!-- ══════════════════════ Q4 CHILDREN ══════════════════════ -->
+<div class="panel" id="p-q4">
+<h2>Q4 — Children: Count, Gender, Issues, Timing</h2>
+
+<h3>Data points to extract</h3>
+<pre><code>H5_sign   = chart['houses']['5']['sign']      # gender indicator
+H5_occ    = chart['houses']['5']['planets']    # occupants
+H5_BAV    = chart['ashtakavarga']['sarvashtakavarga']['5']
+H5_lord   = get_house_lord(5, lagna)
+H5_lord_H = chart['planets'][H5_lord]['house']
+H5_lord_S = chart['shadbala']['planets'][H5_lord]['strength_category']
+H5_lord_d9= chart['navamsa']['positions'][H5_lord]
+PuK       = chart['jaimini_karakas']['putrakaraka']    # Jaimini children karaka
+PuK_d9    = chart['navamsa']['positions'][PuK['planet']]
+Jup_d9    = chart['navamsa']['positions']['Jupiter']   # natural children karaka</code></pre>
+
+<h3>Children count algorithm</h3>
+<pre><code>PLANET_CHILDREN_COUNT = {
+    'Sun':1,'Moon':4,'Mars':3,'Mercury':2,'Jupiter':3,
+    'Venus':5,'Saturn':1,'Rahu':0,'Ketu':0
+}
+H5_POSITION_MOD = {1:+1, 5:+2, 9:+1, 11:+1, 6:-1, 8:-1, 12:-2}
+
+def children_count(chart, lagna):
+    H5_occ   = chart['houses']['5']['planets']
+    H5_lord  = get_house_lord(5, lagna)
+    H5_lord_H= chart['planets'][H5_lord]['house']
+    PuK_p    = chart['jaimini_karakas']['putrakaraka']['planet']
+    PuK_d9   = chart['navamsa']['positions'][PuK_p]
+    Jup_d9   = chart['navamsa']['positions']['Jupiter']
+
+    # Base count: from H5 occupants (sum) or H5 lord fallback
+    base = sum(PLANET_CHILDREN_COUNT.get(p,0) for p in H5_occ)
+    if not H5_occ: base = PLANET_CHILDREN_COUNT.get(H5_lord, 1)
+
+    # H5 lord position modifier
+    mod = H5_POSITION_MOD.get(H5_lord_H, 0)
+
+    # Jupiter D9 dignity bonus (natural karaka)
+    jup_bonus = {'exalted':1, 'own':1}.get(Jup_d9.get('d9_dignity',''), 0)
+
+    # PuK D9 quality bonus
+    puk_bonus = (1 if PuK_d9.get('is_vargottama') else 0) + \
+                (1 if PuK_d9.get('is_pushkara') else 0)
+
+    raw = base + mod + jup_bonus + puk_bonus
+
+    # Cap: multiple stacked bonuses can inflate — realistic range cap
+    realistic_low  = max(0, raw - 1)
+    realistic_high = min(raw + 1, 5)  # rarely more than 5 in modern context
+
+    return {'raw': raw, 'range': f'{realistic_low}–{realistic_high}',
+            'note': 'D7 gap reduces precision; treat as tendency not fact'}</code></pre>
+
+<h3>Gender tendency algorithm</h3>
+<pre><code>SIGN_GENDER   = {s:'male' for s in ['Aries','Gemini','Leo','Libra','Sagittarius','Aquarius']}
+SIGN_GENDER.update({s:'female' for s in ['Taurus','Cancer','Virgo','Scorpio','Capricorn','Pisces']})
+PLANET_GENDER = {'Sun':'male','Moon':'female','Mars':'male','Mercury':'neutral',
+                 'Jupiter':'male','Venus':'female','Saturn':'neutral','Rahu':'male','Ketu':'neutral'}
+
+def children_gender(chart, lagna):
+    H5_sign  = chart['houses']['5']['sign']
+    H5_occ   = chart['houses']['5']['planets']
+    H5_lord  = get_house_lord(5, lagna)
+    PuK_p    = chart['jaimini_karakas']['putrakaraka']['planet']
+
+    score  = 1 if SIGN_GENDER[H5_sign]=='male' else -1   # H5 sign
+    for p in H5_occ:
+        g = PLANET_GENDER[p]
+        score += 1 if g=='male' else (-1 if g=='female' else 0)
+    g = PLANET_GENDER[H5_lord]
+    score += 1 if g=='male' else (-1 if g=='female' else 0)
+    g = PLANET_GENDER[PuK_p]
+    score += 1 if g=='male' else (-1 if g=='female' else 0)
+
+    if score >= 2:  return 'Male tendency'
+    elif score<=-2: return 'Female tendency'
+    else:           return 'Neutral / mixed (either possible)'</code></pre>
+
+<h3>Issues and challenges detection</h3>
+<pre><code>def children_issues(chart, lagna):
+    H5_lord   = get_house_lord(5, lagna)
+    H5_lord_H = chart['planets'][H5_lord]['house']
+    H5_lord_S = chart['shadbala']['planets'][H5_lord]['strength_category']
+    PuK_p     = chart['jaimini_karakas']['putrakaraka']['planet']
+    PuK_H     = chart['jaimini_karakas']['putrakaraka']['house']
+    PuK_d9    = chart['navamsa']['positions'][PuK_p]
+    Jup_d9    = chart['navamsa']['positions']['Jupiter']
+    H5_occ    = chart['houses']['5']['planets']
+
+    issues, rescues = [], []
+
+    # Delay/challenge indicators
+    if H5_lord_H in [6,8,12]:
+        issues.append(f'DELAY: H5 lord in dusthana H{H5_lord_H}')
+    if H5_lord_S == 'very_weak' and not (PuK_d9.get('is_vargottama') or
+            PuK_d9.get('d9_dignity') in ['exalted','own']):
+        issues.append('EFFORT: H5 lord very_weak Shadbala without D9 rescue')
+    if PuK_H in [6,8,12]:
+        issues.append(f'COMPLEXITY: Putrakaraka in dusthana H{PuK_H}')
+    if 'Rahu' in H5_occ:
+        issues.append('INTENSITY: Rahu in H5 — unconventional or intense children experience')
+
+    # Rescue / positive overrides
+    if PuK_d9.get('is_vargottama') or PuK_d9.get('is_pushkara'):
+        rescues.append('RESCUE: PuK Vargottama/Pushkara — depth of bond guaranteed')
+    if Jup_d9.get('d9_dignity') in ['exalted','own'] or Jup_d9.get('is_vargottama'):
+        rescues.append('BLESSING: Jupiter D9 strong — children carry wisdom+fortune')
+    if int(chart['ashtakavarga']['sarvashtakavarga']['5']) >= 28:
+        rescues.append(f'STRUCTURE: H5 BAV strong — structural support for children when timing aligns')
+
+    return {'challenges': issues, 'rescues': rescues}</code></pre>
+
+<h3>Best children timing windows</h3>
+<pre><code># A period has HIGH children potential when ≥3 of these are true:
+def children_timing(md, ad, pd, chart, lagna):
+    H5_lord = get_house_lord(5, lagna)
+    PuK_p   = chart['jaimini_karakas']['putrakaraka']['planet']
+    checks = {
+        'PuK_active':    PuK_p in [md, ad, pd],
+        'Jupiter_active': 'Jupiter' in [md, ad, pd],  # natural karaka
+        'H5_lord_active': H5_lord in [md, ad, pd],
+        'YK_active':      any(yk in [ad,pd] for yk in chart['dasha_table']['yogakarakas']),
+        'H5_BAV_ok':      int(chart['ashtakavarga']['sarvashtakavarga']['5']) >= 26,
+    }
+    score = sum(checks.values())
+    if score >= 3: return 'STRONG children window'
+    elif score >= 2: return 'Moderate children potential'
+    return None</code></pre>
+</div><!-- /q4 -->
+
+
+<!-- ══════════════════════ Q5 PARTNER ══════════════════════ -->
+<div class="panel" id="p-q5">
+<h2>Q5 — Partner Profile (Name · Character · Profession · Finance · Settlement)</h2>
+
+<h3>Complete partner data extraction</h3>
+<pre><code>DK  = chart['jaimini_karakas']['darakaraka']       # spouse significator
+UPL = chart['special_lagnas']['upapada_lagna']     # marriage signature
+
+DK_planet  = DK['planet']
+DK_house   = DK['house']
+DK_nak     = DK['nakshatra']
+DK_pada    = chart['planets'][DK_planet]['pada']   # pada 1-4
+DK_d9      = chart['navamsa']['positions'][DK_planet]
+DK_sq      = DK.get('spouse_qualities', {})        # pre-computed: nature, appearance
+
+UPL_sign   = UPL['sign']
+UPL_lord   = UPL['lord']
+UPL_sq     = UPL.get('spouse_qualities', {})       # pre-computed: profession_hint
+UPL_12lord = UPL.get('twelfth_lord')               # 12th from UPL lord
+UPL_12lordH= UPL.get('twelfth_lord_house')         # placement of 12th from UPL lord
+
+H7_BAV  = int(chart['ashtakavarga']['sarvashtakavarga']['7'])
+H8_BAV  = int(chart['ashtakavarga']['sarvashtakavarga']['8'])</code></pre>
+
+<h3>Partner name syllables</h3>
+<p>From DK nakshatra + pada → look up NAKSHATRA_SYLLABLES table (full table in Reference Tables tab). Primary syllable = <code>NAKSHATRA_SYLLABLES[DK_nak][DK_pada - 1]</code>. All four syllables in the nakshatra are valid candidates.</p>
+
+<h3>Partner character and appearance</h3>
+<pre><code># Two sources — both from JSON, pre-computed
+character = DK_sq.get('nature','')      # e.g. "Mature, disciplined, responsible"
+appearance = DK_sq.get('appearance','') # e.g. "Mature look, thin or tall"
+
+# Additional layer from UPL sign qualities
+upl_nature = UPL_sq.get('nature','')    # e.g. "Analytical, service-oriented"
+
+# Note: if DK_planet == UPL_lord → same planet describes both layers (high confidence)
+convergence = (DK_planet == UPL_lord)   # rare, very high confidence when true</code></pre>
+
+<h3>Partner profession</h3>
+<pre><code># Primary: from UPL spouse_qualities (pre-computed, most reliable)
+profession = UPL_sq.get('profession_hint','')  # e.g. "Finance, arts, agriculture"
+
+# Secondary: DK nakshatra career flavour
+NAKSHATRA_PROFESSIONS = {
+    'Magha': 'Government, authority, institutional leadership, heritage fields',
+    'Rohini': 'Beauty, luxury, real estate, food, arts, agriculture',
+    'Pushya': 'Finance, government, healthcare, nurturing professions',
+    'Hasta': 'Craftsmanship, precision trades, healthcare, astrology',
+    'Anuradha': 'Research, psychology, social work, investigative fields',
+    'Vishakha': 'Law, advocacy, goal-driven professional achievement',
+    'Purva Ashadha': 'Philosophy, publishing, academic, spiritual guidance',
+    'Dhanishtha': 'Engineering, music, real estate, physical sciences',
+    'Punarvasu': 'Teaching, counselling, writing, advisory roles',
+    'Uttara Phalguni': 'Business contracts, patronage, social institutions',
+    # ... extend for remaining nakshatras
+}</code></pre>
+
+<h3>Partner financial impact algorithm</h3>
+<pre><code>def partner_financial_impact(chart, lagna):
+    DK_house = chart['jaimini_karakas']['darakaraka']['house']
+    DK_nak   = chart['jaimini_karakas']['darakaraka']['nakshatra']
+    UPL_lord = chart['special_lagnas']['upapada_lagna']['lord']
+    UPL_lord_H = chart['planets'][UPL_lord]['house']
+    H7_BAV   = int(chart['ashtakavarga']['sarvashtakavarga']['7'])
+    H8_BAV   = int(chart['ashtakavarga']['sarvashtakavarga']['8'])
+
+    WEALTH_NAKSHATRAS = ['Rohini','Dhanishtha','Uttara Phalguni',
+                         'Purva Phalguni','Magha','Pushya']
+    score  = 0; notes = []
+
+    # DK house financial signal
+    DK_H_map = {11:3, 2:2, 9:1, 5:1, 8:0, 10:0, 7:0, 6:-1, 12:-1, 3:-1}
+    dkh_score = DK_H_map.get(DK_house, 0)
+    score += dkh_score
+    notes.append(f'DK in H{DK_house}: {dkh_score:+d}')
+
+    # H7 BAV (partnership channel quality)
+    if H7_BAV >= 30: score += 2; notes.append(f'H7={H7_BAV} excellent +2')
+    elif H7_BAV >= 25: score += 1; notes.append(f'H7={H7_BAV} good +1')
+
+    # H8 BAV (joint finances, inheritance)
+    if H8_BAV >= 30: score += 2; notes.append(f'H8={H8_BAV} excellent joint finances +2')
+    elif H8_BAV >= 25: score += 1; notes.append(f'H8={H8_BAV} ok +1')
+
+    # UPL lord in wealth houses
+    if UPL_lord_H in [2,11,9,5]: score += 1; notes.append(f'UPL lord H{UPL_lord_H} +1')
+
+    # DK nakshatra wealth quality
+    if DK_nak in WEALTH_NAKSHATRAS: score += 1; notes.append(f'{DK_nak} wealth nak +1')
+
+    if score >= 7:   verdict = "Partner SIGNIFICANTLY enhances finances"
+    elif score >= 5: verdict = "Partner brings good financial compatibility"
+    elif score >= 3: verdict = "Financially compatible — stable, neither major gain nor loss"
+    elif score >= 1: verdict = "Moderate — partner's financial contribution functional"
+    else:            verdict = "Financial challenges possible — conscious management needed"
+
+    return {'score': score, 'verdict': verdict, 'notes': notes}</code></pre>
+
+<h3>Foreign vs local partner &amp; post-marriage settlement</h3>
+<pre><code>def partner_origin_and_settlement(chart, lagna):
+    DK_house  = chart['jaimini_karakas']['darakaraka']['house']
+    UPL_house = chart['special_lagnas']['upapada_lagna']['house']
+    UPL_12_H  = chart['special_lagnas']['upapada_lagna'].get('twelfth_lord_house')
+    H12_BAV   = int(chart['ashtakavarga']['sarvashtakavarga']['12'])
+
+    # Partner origin (foreign vs local)
+    foreign_score = 0
+    if UPL_house in [9, 12]: foreign_score += 2
+    if DK_house  in [9, 12]: foreign_score += 2
+    if H12_BAV >= 30:        foreign_score += 1
+
+    if foreign_score >= 4:   origin = "Partner likely from foreign background/country"
+    elif foreign_score >= 2: origin = "Some foreign connection — may have lived abroad"
+    else:                    origin = "Partner likely local/same cultural background"
+
+    # Post-marriage settlement (12th from UPL rule)
+    settle_map = {
+        None: "Settlement unclear — 12th from UPL lord not resolved",
+        4:  "Home/property-based settlement — builds in H4 context (domestic)",
+        9:  "Overseas-dharma settlement — moves abroad through philosophy/opportunity",
+        12: "Foreign settlement — moves to foreign country after marriage",
+        10: "Career-directed settlement — wherever career opportunity leads",
+        7:  "Partnership-directed settlement — partner's location determines home",
+    }
+    settle = settle_map.get(UPL_12_H,
+             f"Settlement in H{UPL_12_H} context — {describe_house(UPL_12_H)}")
+
+    return {'origin': origin, 'post_marriage_settlement': settle}</code></pre>
+</div><!-- /q5 -->
+
+
+<!-- ══════════════════════ 7-LAYER METHOD ══════════════════════ -->
+<div class="panel" id="p-7layer">
+<h2>7-Layer Reasoning Methodology</h2>
+
+<h3>The 7-question lookup — apply to every dasha period</h3>
+<pre><code>For any planet running as MD / AD / PD, answer all 7:
+
+Q1 PLACEMENT:    Which houses does it rule? Where does it sit natally?
+Q2 DIGNITY:      Shadbala category? D9 dignity (exalted/own/varg/push/mrit)?
+Q3 BAV:          BAV score in the houses it rules? (≥5=good, 4=neutral, ≤3=weak)
+Q4 KARAKA:       Is it AK/AmK/DK/PuK or any other Jaimini karaka?
+Q5 YOGA:         Part of any yoga? (Gaja-Kesari/Nipuna/Budha-Aditya/Raja etc.)
+Q6 NAKSHATRA:    What nakshatra? What qualitative texture does it give the period?
+Q7 GOCHARA:      Jupiter and Saturn transits from Moon? (+1/-1 modifier)
+
+Each answer = one sentence in the prediction.
+Seven answers = a complete period analysis paragraph.</code></pre>
+
+<h3>D9 dignity override rules</h3>
+<table>
+  <tr><th>D9 quality</th><th>Effective delivery</th><th>Overrides what</th></tr>
+  <tr><td>Exalted (d9_dignity = "exalted")</td><td>~80%</td><td>very_weak Shadbala</td></tr>
+  <tr><td>Own sign (d9_dignity = "own")</td><td>~75%</td><td>weak/very_weak Shadbala</td></tr>
+  <tr><td>Vargottama</td><td>~85% (confirmed delivery)</td><td>weak Shadbala</td></tr>
+  <tr><td>Pushkara</td><td>~90% (amplified)</td><td>weak Shadbala</td></tr>
+  <tr><td>Mrityu bhaga</td><td>Hidden danger zone</td><td>Gains come with 8th house shadow</td></tr>
+  <tr><td>No override</td><td>Shadbala % applies</td><td>—</td></tr>
+</table>
+
+<h3>Delivery confidence scale</h3>
+<table>
+  <tr><th>Stars</th><th>Condition</th><th>Language to use</th></tr>
+  <tr><td>★★★★★</td><td>YK or D9 exalted/varg + good BAV ≥5 + favorable gochara</td><td>"flows naturally", "comes toward you"</td></tr>
+  <tr><td>★★★★☆</td><td>Functional benefic or benefic karaka + BAV 4 + neutral transit</td><td>"good with moderate effort", "largely supported"</td></tr>
+  <tr><td>★★★☆☆</td><td>Neutral planet + BAV 3 or functional malefic in good house</td><td>"mixed", "requires navigation"</td></tr>
+  <tr><td>★★☆☆☆</td><td>H6/8/12 lord or very_weak + unfavorable transit</td><td>"genuinely difficult", "challenges present"</td></tr>
+  <tr><td>★☆☆☆☆</td><td>Double dusthana (Ketu-Ketu / Rahu-Rahu) + unfavorable transits</td><td>"holding pattern", "avoid major decisions"</td></tr>
+</table>
+
+<h3>Gochara modifier</h3>
+<pre><code>JUPITER_FROM_MOON = {
+    1:'good', 2:'mixed', 3:'mixed', 4:'good', 5:'excellent',
+    6:'bad', 7:'good', 8:'bad', 9:'excellent', 10:'mixed',
+    11:'excellent', 12:'bad'
+}
+SATURN_SADE_SATI = {
+    'rising':'spiritual pressure/expenses',
+    'peak':'identity/health pressure',
+    'setting':'financial/family pressure'
+}
+# Apply as +1 (favorable) or -1 (unfavorable) to base dasha score
+# Two unfavorable transits simultaneously = very difficult regardless of dasha
+# Jupiter H9 + Saturn H11 simultaneously = double favorable = enhanced delivery</code></pre>
+
+<h3>Narration rules (5 core standards)</h3>
+<table>
+  <tr><th>#</th><th>Rule</th><th>Example</th></tr>
+  <tr><td>1</td><td>Always anchor to specific data</td><td>"Jupiter (AmK, D9 exalted in Cancer, H9 33 bindus)..." not "Jupiter will be good"</td></tr>
+  <tr><td>2</td><td>Translate every technical term</td><td>"Vargottama (same sign in D1 and D9 = confirmed delivery at ~85%)"</td></tr>
+  <tr><td>3</td><td>Separate structural vs timing predictions</td><td>Structural: "H12=36 always means overseas income is strongest channel." Timing: "Mercury AD activates this now."</td></tr>
+  <tr><td>4</td><td>Cautions must be specific + actionable</td><td>Not "health will be challenging." Instead: "Rahu H5 Gemini = nervous system depletion. Counter: establish sleep routine before this AD."</td></tr>
+  <tr><td>5</td><td>5-star windows are rare — earn them</td><td>5 stars requires YK + D9 exalted/varg + good BAV ≥5 + favorable gochara ALL simultaneously</td></tr>
+</table>
+</div><!-- /7layer -->
+
+
+<!-- ══════════════════════ AGENT PROMPT ══════════════════════ -->
+<div class="panel" id="p-agent">
+<h2>Agent Prompt Template v2 — Complete 5-Question Engine</h2>
+
+<div class="card" onclick="tog(this)">
+  <div class="card-head">
+    <div class="card-left"><div class="card-title">Full agent prompt (click to expand)</div><div class="card-sub">Copy-paste into any AI system with access to a chart JSON</div></div>
+    <div class="card-right"><div class="chev">▼</div></div>
+  </div>
+  <div class="card-body">
+<pre><code>You are a Vedic astrology data analyst. Given a chart JSON, answer 5 life questions
+using the v2 research framework. Apply ALL steps in sequence.
+
+## SETUP: Extract these fields first
+- lagna, dob, planets (all 9: house/sign/nakshatra/pada)
+- houses (all 12: sign + occupants)
+- navamsa.positions (d9_sign, d9_dignity, is_vargottama, is_pushkara, is_mrityu_bhaga)
+- shadbala.planets (total_rupas, minimum_rupas, strength_category)
+- ashtakavarga.sarvashtakavarga (all 12 BAV scores)
+- ashtakavarga.bhinnashtakavarga (all 7 planets × 12 houses)
+- jaimini_karakas (all 8: AK/AmK/BK/MK/PiK/PuK/GK/DK with nakshatra, spouse_qualities)
+- special_lagnas (upapada_lagna with spouse_qualities.profession_hint)
+- atmakaraka (planet, d1_house, life_lesson, karakamsa)
+- active_dasha (all 3 levels: MD/AD/PD with dates)
+- dasha_table (full sequence for analysis window)
+- yogakarakas list
+
+## HOUSE LORD TABLE: Derive for this lagna
+Use sign sequence: Aries=Mars, Taurus=Venus, Gemini=Mercury, Cancer=Moon, Leo=Sun,
+Virgo=Mercury, Libra=Venus, Scorpio=Mars, Sagittarius=Jupiter, Capricorn=Saturn,
+Aquarius=Saturn, Pisces=Jupiter
+
+## Q1: FOREIGN SETTLEMENT (use v2 algorithm)
+Extract: H3, H4, H9, H12 BAV scores
+Extract: H4 lord planet + which house it sits in
+Extract: H12 lord planet + which house it sits in
+Extract: Rahu house + Ketu nakshatra
+Extract: AmK planet + which house
+
+Apply v2 scoring:
+  H12 ≥32 → +2; H12 ≥27 → +1
+  H9 ≥28 → +1
+  H12 occupied → +1
+  H12 lord in H1/H9/H12 → +2
+  Rahu in H9/H12 → +2
+  AmK in H12 → +2
+  [NEW v2] H3 ≥30 → +2; H3 ≥25 → +1
+  [NEW v2] H4 lord in H9/H12 → +2; H4 lord in H11 → +1
+  [CORRECTED v2] H4 ≥33 → +1 (NOT -1; measures permanence of home wherever settled)
+  [NEW v2] Ketu in Mula/Ardra/Ashlesha → +1
+
+Triple-permanent check: H3 ≥27 AND H12 ≥27 AND H4 ≥30 → PERMANENT even if score <8
+
+Citizenship formulas:
+  Formula A: Find dasha window where H12 lord = MD lord AND H4 lord = AD lord → flag citizenship timing
+  Formula B: Find window where H7 lord (at peak D9: varg/push/exalted) = PD lord within H12/H9 lord MD → flag official recognition
+
+Output: "Foreign score: [X]. Verdict: [PERMANENT/LONG-TERM/EXTENDED/TRAVEL/LOCAL].
+  Citizenship window: [Formula A or B match if found].
+  Reason: [top 3 scoring indicators].
+  Duration: [H4 BAV interpretation — how permanent the home will be]."
+
+## Q2: CAREER PROMOTION
+Extract: AmK plant + house + nakshatra + career_indications (from JSON)
+Extract: H10 BAV, H11 BAV
+Extract: Sun placement + Shadbala
+Extract: yogakarakas list
+Extract: Arudha Lagna interpretation (from JSON)
+
+For each AD/PD in the next 10 years, check how many of 6 conditions are met:
+  1. H10 lord active as MD/AD/PD
+  2. Yogakaraka active as AD/PD
+  3. Sun active as AD/PD
+  4. AmK active as MD/AD/PD
+  5. AD lord BAV in H10 ≥5
+  6. H11 lord active as AD/PD
+
+Score ≥4 = STRONG PROMOTION WINDOW
+Score ≥3 = Moderate recognition/advancement
+
+Career ceiling: AK house + AmK nakshatra + career_indications (from JSON)
+
+Output: "Best promotion windows: [list top 3 with dates and conditions met].
+  Career ceiling: [from AK house + AmK].
+  Career domain: [from AmK.career_indications + nakshatra flavour]."
+
+## Q3: DIRECTION
+Apply weighted direction algorithm:
+  Lagna lord → direction × 3
+  AK → direction × 3
+  DK → direction × 2
+  H4 lord → direction × 2
+  AmK → direction × 2
+  Moon → direction × 1
+  D9 exalted/own → +1 each
+  Vargottama → +1 each
+
+DIRECTION MAP: Sun=East, Moon=NW, Mars=South, Mercury=North,
+  Jupiter=NE, Venus=SE, Saturn=West, Rahu=SW, Ketu=NW
+
+Family convergence: if analysing 2 related charts, note shared directions in top 3.
+
+Output: "Primary direction: [name] (score [X]). Region: [countries].
+  Secondary: [name] (score [Y]). Native note: H4 BAV=[Z] = [permanence reading]."
+
+## Q4: CHILDREN
+Extract: H5 sign (odd=male, even=female), H5 lord + house + D9,
+  H5 occupants, H5 BAV, PuK planet + nakshatra + D9, Jupiter D9
+
+Count: sum H5 occupants × PLANET_CHILDREN_COUNT or use H5 lord fallback
+  + H5 lord position mod + Jupiter D9 bonus + PuK D9 bonus
+  → cap to realistic range
+
+Gender score: H5 sign ±1 + H5 occupants ±1 each + H5 lord ±1 + PuK ±1
+  Male >+2, Female <-2, Neutral otherwise
+
+Issues: H5 lord/PuK in dusthana = delay. Rahu H5 = intensity/unconventional.
+Rescues: PuK varg/push = guaranteed bond depth. Jupiter D9 strong = wisdom blessing.
+
+Timing: flag windows where PuK + Jupiter + H5 lord all active simultaneously.
+
+Output: "Children count: [range]. Gender tendency: [Male/Female/Neutral].
+  Bond quality: [from PuK D9]. Issues: [if any]. Best timing: [window]."
+
+## Q5: PARTNER PROFILE
+a) NAME: DK nakshatra + pada → NAKSHATRA_SYLLABLES[nak][pada-1] = primary syllable
+b) CHARACTER: DK.spouse_qualities.nature (direct from JSON)
+c) APPEARANCE: DK.spouse_qualities.appearance (direct from JSON)
+d) PROFESSION: upapada_lagna.spouse_qualities.profession_hint (direct from JSON)
+e) FINANCIAL IMPACT: DK house → base score + H7 BAV bonus + H8 BAV bonus + UPL lord house + DK nakshatra wealth quality
+f) FOREIGN/LOCAL: UPL in H9/H12 +2 each; DK in H9/H12 +2 each → ≥4 = foreign partner
+g) POST-MARRIAGE SETTLEMENT: 12th from UPL lord placement = settlement context
+
+Output per sub-question with confidence level (HIGH if DK_planet == UPL_lord,
+  MODERATE otherwise for character; HIGH for name if DK D9 strong).
+
+## CONFIDENCE CALIBRATION
+For each answer state: HIGH (3+ indicators agree) / MODERATE (2 agree, 1 gap) / LOW (1 indicator)
+Note D7/D10/D4 gaps where relevant.</code></pre>
+  </div>
+</div>
+</div><!-- /agent -->
+
+
+<!-- ══════════════════════ REFERENCE TABLES ══════════════════════ -->
+<div class="panel" id="p-ref">
+<h2>Reference Tables</h2>
+
+<h3>Nakshatra-Pada syllables (all 27 × 4 padas)</h3>
+<div class="syl-grid">
+  <div class="syl-cell"><div class="syl-nak">Ashwini</div><div class="syl-vals">Chu Che Cho La</div></div>
+  <div class="syl-cell"><div class="syl-nak">Bharani</div><div class="syl-vals">Li Lu Le Lo</div></div>
+  <div class="syl-cell"><div class="syl-nak">Krittika</div><div class="syl-vals">A I U E</div></div>
+  <div class="syl-cell"><div class="syl-nak">Rohini</div><div class="syl-vals">O Va Vi Vu</div></div>
+  <div class="syl-cell"><div class="syl-nak">Mrigashira</div><div class="syl-vals">Ve Vo Ka Ki</div></div>
+  <div class="syl-cell"><div class="syl-nak">Ardra</div><div class="syl-vals">Ku Gha Ing Jha</div></div>
+  <div class="syl-cell"><div class="syl-nak">Punarvasu</div><div class="syl-vals">Ke Ko Ha Hi</div></div>
+  <div class="syl-cell"><div class="syl-nak">Pushya</div><div class="syl-vals">Hu He Ho Da</div></div>
+  <div class="syl-cell"><div class="syl-nak">Ashlesha</div><div class="syl-vals">Di Du De Do</div></div>
+  <div class="syl-cell"><div class="syl-nak">Magha</div><div class="syl-vals">Ma Mi Mu Me</div></div>
+  <div class="syl-cell"><div class="syl-nak">Purva Phal</div><div class="syl-vals">Mo Ta Ti Tu</div></div>
+  <div class="syl-cell"><div class="syl-nak">Uttara Phal</div><div class="syl-vals">Te To Pa Pi</div></div>
+  <div class="syl-cell"><div class="syl-nak">Hasta</div><div class="syl-vals">Pu Sha Na Tha</div></div>
+  <div class="syl-cell"><div class="syl-nak">Chitra</div><div class="syl-vals">Pe Po Ra Ri</div></div>
+  <div class="syl-cell"><div class="syl-nak">Swati</div><div class="syl-vals">Ru Re Ro Ta</div></div>
+  <div class="syl-cell"><div class="syl-nak">Vishakha</div><div class="syl-vals">Ti Tu Te To</div></div>
+  <div class="syl-cell"><div class="syl-nak">Anuradha</div><div class="syl-vals">Na Ni Nu Ne</div></div>
+  <div class="syl-cell"><div class="syl-nak">Jyeshtha</div><div class="syl-vals">No Ya Yi Yu</div></div>
+  <div class="syl-cell"><div class="syl-nak">Mula</div><div class="syl-vals">Ye Yo Ba Bi</div></div>
+  <div class="syl-cell"><div class="syl-nak">Purva Asha</div><div class="syl-vals">Bu Dha Pha Da</div></div>
+  <div class="syl-cell"><div class="syl-nak">Uttara Asha</div><div class="syl-vals">Be Bo Ja Ji</div></div>
+  <div class="syl-cell"><div class="syl-nak">Shravana</div><div class="syl-vals">Ju Je Jo Gha</div></div>
+  <div class="syl-cell"><div class="syl-nak">Dhanishtha</div><div class="syl-vals">Ga Gi Gu Ge</div></div>
+  <div class="syl-cell"><div class="syl-nak">Shatabhisha</div><div class="syl-vals">Go Sa Si Su</div></div>
+  <div class="syl-cell"><div class="syl-nak">Purva Bhadra</div><div class="syl-vals">Se So Da Di</div></div>
+  <div class="syl-cell"><div class="syl-nak">Uttara Bhadra</div><div class="syl-vals">Du Tha Jha Da</div></div>
+  <div class="syl-cell"><div class="syl-nak">Revati</div><div class="syl-vals">De Do Cha Chi</div></div>
+</div>
+
+<h3>Children count hints (classical), Planet genders, Sign genders</h3>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0">
+<div>
+<table>
+  <tr><th>Planet in H5</th><th>Count hint</th><th>Gender</th></tr>
+  <tr><td>Sun</td><td>1</td><td>Male</td></tr>
+  <tr><td>Moon</td><td>4</td><td>Female</td></tr>
+  <tr><td>Mars</td><td>3</td><td>Male</td></tr>
+  <tr><td>Mercury</td><td>2</td><td>Neutral</td></tr>
+  <tr><td>Jupiter</td><td>3</td><td>Male</td></tr>
+  <tr><td>Venus</td><td>5</td><td>Female</td></tr>
+  <tr><td>Saturn</td><td>1</td><td>Neutral</td></tr>
+  <tr><td>Rahu</td><td>0 (intensity)</td><td>Male</td></tr>
+  <tr><td>Ketu</td><td>0 (separation)</td><td>Neutral</td></tr>
+</table>
+</div>
+<div>
+<table>
+  <tr><th>Sign</th><th>Gender</th></tr>
+  <tr><td>Aries, Gemini, Leo, Libra, Sagittarius, Aquarius</td><td>Male (odd signs)</td></tr>
+  <tr><td>Taurus, Cancer, Virgo, Scorpio, Capricorn, Pisces</td><td>Female (even signs)</td></tr>
+</table>
+<table style="margin-top:8px">
+  <tr><th>Dissolution nakshatras (Ketu)</th></tr>
+  <tr><td>Mula — root-cutting, radical departure</td></tr>
+  <tr><td>Ardra — storm, tearing apart old structure</td></tr>
+  <tr><td>Ashlesha — letting go, serpent unwinding</td></tr>
+  <tr><td>Krittika — sharp severance, purification</td></tr>
+</table>
+</div>
+</div>
+
+<h3>House lord table for all 12 lagnas</h3>
+<table>
+  <tr><th>Lagna</th><th>H1</th><th>H2</th><th>H3</th><th>H4</th><th>H5</th><th>H6</th><th>H7</th><th>H8</th><th>H9</th><th>H10</th><th>H11</th><th>H12</th></tr>
+  <tr><td>Aries</td><td>Mars</td><td>Venus</td><td>Mercury</td><td>Moon</td><td>Sun</td><td>Mercury</td><td>Venus</td><td>Mars</td><td>Jupiter</td><td>Saturn</td><td>Saturn</td><td>Jupiter</td></tr>
+  <tr><td>Taurus</td><td>Venus</td><td>Mercury</td><td>Moon</td><td>Sun</td><td>Mercury</td><td>Venus</td><td>Mars</td><td>Jupiter</td><td>Saturn</td><td>Saturn</td><td>Jupiter</td><td>Mars</td></tr>
+  <tr><td>Gemini</td><td>Mercury</td><td>Moon</td><td>Sun</td><td>Mercury</td><td>Venus</td><td>Mars</td><td>Jupiter</td><td>Saturn</td><td>Saturn</td><td>Jupiter</td><td>Mars</td><td>Venus</td></tr>
+  <tr><td>Cancer</td><td>Moon</td><td>Sun</td><td>Mercury</td><td>Venus</td><td>Mars</td><td>Jupiter</td><td>Saturn</td><td>Saturn</td><td>Jupiter</td><td>Mars</td><td>Venus</td><td>Mercury</td></tr>
+  <tr><td>Leo</td><td>Sun</td><td>Mercury</td><td>Venus</td><td>Mars</td><td>Jupiter</td><td>Saturn</td><td>Saturn</td><td>Jupiter</td><td>Mars</td><td>Venus</td><td>Mercury</td><td>Moon</td></tr>
+  <tr><td>Virgo</td><td>Mercury</td><td>Venus</td><td>Mars</td><td>Jupiter</td><td>Saturn</td><td>Saturn</td><td>Jupiter</td><td>Mars</td><td>Venus</td><td>Mercury</td><td>Moon</td><td>Sun</td></tr>
+  <tr><td><strong>Libra</strong></td><td><strong>Venus</strong></td><td><strong>Mars</strong></td><td><strong>Jupiter</strong></td><td><strong>Saturn</strong></td><td><strong>Saturn</strong></td><td><strong>Jupiter</strong></td><td><strong>Mars</strong></td><td><strong>Venus</strong></td><td><strong>Mercury</strong></td><td><strong>Moon</strong></td><td><strong>Sun</strong></td><td><strong>Mercury</strong></td></tr>
+  <tr><td>Scorpio</td><td>Mars</td><td>Jupiter</td><td>Saturn</td><td>Saturn</td><td>Jupiter</td><td>Mars</td><td>Venus</td><td>Mercury</td><td>Moon</td><td>Sun</td><td>Mercury</td><td>Venus</td></tr>
+  <tr><td>Sagittarius</td><td>Jupiter</td><td>Saturn</td><td>Saturn</td><td>Jupiter</td><td>Mars</td><td>Venus</td><td>Mercury</td><td>Moon</td><td>Sun</td><td>Mercury</td><td>Venus</td><td>Mars</td></tr>
+  <tr><td>Capricorn</td><td>Saturn</td><td>Saturn</td><td>Jupiter</td><td>Mars</td><td>Venus</td><td>Mercury</td><td>Moon</td><td>Sun</td><td>Mercury</td><td>Venus</td><td>Mars</td><td>Jupiter</td></tr>
+  <tr><td><strong>Aquarius</strong></td><td><strong>Saturn</strong></td><td><strong>Jupiter</strong></td><td><strong>Mars</strong></td><td><strong>Venus</strong></td><td><strong>Mercury</strong></td><td><strong>Moon</strong></td><td><strong>Sun</strong></td><td><strong>Mercury</strong></td><td><strong>Venus</strong></td><td><strong>Mars</strong></td><td><strong>Jupiter</strong></td><td><strong>Saturn</strong></td></tr>
+  <tr><td>Pisces</td><td>Jupiter</td><td>Mars</td><td>Venus</td><td>Mercury</td><td>Moon</td><td>Sun</td><td>Mercury</td><td>Venus</td><td>Mars</td><td>Jupiter</td><td>Saturn</td><td>Saturn</td></tr>
+</table>
+
+<h3>BAV strength classification</h3>
+<table>
+  <tr><th>Sarva BAV score</th><th>Classification</th><th>Prediction language</th></tr>
+  <tr><td>≥ 36</td><td class="hit">Exceptional</td><td>"Primary life channel — flows most naturally"</td></tr>
+  <tr><td>32–35</td><td class="hit">Excellent</td><td>"Strongly supported"</td></tr>
+  <tr><td>28–31</td><td>Strong</td><td>"Good support with moderate effort"</td></tr>
+  <tr><td>24–27</td><td>Average</td><td>"Works but needs dasha activation"</td></tr>
+  <tr><td>20–23</td><td>Weak</td><td>"Requires exceptional effort"</td></tr>
+  <tr><td>≤ 19</td><td class="miss">Chronic vulnerability</td><td>"Structural challenge in this domain"</td></tr>
+</table>
+
+<h3>Nakshatra flavour keywords (prediction texture)</h3>
+<table>
+  <tr><th>Nakshatra</th><th>Theme keyword</th><th>Period texture</th></tr>
+  <tr><td>Ashwini</td><td>New beginnings, speed</td><td>Fast starts, medical/healing contexts</td></tr>
+  <tr><td>Bharani</td><td>Transformation, extremes</td><td>Birth-death themes, creative intensity</td></tr>
+  <tr><td>Krittika</td><td>Sharp clarity, purification</td><td>Cutting through, fire, digestion</td></tr>
+  <tr><td>Rohini</td><td>Material nourishment, beauty</td><td>Abundance, sensory pleasure, fertility</td></tr>
+  <tr><td>Mrigashira</td><td>Searching, questing</td><td>Never quite satisfied, intellectual curiosity</td></tr>
+  <tr><td>Ardra</td><td>Storm, grief, piercing intelligence</td><td>Destruction before renewal, Rudra energy</td></tr>
+  <tr><td>Punarvasu</td><td>Return of light, restoration</td><td>Second chances, new beginnings, new home</td></tr>
+  <tr><td>Pushya</td><td>Nourishment, tradition</td><td>Spiritual practice, structured nurturing</td></tr>
+  <tr><td>Ashlesha</td><td>Penetrating strategy, kundalini</td><td>Hidden mastery, psychology, secrecy</td></tr>
+  <tr><td>Magha</td><td>Royal authority, ancestral recognition</td><td>Power through lineage, institutional authority</td></tr>
+  <tr><td>Purva Phalguni</td><td>Creative pleasure, partnership joy</td><td>Luxury, artistic expression, relaxation</td></tr>
+  <tr><td>Uttara Phalguni</td><td>Service contracts, patronage</td><td>Official agreements, social support, signing of documents</td></tr>
+  <tr><td>Hasta</td><td>Skill, craftsmanship</td><td>Healing hands, practical intelligence</td></tr>
+  <tr><td>Chitra</td><td>Precision, architectural vision</td><td>Beauty creation, detail perfection</td></tr>
+  <tr><td>Swati</td><td>Independence, diplomacy</td><td>Trade, flexible movement, self-determination</td></tr>
+  <tr><td>Vishakha</td><td>Ambition, determination</td><td>Won't stop before goal — forked path</td></tr>
+  <tr><td>Anuradha</td><td>Loyal friendship, devotion</td><td>Deep bonds, perseverance, spiritual friendship</td></tr>
+  <tr><td>Jyeshtha</td><td>Senior authority, protection</td><td>Leadership confrontation, elder wisdom</td></tr>
+  <tr><td>Mula</td><td>Root-cutting, radical truth</td><td>Dissolution of old structures, going to source</td></tr>
+  <tr><td>Purva Ashadha</td><td>Early victory, invincible confidence</td><td>Philosophy, idealism, cannot be defeated easily</td></tr>
+  <tr><td>Uttara Ashadha</td><td>Late but permanent victory</td><td>Universal principles, longevity, earned triumph</td></tr>
+  <tr><td>Shravana</td><td>Listening, walking the right path</td><td>Knowledge transmission, learning through listening</td></tr>
+  <tr><td>Dhanishtha</td><td>Material abundance, rhythm</td><td>Wealth through discipline, music, physical sciences</td></tr>
+  <tr><td>Shatabhisha</td><td>Hundred healers, hidden knowledge</td><td>Research, unconventional healing, solitary wisdom</td></tr>
+  <tr><td>Purva Bhadrapada</td><td>Passionate transformation</td><td>Intense sacrifice, two-faced intensity</td></tr>
+  <tr><td>Uttara Bhadrapada</td><td>Deep wisdom through withdrawal</td><td>Rain, compassion, deep karmic insight</td></tr>
+  <tr><td>Revati</td><td>Completion, safe journey</td><td>Transcendence, nourishment, compassion</td></tr>
+</table>
+
+<h3>v2 changes summary</h3>
+<table>
+  <tr><th>Rule</th><th>v1</th><th>v2</th><th>Impact</th></tr>
+  <tr><td>H3 BAV</td><td class="miss">Not in framework</td><td class="new-td">+2 if ≥30, +1 if ≥25</td><td class="hit">Biggest single improvement</td></tr>
+  <tr><td>H4 BAV high</td><td class="miss">−1 (native pull)</td><td class="new-td">+1 (home permanence)</td><td class="hit">Flipped penalty to bonus</td></tr>
+  <tr><td>H4 lord in H9/H12</td><td class="miss">Not checked</td><td class="new-td">+2</td><td class="hit">Home-via-dharma signal</td></tr>
+  <tr><td>H4 lord in H11</td><td class="miss">Not checked</td><td class="new-td">+1</td><td class="hit">Home-via-networks signal</td></tr>
+  <tr><td>Citizenship Formula A</td><td class="miss">No rule</td><td class="new-td">H12 MD + H4 AD</td><td class="hit">Exact timing rule</td></tr>
+  <tr><td>Citizenship Formula B</td><td class="miss">No rule</td><td class="new-td">H7 lord peak PD in H12 MD</td><td class="hit">Official recognition timing</td></tr>
+  <tr><td>Ketu dissolution nak</td><td class="miss">Not in framework</td><td class="new-td">+1 for Mula/Ardra/Ashlesha</td><td>Migration tendency</td></tr>
+  <tr><td>Family convergence</td><td class="miss">Single chart only</td><td class="new-td">Cross-chart shared direction</td><td>Group migration detection</td></tr>
+  <tr><td>Q2–Q5 algorithms</td><td>v1</td><td>Unchanged</td><td>—</td></tr>
+</table>
+</div><!-- /ref -->
+
+
+<div class="footer">
+  Vedic AI Research Framework v2 — Master Reference<br>
+  Consolidated from: 5-question framework v1 · Settlement refinement · Methodology document · Case study validation<br>
+  Ground-truth tested: Australia migration 2021 (Libra 1978 + Aquarius 2001) · v2 accuracy 10/11 indicators (v1 was 4/11)<br>
+  Pending validation: D7/D10/D4 divisional chart gaps · H3 BAV rule needs 5+ additional migration chart tests<br>
+  Status: Research-grade for Q1/Q3/Q5 · Moderate-confidence for Q2/Q4 pending D10/D7 export<br><br>
+  The data was always there. The framework just wasn't reading it correctly.
+</div>
+
+</div><!-- /page -->
+<script>
+  function tog(c){c.classList.toggle('open')}
+  function sw(n,b){
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+    b.classList.add('on');document.getElementById('p-'+n).classList.add('on');
+  }
+</script>
+</body>
+</html>

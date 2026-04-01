@@ -1,0 +1,33 @@
+{
+  "extracted_at": "2026-03-26T16:05:48.824809",
+  "total_rules": 6561,
+  "batches": {
+    "classics": 16,
+    "bv_raman": 6,
+    "nadi": 11,
+    "authors": 7,
+    "articles": 18,
+    "good_books": 5
+  },
+  "categories": {
+    "nakshatra": 105,
+    "bhava_prediction": 2178,
+    "marriage": 338,
+    "yoga": 1025,
+    "general": 344,
+    "career": 67,
+    "aspect": 297,
+    "dasha": 140,
+    "planet_in_sign": 644,
+    "dignity": 252,
+    "wealth": 218,
+    "timing": 116,
+    "planet_in_house": 583,
+    "children": 87,
+    "health": 96,
+    "remedies": 15,
+    "transit": 40,
+    "nadi": 9,
+    "dosha": 7
+  }
+}

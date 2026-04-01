@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JyotishAI — Master Blueprint</title>
+<style>
+:root {
+  --bg:#fafaf8;--bg2:#f2f0eb;--bg3:#e8e6e0;--bg4:#ffffff;
+  --text:#1a1917;--text2:#5a5854;--text3:#8a8880;
+  --bd:rgba(0,0,0,0.10);--bd2:rgba(0,0,0,0.18);
+  --purple:#7F77DD;--purple-lt:#EEEDFE;--purple-dk:#3C3489;
+  --teal:#1D9E75;--teal-lt:#E1F5EE;--teal-dk:#085041;
+  --amber:#BA7517;--amber-lt:#FAEEDA;--amber-dk:#633806;
+  --coral:#D85A30;--coral-lt:#FAECE7;--coral-dk:#712B13;
+  --blue:#378ADD;--blue-lt:#E6F1FB;--blue-dk:#0C447C;
+  --green:#639922;--green-lt:#EAF3DE;--green-dk:#27500A;
+  --red:#E24B4A;--red-lt:#FCEBEB;--red-dk:#791F1F;
+  --gray-lt:#F1EFE8;--gray-dk:#444441;
+  --r:8px;--rl:12px;--rxl:16px;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#1a1917;--bg2:#222220;--bg3:#2a2a28;--bg4:#242422;
+    --text:#e8e6de;--text2:#9a9890;--text3:#6a6860;
+    --bd:rgba(255,255,255,0.08);--bd2:rgba(255,255,255,0.16);
+    --purple:#9490e8;--purple-lt:#26215C;--purple-dk:#CECBF6;
+    --teal:#2db88a;--teal-lt:#04342C;--teal-dk:#9FE1CB;
+    --amber:#d4912a;--amber-lt:#412402;--amber-dk:#FAC775;
+    --coral:#e86a42;--coral-lt:#4A1B0C;--coral-dk:#F5C4B3;
+    --blue:#5ba3ee;--blue-lt:#042C53;--blue-dk:#B5D4F4;
+    --green:#7db83a;--green-lt:#173404;--green-dk:#C0DD97;
+    --red:#f06060;--red-lt:#501313;--red-dk:#F7C1C1;
+    --gray-lt:#2C2C2A;--gray-dk:#D3D1C7;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Georgia",serif;font-size:14px;line-height:1.6;color:var(--text);background:var(--bg3);min-height:100vh}
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--bd);padding:0 20px;display:flex;align-items:stretch;gap:0;overflow-x:auto}
+.nav-brand{padding:12px 16px 12px 0;font-size:13px;font-weight:700;color:var(--text);letter-spacing:-.02em;white-space:nowrap;border-right:1px solid var(--bd);margin-right:4px}
+.nav-brand span{color:var(--purple)}
+.nav-item{padding:12px 10px;font-size:11px;cursor:pointer;color:var(--text3);white-space:nowrap;border-bottom:2px solid transparent;transition:all .15s;font-family:monospace}
+.nav-item:hover{color:var(--text);background:var(--bg2)}
+.nav-item.active{color:var(--purple);border-bottom-color:var(--purple);font-weight:600}
+/* LAYOUT */
+.container{max-width:960px;margin:0 auto;padding:24px 20px 60px}
+.section{display:none}.section.active{display:block}
+/* TYPOGRAPHY */
+h1{font-size:26px;font-weight:700;letter-spacing:-.03em;margin-bottom:6px}
+h2{font-size:18px;font-weight:700;letter-spacing:-.02em;margin:24px 0 10px}
+h3{font-size:14px;font-weight:700;margin:16px 0 7px;font-family:monospace;color:var(--text2)}
+p{font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:8px}
+code{font-family:monospace;font-size:11px;background:var(--bg2);padding:1px 5px;border-radius:4px;color:var(--text)}
+pre{background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r);padding:14px;font-size:11px;line-height:1.8;overflow-x:auto;font-family:monospace;color:var(--text2);margin:10px 0}
+/* CARDS */
+.card{background:var(--bg4);border:1px solid var(--bd);border-radius:var(--rl);padding:14px 16px;margin-bottom:10px}
+.card-sm{background:var(--bg2);border-radius:var(--r);padding:10px 12px;margin-bottom:8px}
+.card-accent{border-radius:0 var(--rl) var(--rl) 0;padding:12px 16px;margin-bottom:10px}
+/* GRID */
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+/* CHIPS & BADGES */
+.chip{display:inline-block;padding:2px 8px;border-radius:99px;font-size:10px;font-family:monospace;margin:1px}
+.cp{background:var(--purple-lt);color:var(--purple-dk)}
+.ct{background:var(--teal-lt);color:var(--teal-dk)}
+.ca{background:var(--amber-lt);color:var(--amber-dk)}
+.cc{background:var(--coral-lt);color:var(--coral-dk)}
+.cb{background:var(--blue-lt);color:var(--blue-dk)}
+.cgr{background:var(--green-lt);color:var(--green-dk)}
+.cr{background:var(--red-lt);color:var(--red-dk)}
+.cnew{background:var(--red-lt);color:var(--red-dk);font-weight:700}
+.cfix{background:var(--amber-lt);color:var(--amber-dk)}
+.cok{background:var(--green-lt);color:var(--green-dk)}
+/* ROWS */
+.row{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid var(--bd);font-size:12px}
+.row:last-child{border-bottom:none}
+.dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.dp{background:var(--purple)}.dt{background:var(--teal)}.da{background:var(--amber)}.dr{background:var(--red)}.dg{background:var(--green)}.dgr{background:var(--text3)}
+/* SECTION HEADER */
+.sec-header{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid var(--bd)}
+.sec-num{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;font-family:monospace;flex-shrink:0}
+.sec-title{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.sec-sub{font-size:12px;color:var(--text3);margin-top:1px}
+/* TABLE */
+.tbl{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0}
+.tbl th{background:var(--bg2);padding:7px 10px;text-align:left;font-weight:700;font-family:monospace;font-size:10px;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--bd);color:var(--text2)}
+.tbl td{padding:7px 10px;border-bottom:1px solid var(--bd);vertical-align:top;color:var(--text2)}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:var(--bg2)}
+/* GATE LINE */
+.gate{border:none;border-top:2px dashed var(--red);margin:14px 0;position:relative}
+.gate::after{content:attr(data-label);position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--red-lt);color:var(--red-dk);font-size:10px;padding:1px 8px;border-radius:99px;font-family:monospace;font-weight:700;white-space:nowrap}
+/* STEP BLOCK */
+.step{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd);align-items:flex-start}
+.step:last-child{border-bottom:none}
+.step-n{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;font-family:monospace;flex-shrink:0}
+.step-body{flex:1}
+.step-title{font-size:13px;font-weight:700;margin-bottom:3px}
+.step-desc{font-size:12px;color:var(--text2);line-height:1.65}
+/* FORMULA BOX */
+.formula{background:var(--bg2);border:2px solid var(--bd2);border-radius:var(--r);padding:14px 16px;font-family:monospace;font-size:13px;margin:12px 0}
+.formula-row{display:flex;align-items:center;gap:10px;padding:5px 0;border-bottom:1px solid var(--bd);font-size:12px}
+.formula-row:last-child{border-bottom:none}
+.formula-label{width:140px;color:var(--text2);flex-shrink:0}
+.formula-bar{flex:1;height:8px;border-radius:4px;background:var(--bd)}
+.formula-val{width:40px;text-align:right;font-weight:700;font-family:monospace}
+/* INTERACTIVE DEMO */
+.demo-wrap{background:var(--bg4);border:1px solid var(--bd);border-radius:var(--rl);padding:16px;margin:10px 0}
+.msg-ai{background:var(--purple-lt);color:var(--purple-dk);border-radius:4px 12px 12px 12px;padding:10px 14px;font-size:12px;line-height:1.7;margin:8px 0;max-width:90%;font-family:Georgia,serif}
+.msg-user{background:var(--bg2);border:1px solid var(--bd);border-radius:12px 4px 12px 12px;padding:10px 14px;font-size:12px;line-height:1.7;margin:8px 0 8px auto;max-width:80%;text-align:right;font-family:Georgia,serif}
+.msg-sys{background:var(--green-lt);border-radius:6px;padding:7px 12px;font-size:11px;color:var(--green-dk);display:flex;align-items:center;gap:6px;margin:6px 0}
+.qbtn{padding:5px 12px;border-radius:99px;font-size:12px;border:1px solid var(--bd2);cursor:pointer;margin:2px;transition:all .15s;background:var(--bg4);color:var(--text);font-family:Georgia,serif}
+.qbtn:hover{background:var(--bg2)}
+.qbtn.ok{background:var(--green-lt);border-color:var(--green);color:var(--green-dk)}
+.qbtn.no{background:var(--red-lt);border-color:var(--red);color:var(--red-dk)}
+.trust-bar{height:8px;border-radius:4px;background:var(--bd);margin:8px 0}
+.trust-fill{height:100%;border-radius:4px;background:var(--purple);transition:width .6s ease}
+/* COMBO TABLE */
+.combo-row{display:grid;grid-template-columns:140px 140px 1fr;gap:8px;padding:7px 0;border-bottom:1px solid var(--bd);font-size:11px;align-items:start}
+.combo-row:last-child{border-bottom:none}
+.combo-fn{font-weight:700;color:var(--text)}
+.combo-ind{color:var(--purple)}
+.combo-read{color:var(--text2);line-height:1.5}
+/* STAT CARDS */
+.stat{background:var(--bg2);border-radius:var(--r);padding:12px;text-align:center}
+.stat-num{font-size:24px;font-weight:800;font-family:monospace;line-height:1}
+.stat-lbl{font-size:10px;color:var(--text3);margin-top:3px;text-transform:uppercase;letter-spacing:.05em}
+/* SPRINT */
+.sprint{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd);align-items:flex-start}
+.sprint:last-child{border-bottom:none}
+.sprint-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;margin-top:3px}
+.sprint-title{font-size:12px;font-weight:700;margin-bottom:3px}
+.sprint-desc{font-size:11px;color:var(--text2);line-height:1.6}
+/* HIGHLIGHT */
+.hl{border-radius:0 var(--rl) var(--rl) 0;padding:12px 16px;margin:10px 0}
+/* AGENT CARD */
+.agent{border-radius:var(--rl);padding:12px 14px;margin-bottom:8px;border:1px solid var(--bd);background:var(--bg4)}
+.agent-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.agent-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.agent-name{font-size:13px;font-weight:700;font-family:monospace}
+.agent-role{font-size:11px;color:var(--text3)}
+.agent-body{font-size:12px;color:var(--text2);line-height:1.65}
+/* TECH ROW */
+.trow{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px solid var(--bd);font-size:12px}
+.trow:last-child{border-bottom:none}
+.tname{width:120px;font-weight:700;font-family:monospace;font-size:12px;flex-shrink:0}
+.tdesc{flex:1;font-size:11px;color:var(--text2);line-height:1.6}
+/* SCREEN MOCKUP */
+.screen{background:var(--bg2);border-radius:var(--rxl);overflow:hidden;margin-bottom:10px;border:1px solid var(--bd)}
+.screen-bar{padding:8px 14px;background:var(--bg4);border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:6px}
+.sdot{width:7px;height:7px;border-radius:50%;background:var(--bd2)}
+.screen-body{padding:14px}
+/* PATTERN CARD */
+.pcard{border-radius:10px;padding:12px 14px;border:1px solid var(--bd2);background:var(--bg4);margin-bottom:6px}
+.pcard-title{font-size:12px;font-weight:700;margin-bottom:3px;font-style:italic}
+.pcard-map{font-size:10px;color:var(--amber);margin-top:5px;font-family:monospace}
+/* NADI STEP */
+.nstep{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--bd);font-size:12px;align-items:flex-start}
+.nstep:last-child{border-bottom:none}
+.nstep-n{width:20px;height:20px;border-radius:50%;background:var(--amber-lt);color:var(--amber-dk);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0;margin-top:1px}
+/* HEAL LOOP */
+.hloop{border-radius:var(--r);padding:10px 12px;margin-bottom:6px;border:1px solid var(--bd);background:var(--bg4)}
+.hloop-title{font-size:12px;font-weight:700;margin-bottom:4px;font-family:monospace}
+.hloop-body{font-size:11px;color:var(--text2);line-height:1.6}
+/* PIPE STEP */
+.pipe{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd);align-items:flex-start}
+.pipe:last-child{border-bottom:none}
+.pipe-n{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;font-family:monospace;flex-shrink:0}
+.pipe-title{font-size:12px;font-weight:700;margin-bottom:2px}
+.pipe-desc{font-size:11px;color:var(--text2);line-height:1.6}
+/* GAP ITEM */
+.gap-item{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--bd);font-size:12px;align-items:flex-start}
+.gap-item:last-child{border-bottom:none}
+.gap-num{width:24px;height:24px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;font-family:monospace;flex-shrink:0}
+.gap-body{flex:1}
+.gap-title{font-weight:700;margin-bottom:2px}
+.gap-planet{font-size:10px;color:var(--text3);font-family:monospace}
+.gap-action{font-size:11px;color:var(--text2);margin-top:3px;line-height:1.5}
+/* PRINT HINT */
+@media print{.nav{display:none}.container{padding:0}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand">Jyotish<span>AI</span></div>
+  <div class="nav-item active" onclick="go('s1')">§1 Architecture</div>
+  <div class="nav-item" onclick="go('s2')">§2 AI Pipeline</div>
+  <div class="nav-item" onclick="go('s3')">§3 Validation</div>
+  <div class="nav-item" onclick="go('s4')">§4 Profile Gaps</div>
+  <div class="nav-item" onclick="go('s5')">§5 UX Screens</div>
+  <div class="nav-item" onclick="go('s6')">§6 Nadi + Healing</div>
+  <div class="nav-item" onclick="go('s7')">§7 PyJHora + API</div>
+  <div class="nav-item" onclick="go('s8')">§8 Stack + Sprints</div>
+</nav>
+
+<div class="container">
+
+<!-- ═══════════════════════════════════════════
+     SECTION 1 — ARCHITECTURE OVERVIEW
+═══════════════════════════════════════════ -->
+<div id="s1" class="section active">
+  <div class="sec-header">
+    <div class="sec-num" style="background:var(--purple-lt);color:var(--purple)">§1</div>
+    <div><div class="sec-title">Architecture Overview</div><div class="sec-sub">12-step unified flow · 9-agent mesh · 10-state session machine</div></div>
+  </div>
+
+  <div class="hl" style="border-left:4px solid var(--purple);background:var(--purple-lt)">
+    <p style="color:var(--purple-dk);margin:0;font-size:13px;line-height:1.7"><strong>Core principle:</strong> A Vedic astrologer starts with the person, not the chart. The chart is a hypothesis. Observable life is the test. Predictions are earned — not assumed. Every architectural decision encodes this inversion.</p>
+  </div>
+
+  <h2>The 12-Step Unified Flow</h2>
+  <div class="card" style="padding:10px 14px">
+    <div class="step">
+      <div class="step-n" style="background:var(--teal-lt);color:var(--teal-dk)">1</div>
+      <div class="step-body">
+        <div class="step-title">Birth data + source reliability assessment</div>
+        <div class="step-desc">User enters date/time/place via natural language. System immediately classifies source: Hospital record (0.95×) · Birth certificate (0.80×) · Mother's memory (0.55×) · Approximate (0.20×). This multiplier applies to every confidence score downstream — never just noted and forgotten. <span class="chip cok">Agent 1</span></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n" style="background:var(--teal-lt);color:var(--teal-dk)">2</div>
+      <div class="step-body">
+        <div class="step-title">PyJHora full computation → ChartDigest JSON</div>
+        <div class="step-desc">All 15 computation types run. ChartDigest assembled and cached in Redis (24h). ChartDigestFilter creates role-specific views per agent to prevent context overflow. Ruling planets for the session computed from current moment (day lord, hora lord, Moon nakshatra lord, Moon sign lord, Lagna nakshatra lord). <span class="chip ct">Agent 1 + ChartService</span></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n" style="background:var(--coral-lt);color:var(--coral-dk)">3</div>
+      <div class="step-body">
+        <div class="step-title">LAGNA_VERIFY — new blocker state <span class="chip cnew">NEW</span></div>
+        <div class="step-desc">Agent 3 asks ONLY Lagna-based physical questions first (2–3 questions). The Lagna determines ALL 12 house lords — a wrong Lagna makes every prediction wrong. Hard mismatch ("not at all") → HALT, route to Agent 4 (rectification) immediately. Partial match → caution flag. Only confirmed Lagna allows progression. This is a separate LangGraph node, not part of the general Socratic loop. <span class="chip cc">Agent 3 (Lagna node)</span></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n" style="background:var(--amber-lt);color:var(--amber-dk)">4</div>
+      <div class="step-body">
+        <div class="step-title">Observable life collection — 5-screen UX (Agent 2)</div>
+        <div class="step-desc">Career dual-planet (function × industry) · family constellation · life timeline events · pattern swipe deck · body map · all 22+8 profile gaps captured with zero form fields. Observable profile embedding (256-dim) generated. Profile stored with versioning. <span class="chip ca">Agent 2</span></div>
+      </div>
+    </div>
+    <hr class="gate" data-label="GATE: trust ≥ 65% + 3 events pinned + Lagna confirmed">
+    <div class="step">
+      <div class="step-n" style="background:var(--purple-lt);color:var(--purple-dk)">5</div>
+      <div class="step-body">
+        <div class="step-title">Socratic validation — 40 BV Raman declarations</div>
+        <div class="step-desc">AI declares first, user confirms second. Name syllable (Moon nakshatra) · physical description (Lagna) · father's career (9th house + Sun) · mother type (Moon + 4th) · spouse profession (7th lord + Darakaraka) · 3 past events (KP sub-lord event pinning). Trust score accumulates. Source reliability multiplier applied throughout. <span class="chip cp">Agent 3</span></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n" style="background:var(--red-lt);color:var(--red-dk)">R</div>
+      <div class="step-body">
+        <div class="step-title">Birth time rectification — if triggered (Agent 4)</div>
+        <div class="step-desc">KP binary search over ±2h window. Tests each candidate against Moon nakshatra (name syllable), Lagna (physical), KP sub-lord event pinning (3 confirmed events). Family triangulation (+25 trust pts if parents' charts added). Convergence = birth time locked. Returns to LAGNA_VERIFY with new time. <span class="chip cr">Agent 4</span></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n" style="background:var(--blue-lt);color:var(--blue-dk)">6</div>
+      <div class="step-body">
+        <div class="step-title">Parallel: Nadi search (Agent 5) + Research (Agent 6)</div>
+        <div class="step-desc">Agent 5: 512-dim chart embedding + 256-dim life profile embedding → dual-vector cosine search (chart sim ≥ 0.82 AND profile sim ≥ 0.75 both required). Returns top 10 similar profiles with confirmed outcomes. Agent 6: RAG against classical texts (BPHS, BV Raman 12 volumes, Saravali) + Tavily web research + famous chart database. Run in parallel; both must complete before timing. <span class="chip cb">Agents 5+6</span></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n" style="background:var(--coral-lt);color:var(--coral-dk)">7</div>
+      <div class="step-body">
+        <div class="step-title">Timing engine — 6-layer precision stack <span class="chip cnew">UPDATED</span></div>
+        <div class="step-desc">Layer 1: Vimshottari dasha × antardasha — natal promise check (is dasha lord a signifactor of the predicted house?) · Layer 2: Gochara from MOON SIGN (Janma Rasi), not Lagna · Layer 3: Ashtakavarga bindu gate (4+ bindus = open, 6+ = strongly open, 0–3 = blocked) · Layer 4: Tajaka annual chart — Varshaphal Lagna + Muntha position for sub-year precision · Layer 5: Degree-level (Vargottama/combustion/Gandanta/exact aspects) · Layer 6: Shadbala minimum threshold gate (≥1.0 Rupa for Sun/Moon/Mars/Saturn, ≥0.7 for others). <span class="chip cc">Agent 7</span></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n" style="background:var(--purple-lt);color:var(--purple-dk)">8</div>
+      <div class="step-body">
+        <div class="step-title">Prediction synthesis — yoga hierarchy + D9 + three-part format <span class="chip cnew">UPDATED</span></div>
+        <div class="step-desc">Yoga hierarchy: Mahayoga (Tier 1) &gt; Raja (Tier 2) &gt; Dhana (Tier 3) &gt; Viparita (Tier 4) &gt; Nabhasha (Tier 5) &gt; simple combos (Tier 6). D9 modification: weak D1 + strong D9 = late delivery; Vargottama = maximum strength. Ruling planets filter: session's ruling planets prioritised in output order. Three-part BV Raman format enforced: (1) The Promise, (2) The Timing, (3) The Nature of delivery. Streamed via WebSocket. <span class="chip cp">Agent 8</span></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n" style="background:var(--gray-lt);color:var(--gray-dk)">9</div>
+      <div class="step-body">
+        <div class="step-title">Prediction delivery — cited, scored, confidence-multiplied</div>
+        <div class="step-desc">Prediction card: statement · yogas (with tier) · classical citations · Nadi evidence ("14 similar charts showed X") · timing distribution · confidence score (×source_reliability multiplier). "Why do you believe this?" tap → Agent 6 inline research. Outcome reminders scheduled via Celery. <span class="chip cgr">Delivered state</span></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n" style="background:var(--amber-lt);color:var(--amber-dk)">10</div>
+      <div class="step-body">
+        <div class="step-title">Granular outcome feedback → 4 failure-mode routing <span class="chip cnew">UPDATED</span></div>
+        <div class="step-desc">User identifies WHICH part was wrong: (A) Wrong yoga ID → update Agent 3 detection prompt · (B) Wrong timing → update Agent 7 alignment scoring weights · (C) Correct yoga, wrong narrative → update Agent 8 format prompt · (D) Confidence too high → update confidence formula weights. Not a binary accurate/inaccurate — four distinct correction loops. <span class="chip ca">Agent 9 routing</span></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n" style="background:var(--teal-lt);color:var(--teal-dk)">11</div>
+      <div class="step-body">
+        <div class="step-title">5 self-healing loops — async, monthly</div>
+        <div class="step-desc">Loop 1: Yoga weight drift (below 40% hit rate → reduce weight). Loop 2: Birth time drift self-correction. Loop 3: LoRA fine-tune on prediction outcomes. Loop 4: Socratic question hit rate optimiser (auto-retire below 35%). Loop 5: Ayanamsha A/B calibration per user cohort. Profile version updated. Nadi database grows. <span class="chip ct">Agent 9 async</span></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n" style="background:var(--green-lt);color:var(--green-dk)">12</div>
+      <div class="step-body">
+        <div class="step-title">The living oracle — system improves every session</div>
+        <div class="step-desc">Collective yoga weights empirically calibrated. Nadi database grows (anonymised verified profiles). Question bank auto-optimised toward highest hit-rate indicators. Each session makes the next one more accurate. The oracle learns — without human intervention. <span class="chip cgr">Living system</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>9-Agent Mesh</h2>
+  <div class="g2">
+    <div class="agent"><div class="agent-head"><div class="agent-dot" style="background:var(--purple)"></div><div><div class="agent-name">Agent 0 — Nadi Orchestrator</div><div class="agent-role">LangGraph stateful graph · session master</div></div></div><div class="agent-body">Controls session state machine (10 states). Routes between agents via conditional confidence gates. Computes KP ruling planets at session start. Handles multi-chart sessions. Blocks Agent 8 until trust ≥ 65% + 3 events confirmed.</div></div>
+    <div class="agent"><div class="agent-head"><div class="agent-dot" style="background:var(--teal)"></div><div><div class="agent-name">Agent 1 — Chart Engine</div><div class="agent-role">PyJHora microservice · pure computation</div></div></div><div class="agent-body">Runs all 15 PyJHora computations. Assembles ChartDigest JSON. Creates ChartDigestFilter views per agent role. Cached Redis 24h on birth data SHA256. Never interprets — only computes.</div></div>
+    <div class="agent"><div class="agent-head"><div class="agent-dot" style="background:var(--amber)"></div><div><div class="agent-name">Agent 2 — Observatory</div><div class="agent-role">5-screen UX · profile collector</div></div></div><div class="agent-body">Drives all 5 UX screens. Collects 22+8 profile gaps without forms. Generates 256-dim life profile embedding. Stores versioned ObservableProfile. Career dual-planet COMBOS mapped in real time.</div></div>
+    <div class="agent"><div class="agent-head"><div class="agent-dot" style="background:var(--coral)"></div><div><div class="agent-name">Agent 3 — Socratic</div><div class="agent-role">BV Raman declarations · trust scoring</div></div></div><div class="agent-body">Lagna_Verify node runs first. Then generates 40 declarations from ChartDigest filtered view. Scores responses via 108-indicator weight table. Routes mismatches to Agent 4. Feeds confirmed patterns to Agent 5.</div></div>
+    <div class="agent"><div class="agent-head"><div class="agent-dot" style="background:var(--red)"></div><div><div class="agent-name">Agent 4 — Rectification</div><div class="agent-role">KP sub-lord · birth time binary search</div></div></div><div class="agent-body">±2h binary search. Tests each candidate: Moon nakshatra match + Lagna match + KP sub-lord event pinning (marriage/career/health). Family triangulation: Matrukaraka-Moon + Pitrukaraka-Sun cross-check = +25 trust pts. Returns rectified time to Lagna_Verify.</div></div>
+    <div class="agent"><div class="agent-head"><div class="agent-dot" style="background:var(--blue)"></div><div><div class="agent-name">Agent 5 — Pattern Matching</div><div class="agent-role">pgvector · Nadi leaf finder</div></div></div><div class="agent-body">Dual-vector cosine search: chart ≥ 0.82 AND life profile ≥ 0.75 both required. Returns top 10 similar verified profiles with confirmed outcomes. "14 charts like yours showed X" — evidence, not mythology.</div></div>
+    <div class="agent"><div class="agent-head"><div class="agent-dot" style="background:var(--green)"></div><div><div class="agent-name">Agent 6 — Research</div><div class="agent-role">RAG + Tavily + famous charts</div></div></div><div class="agent-body">Three parallel streams: LlamaIndex RAG against classical texts (shloka-boundary chunks) + Tavily web search + famous chart database lookup. Synthesises into research brief with source confidence ratings. Responds to "why do you believe this?" inline.</div></div>
+    <div class="agent"><div class="agent-head"><div class="agent-dot" style="background:var(--amber)"></div><div><div class="agent-name">Agent 7 — Timing</div><div class="agent-role">Dasha × Gochara(Moon) × Tajaka × degree</div></div></div><div class="agent-body">6-layer precision stack. Gochara always computed from Moon sign. Tajaka annual chart for sub-year precision. Shadbala minimum threshold gate. Ashtakavarga bindu gate. Triple-alignment windows with probability distribution over 5 years.</div></div>
+    <div class="agent"><div class="agent-head"><div class="agent-dot" style="background:var(--purple)"></div><div><div class="agent-name">Agent 8 — Prediction</div><div class="agent-role">BV Raman voice · cited · scored · streamed</div></div></div><div class="agent-body">Yoga hierarchy enforcement. D9 modification rules. Ruling planets filter on output order. Three-part format: Promise + Timing + Nature. Confidence score = (text agreement + Nadi evidence + timing alignment + degree precision) × source_reliability. Streamed via WebSocket.</div></div>
+  </div>
+  <div class="agent" style="border-top:2px solid var(--teal)"><div class="agent-head"><div class="agent-dot" style="background:var(--teal)"></div><div><div class="agent-name">Agent 9 — Feedback + Self-Healing (async)</div><div class="agent-role">Celery worker · Bayesian weight updater · living oracle</div></div></div><div class="agent-body">Receives granular failure diagnosis. Routes to 4 correction loops. Weekly yoga weight drift scan. Monthly LoRA fine-tune trigger. Birth time drift detector. Question hit rate optimiser. Ayanamsha A/B calibration. Never blocks main session — fully asynchronous.</div></div>
+
+  <h2>Session State Machine</h2>
+  <div class="card">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:12px;font-size:11px;font-family:monospace">
+      <span style="background:var(--green-lt);color:var(--green-dk);padding:3px 8px;border-radius:4px;font-weight:700">INIT</span><span style="color:var(--text3)">→</span>
+      <span style="background:var(--teal-lt);color:var(--teal-dk);padding:3px 8px;border-radius:4px;font-weight:700">COMPUTING</span><span style="color:var(--text3)">→</span>
+      <span style="background:var(--coral-lt);color:var(--coral-dk);padding:3px 8px;border-radius:4px;font-weight:700">LAGNA_VERIFY ★</span><span style="color:var(--text3)">→</span>
+      <span style="background:var(--amber-lt);color:var(--amber-dk);padding:3px 8px;border-radius:4px;font-weight:700">OBSERVING</span><span style="color:var(--text3)">→</span>
+      <span style="background:var(--red-lt);color:var(--red-dk);padding:3px 8px;border-radius:4px;font-weight:700">RECTIFYING</span><span style="color:var(--text3)">→</span>
+      <span style="background:var(--purple-lt);color:var(--purple-dk);padding:3px 8px;border-radius:4px;font-weight:700">VALIDATING</span><span style="color:var(--text3)">→</span>
+      <span style="background:var(--blue-lt);color:var(--blue-dk);padding:3px 8px;border-radius:4px;font-weight:700">RESEARCHING</span><span style="color:var(--text3)">→</span>
+      <span style="background:var(--purple-lt);color:var(--purple-dk);padding:3px 8px;border-radius:4px;font-weight:700">PREDICTING</span><span style="color:var(--text3)">→</span>
+      <span style="padding:3px 8px;border-radius:4px;border:1px solid var(--bd);font-weight:700">DELIVERED</span><span style="color:var(--text3)">→</span>
+      <span style="background:var(--green-lt);color:var(--green-dk);padding:3px 8px;border-radius:4px;font-weight:700">LEARNING</span>
+    </div>
+    <p style="font-size:11px;color:var(--text3)">★ LAGNA_VERIFY is a new state added in the end-to-end review. Hard mismatch routes directly to RECTIFYING without passing through OBSERVING. This prevents building a full profile on a chart with a wrong foundation.</p>
+    <table class="tbl">
+      <tr><th>State</th><th>Agents active</th><th>Exit condition</th></tr>
+      <tr><td><code>INIT</code></td><td>Agent 0 setup, ruling planets computed</td><td>Birth data received</td></tr>
+      <tr><td><code>COMPUTING</code></td><td>Agent 1 (PyJHora + ChartDigestFilter)</td><td>ChartDigest JSON ready</td></tr>
+      <tr><td><code>LAGNA_VERIFY</code></td><td>Agent 3 (Lagna node only, 2–3 questions)</td><td>Lagna confirmed OR hard mismatch → RECTIFYING</td></tr>
+      <tr><td><code>OBSERVING</code></td><td>Agent 2 (5-screen UX)</td><td>Core profile complete (career + 1 family + 1 event)</td></tr>
+      <tr><td><code>RECTIFYING</code></td><td>Agent 4 (binary search + event pinning)</td><td>Birth time converged → returns to LAGNA_VERIFY</td></tr>
+      <tr><td><code>VALIDATING</code></td><td>Agent 3 (remaining 37 of 40 declarations)</td><td>trust ≥ 65% AND ≥ 3 events pinned</td></tr>
+      <tr><td><code>RESEARCHING</code></td><td>Agents 5+6 in parallel</td><td>Both Nadi search + Research brief complete</td></tr>
+      <tr><td><code>PREDICTING</code></td><td>Agents 7+8 (timing then synthesis)</td><td>Prediction stream delivered</td></tr>
+      <tr><td><code>DELIVERED</code></td><td>None (user reads + outcome reminder scheduled)</td><td>User taps "why?" → back to Agent 6</td></tr>
+      <tr><td><code>LEARNING</code></td><td>Agent 9 async (Celery)</td><td>Never exits — continuous background process</td></tr>
+    </table>
+  </div>
+</div><!-- end s1 -->
+
+<!-- ═══════════════════════════════════════════
+     SECTION 2 — AI PIPELINE + CONFIDENCE FORMULA
+═══════════════════════════════════════════ -->
+<div id="s2" class="section">
+  <div class="sec-header">
+    <div class="sec-num" style="background:var(--amber-lt);color:var(--amber)">§2</div>
+    <div><div class="sec-title">AI Pipeline + Confidence Formula</div><div class="sec-sub">How a session runs internally · all scoring weights · new Vedic precision layers</div></div>
+  </div>
+
+  <h2>Confidence Score Formula</h2>
+  <div class="formula">
+    <div style="font-size:15px;font-weight:700;margin-bottom:12px;color:var(--text)">Final Score = (A + B + C + D) × source_reliability_multiplier</div>
+    <div class="formula-row"><div class="formula-label">A — Text agreement</div><div class="formula-bar"><div style="height:100%;border-radius:4px;background:var(--purple);width:40%"></div></div><div class="formula-val">0–40</div></div>
+    <div class="formula-row"><div class="formula-label">B — Similar chart evidence</div><div class="formula-bar"><div style="height:100%;border-radius:4px;background:var(--teal);width:30%"></div></div><div class="formula-val">0–30</div></div>
+    <div class="formula-row"><div class="formula-bar" style="font-size:11px;color:var(--text3);height:auto;background:none">  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5+ matching charts → 30 · 3–4 → 20 · 1–2 → 10 · none → 0</div><div></div></div>
+    <div class="formula-row"><div class="formula-label">C — Dasha+Gochara alignment</div><div class="formula-bar"><div style="height:100%;border-radius:4px;background:var(--amber);width:20%"></div></div><div class="formula-val">0–20</div></div>
+    <div class="formula-row"><div class="formula-bar" style="font-size:11px;color:var(--text3);height:auto;background:none">  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Triple alignment (natal+dasha+Gochara from Moon) → 20 · Double → 12 · Single → 5</div><div></div></div>
+    <div class="formula-row"><div class="formula-label">D — Degree precision</div><div class="formula-bar"><div style="height:100%;border-radius:4px;background:var(--coral);width:10%"></div></div><div class="formula-val">0–10</div></div>
+    <div class="formula-row"><div class="formula-bar" style="font-size:11px;color:var(--text3);height:auto;background:none">  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Vargottama/Pushkara → +10 · Exact aspect ±1° → +8 · Gandanta → −5 · Full combustion → −8</div><div></div></div>
+    <div class="formula-row" style="margin-top:6px"><div class="formula-label">× Source reliability</div><div style="flex:1;font-size:11px;color:var(--text2)">Hospital 0.95 · Certificate 0.80 · Memory 0.55 · Approximate 0.20 · Rectified 0.99</div><div class="formula-val" style="color:var(--red)">×mult</div></div>
+  </div>
+  <div class="g3" style="margin:10px 0">
+    <div class="stat"><div class="stat-num" style="color:var(--purple)">3+</div><div class="stat-lbl">texts agree → 40 pts text</div></div>
+    <div class="stat"><div class="stat-num" style="color:var(--teal)">0.82</div><div class="stat-lbl">min chart cosine sim</div></div>
+    <div class="stat"><div class="stat-num" style="color:var(--green)">65%</div><div class="stat-lbl">trust gate to predict</div></div>
+  </div>
+
+  <h2>New Vedic Precision Layers (added in review)</h2>
+
+  <div class="card">
+    <h3>Navamsa (D9) Modification Rules <span class="chip cnew">NEW</span></h3>
+    <table class="tbl">
+      <tr><th>D1 Condition</th><th>D9 Condition</th><th>Prediction impact</th></tr>
+      <tr><td>Planet strong in D1</td><td>Vargottama (same sign)</td><td>Maximum strength — most reliable prediction</td></tr>
+      <tr><td>Planet weak in D1</td><td>Strong/exalted in D9</td><td>Late delivery — promise eventually fulfilled</td></tr>
+      <tr><td>Planet strong in D1</td><td>Debilitated in D9</td><td>Appears powerful but doesn't sustain — reduce confidence 15%</td></tr>
+      <tr><td>Planet in Pushkara Navamsa</td><td>—</td><td>Exceptionally auspicious — boost confidence 10%</td></tr>
+      <tr><td>Planet in Mrityu Bhaga degree</td><td>—</td><td>Critical degree — negate positive yoga in that domain</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Gochara from Moon — Critical Fix <span class="chip cnew">NEW</span></h3>
+    <p>All transit analysis is computed from <strong>Janma Rasi (Moon sign)</strong>, not from Lagna. The same transit planet produces different results depending on counting from Moon vs Lagna. Agent 7 must compute both and weight Moon reading more heavily.</p>
+    <table class="tbl">
+      <tr><th>Transit</th><th>From Moon</th><th>Significance</th></tr>
+      <tr><td>Saturn in 12th/1st/2nd</td><td>From Moon sign</td><td>Sade-Sati — 7.5-year Saturn cycle of pressure</td></tr>
+      <tr><td>Saturn in 8th</td><td>From Moon sign</td><td>Ashtama Sani — serious obstacles to career and relationships</td></tr>
+      <tr><td>Jupiter in 5th</td><td>From Moon sign</td><td>Putrakona — excellent for children, creativity, speculation</td></tr>
+      <tr><td>Mars in 8th</td><td>From Moon sign</td><td>Ashtama Mangal — unfavourable for physical health</td></tr>
+      <tr><td>Jupiter in 2nd/11th</td><td>From Moon sign</td><td>Classic wealth accumulation transit</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Tajaka (Varshaphal) Annual Chart <span class="chip cnew">NEW</span></h3>
+    <p>Cast for exact moment Sun returns to natal degree each year. Provides sub-year event precision ("career peak Q2 2026" not just "career peak 2026").</p>
+    <div class="g2">
+      <div class="card-sm"><strong>Varshaphal Lagna:</strong> Annual chart ascendant. Its lord governs the year's overall theme. Different from natal Lagna — must be computed fresh each year.</div>
+      <div class="card-sm"><strong>Muntha:</strong> Annual marker that moves one house per year from natal Lagna. Muntha in 7th annual house = marriage events active. In 10th = career changes. In 8th = health/transformation focus.</div>
+      <div class="card-sm"><strong>Year lord (Varshesh):</strong> The planet governing the annual chart determines the year's flavour and timing of peak periods.</div>
+      <div class="card-sm"><strong>Sahams:</strong> Arabic parts in Tajaka — specific sensitive points for marriage, career, travel, wealth. Computed for annual chart.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>KP Ruling Planets — Session Filter <span class="chip cnew">NEW</span></h3>
+    <p>At session start, Agent 0 computes the 5 ruling planets of the current moment. These are used to prioritise which predictions to surface first — predictions involving ruling planets are more likely to manifest in the near term.</p>
+    <pre>ruling_planets = {
+  day_lord: planet_ruling_current_weekday,         # Sun=Sun, Mon=Moon, etc.
+  hora_lord: planet_of_current_hora,               # changes every ~60 min
+  moon_nakshatra_lord: lord_of_moon_current_nakshatra,
+  moon_sign_lord: lord_of_moon_current_sign,
+  lagna_nakshatra_lord: lord_of_asc_current_nakshatra
+}
+# Prediction cards sorted by: count(prediction_planets ∩ ruling_planets)</pre>
+  </div>
+
+  <div class="card">
+    <h3>Yoga Hierarchy in Prediction Agent <span class="chip cnew">NEW</span></h3>
+    <p>Agent 8 must apply this tier system. A Tier 1 Mahayoga without Bhanga overrides a Tier 6 combination even if Tier 6 has more RAG citations. Yoga Bhanga is NOT a binary off — it is a delay/modification modifier.</p>
+    <table class="tbl">
+      <tr><th>Tier</th><th>Yoga Type</th><th>Examples</th><th>Confidence weight</th></tr>
+      <tr><td><strong>T1</strong></td><td>Pancha Mahapurusha</td><td>Ruchaka, Bhadra, Hamsa, Malavya, Sasa</td><td>1.0× (overrides most factors)</td></tr>
+      <tr><td><strong>T2</strong></td><td>Raja Yogas</td><td>Kendra-Trikona lord exchange/conjunction</td><td>0.85×</td></tr>
+      <tr><td><strong>T3</strong></td><td>Dhana Yogas</td><td>2nd+11th lord combinations</td><td>0.75×</td></tr>
+      <tr><td><strong>T4</strong></td><td>Viparita Raja Yoga</td><td>Dusthana lords in dusthanas</td><td>0.65× (delay + reversal)</td></tr>
+      <tr><td><strong>T5</strong></td><td>Nabhasha Yogas</td><td>Rajju, Musala, Mala, etc.</td><td>0.55×</td></tr>
+      <tr><td><strong>T6</strong></td><td>Simple combinations</td><td>Any two-planet conjunctions</td><td>0.40×</td></tr>
+      <tr><td><strong>Bhanga</strong></td><td>Yoga cancellation</td><td>Lord in enemy sign, combust</td><td>Delay modifier: ×0.5, not ×0</td></div></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Shadbala Minimum Threshold Gate <span class="chip cnew">NEW</span></h3>
+    <p>A yoga with a planet below minimum required Shadbala is flagged as "structurally present but functionally weak." Not a cancellation — a strength modifier that reduces confidence contribution.</p>
+    <table class="tbl">
+      <tr><th>Planet</th><th>Minimum Shadbala (Rupas)</th><th>Below threshold treatment</th></tr>
+      <tr><td>Sun, Moon, Mars, Saturn</td><td>1.0 Rupa</td><td>Yoga confidence × 0.6</td></tr>
+      <tr><td>Mercury, Jupiter, Venus</td><td>0.7 Rupa</td><td>Yoga confidence × 0.7</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Three-Part BV Raman Prediction Format <span class="chip cnew">NEW</span></h3>
+    <p>Every prediction output from Agent 8 must follow this structure. The system prompt enforces it — monolithic paragraphs are rejected.</p>
+    <pre><strong>1. THE PROMISE</strong> — What the chart indicates is possible and for whom
+   "Your natal chart carries a strong Raja Yoga formed by the exchange of [lords].
+    This promises [domain] achievement of [quality/magnitude]."
+
+<strong>2. THE TIMING</strong> — When the planets align to release this promise
+   "This promise activates most strongly during [dasha–antardasha period, dates].
+    The triple alignment of [yoga activation + dasha lord transit + Gochara from Moon]
+    peaks during [specific window]. Tajaka analysis confirms [annual sub-period]."
+
+<strong>3. THE NATURE OF DELIVERY</strong> — How it will arrive
+   "This will come [suddenly/gradually/through sustained effort/through another person].
+    [Specific circumstantial detail based on house lords and nakshatra]."</pre>
+  </div>
+
+  <div class="card">
+    <h3>ChartDigestFilter — Context Window Management <span class="chip cnew">NEW</span></h3>
+    <p>Each agent receives a filtered subset of ChartDigest, not the full JSON. Prevents LLM context overflow and attention degradation on irrelevant data.</p>
+    <pre>class ChartDigestFilter:
+  AGENT_VIEWS = {
+    "lagna_verify": ["lagna","moon","sun","ayanamsha","reliability_score"],
+    "socratic":     ["lagna","house_lords","moon","sun","upagrahas","active_dasha","karakas"],
+    "research":     ["yogas[0:1]"],   # one yoga at a time
+    "timing":       ["active_dasha","gochara_next_5yr","ashtakavarga",
+                     "tajaka_annual","shadbala","nakshatra_details"],
+    "prediction":   ["yogas[0:10]","house_lords","karakas","active_dasha",
+                     "special_lagnas","d9_positions","kp_sublords"],
+    "embedding":    ["all"]  # Agent 5 needs full data for chart embedding
+  }</pre>
+  </div>
+
+  <div class="card">
+    <h3>Loading State Architecture <span class="chip cnew">NEW</span></h3>
+    <p>Pre-stream computations must complete before WebSocket stream starts. The frontend must show progressive loading states — not a blank screen.</p>
+    <table class="tbl">
+      <tr><th>Stage</th><th>Operations</th><th>UI state</th></tr>
+      <tr><td>Pre-stream</td><td>PyJHora, RAG retrieval, Nadi search, dasha computation, Tajaka</td><td>"Researching classical texts…" progress indicator</td></tr>
+      <tr><td>During stream</td><td>Agent 8 LLM narrative generation</td><td>Tokens appear word-by-word via WebSocket</td></tr>
+      <tr><td>Post-stream</td><td>Confidence score calculation, citation linking, outcome reminder scheduling</td><td>Prediction card assembles below stream</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Error Paths + Graceful Degradation <span class="chip cnew">NEW</span></h3>
+    <table class="tbl">
+      <tr><th>Error condition</th><th>Fallback behaviour</th></tr>
+      <tr><td>PyJHora fails (unusual date/extreme latitude)</td><td>Fallback to Moshier ephemeris · warn user of reduced precision · flag ChartDigest as approximate</td></tr>
+      <tr><td>RAG returns no results for yoga</td><td>Skip classical citation · flag as "no classical citation found" · reduce text agreement score to 0</td></tr>
+      <tr><td>No similar charts in Nadi database</td><td>Skip Agent 5 · proceed with lower confidence · state explicitly "insufficient Nadi data for this yoga combination"</td></tr>
+      <tr><td>User refuses validation (won't answer questions)</td><td>Anonymous mode: all confidence scores × 0.5 · predictions marked "unvalidated chart"</td></tr>
+      <tr><td>Birth time truly unknown</td><td>Chart hypothesis mode: 3 candidate Lagnas presented simultaneously with their respective profiles</td></tr>
+    </table>
+  </div>
+</div><!-- end s2 -->
+
+<!-- ═══════════════════════════════════════════
+     SECTION 3 — SOCRATIC VALIDATION ENGINE
+═══════════════════════════════════════════ -->
+<div id="s3" class="section">
+  <div class="sec-header">
+    <div class="sec-num" style="background:var(--coral-lt);color:var(--coral)">§3</div>
+    <div><div class="sec-title">Socratic Validation Engine</div><div class="sec-sub">Interactive live demo · 108 indicators · birth time rectification · collective learning</div></div>
+  </div>
+
+  <div class="hl" style="border-left:4px solid var(--coral);background:var(--coral-lt)">
+    <p style="color:var(--coral-dk);margin:0;font-size:13px;line-height:1.7"><strong>BV Raman's method:</strong> "Before predicting, I must show you that I know your chart. If I can describe your father, your wife, your body, and two events you have not told me — and I am right — only then should you trust what I say about your future."</p>
+  </div>
+
+  <h2>Live Interactive Demo</h2>
+  <div class="demo-wrap">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <div>
+        <div style="font-size:11px;color:var(--text3);font-family:monospace">EXAMPLE CHART</div>
+        <div style="font-size:13px;font-weight:700">Scorpio Lagna · Rohini Pada 2 · Swati Sun · BV Raman ayanamsha</div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-size:26px;font-weight:800;font-family:monospace;color:var(--purple)" id="demo-score">34</div>
+        <div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.04em">chart trust %</div>
+      </div>
+    </div>
+    <div style="margin-bottom:8px">
+      <div class="trust-bar"><div class="trust-fill" id="demo-bar" style="width:34%"></div></div>
+    </div>
+    <div id="demo-chat">
+      <div class="msg-ai">Before I predict your future, I need your chart to prove itself against your known life. This is how BV Raman worked — the astrologer describes, the native confirms, the chart earns its authority.<br><br>
+      Your Moon is in <strong>Rohini Nakshatra, Pada 2</strong>. According to Nakshatra-Namakarana tradition, your given name should begin with <strong style="background:var(--purple-lt);color:var(--purple-dk);padding:1px 6px;border-radius:4px">O, Va, Vi</strong> or <strong style="background:var(--purple-lt);color:var(--purple-dk);padding:1px 6px;border-radius:4px">Vu</strong>. Does your name (or the name your family calls you) begin with one of these?</div>
+      <div style="display:flex;flex-wrap:wrap;gap:4px;margin:8px 0" id="q0-btns">
+        <button class="qbtn" id="q0y" onclick="dq(0,true)">Yes — it does</button>
+        <button class="qbtn" id="q0n" onclick="dq(0,false)">No — different syllable</button>
+        <button class="qbtn" id="q0u" onclick="dq(0,null)">I use a different name</button>
+      </div>
+    </div>
+    <div id="q1-wrap" style="display:none">
+      <div class="msg-user" id="q0-resp"></div>
+      <div class="msg-ai" id="q1-ctx"></div>
+      <div class="msg-ai">Now your <strong>Scorpio Lagna with Anuradha Nakshatra</strong>. Mars rules Scorpio — this gives a medium-to-tall build, a sharp piercing gaze, and often a mark or scar on the body. The complexion tends toward wheatish-dark with a magnetic quality. There is often something intense about the eyes specifically.<br><br>Does this physical description match you reasonably well?</div>
+      <div style="display:flex;flex-wrap:wrap;gap:4px;margin:8px 0" id="q1-btns">
+        <button class="qbtn" id="q1y" onclick="dq(1,true)">Yes — accurate</button>
+        <button class="qbtn" id="q1n" onclick="dq(1,false)">No — quite different</button>
+        <button class="qbtn" id="q1p" onclick="dq(1,'partial')">Partially correct</button>
+      </div>
+    </div>
+    <div id="q2-wrap" style="display:none">
+      <div class="msg-user" id="q1-resp"></div>
+      <div class="msg-ai" id="q2-ctx"></div>
+      <div class="msg-ai">Your <strong>9th house has Jupiter</strong>, and the 9th lord Moon is in Taurus in the 7th. The Sun (Pitrukaraka) is in Libra in the 12th, Swati Nakshatra, ruled by Rahu. This suggests your father: was in a profession involving travel, foreign connections, or creativity. He may have been spiritually inclined or philosophical. His health or longevity may have been a concern, or he was away from home for significant periods.<br><br>Does this resemble your father's life?</div>
+      <div style="display:flex;flex-wrap:wrap;gap:4px;margin:8px 0" id="q2-btns">
+        <button class="qbtn" id="q2y" onclick="dq(2,true)">Yes — this fits him</button>
+        <button class="qbtn" id="q2n" onclick="dq(2,false)">No — does not match</button>
+        <button class="qbtn" id="q2p" onclick="dq(2,'partial')">Some of this is right</button>
+      </div>
+    </div>
+    <div id="q3-wrap" style="display:none">
+      <div class="msg-user" id="q2-resp"></div>
+      <div class="msg-ai" id="q3-ctx"></div>
+      <div class="msg-ai">Your <strong>7th lord Venus is in Virgo</strong> (Hasta Nakshatra). The Darakaraka is Mercury. This describes a spouse who is: skilled with their hands or in detail-oriented work, intellectually precise, possibly in healthcare, accounting, writing, or crafts — methodical, somewhat reserved initially, but very loyal. Hasta nakshatra often gives a wheatish complexion, medium height, and expressive eyes.<br><br>If you are married or in a relationship — does this describe your partner?</div>
+      <div style="display:flex;flex-wrap:wrap;gap:4px;margin:8px 0" id="q3-btns">
+        <button class="qbtn" id="q3y" onclick="dq(3,true)">Yes — very accurate</button>
+        <button class="qbtn" id="q3n" onclick="dq(3,false)">No — different person</button>
+        <button class="qbtn" id="q3p" onclick="dq(3,'partial')">Somewhat</button>
+        <button class="qbtn" id="q3u" onclick="dq(3,null)">Not yet in a relationship</button>
+      </div>
+    </div>
+    <div id="result-wrap" style="display:none">
+      <div class="msg-user" id="q3-resp"></div>
+      <div class="msg-ai" id="result-msg"></div>
+    </div>
+  </div>
+
+  <h2>108 Indicators by Domain</h2>
+  <div class="g2">
+    <div class="card">
+      <h3>Identity (Lagna + Moon nakshatra)</h3>
+      <div class="row"><div class="dot dp"></div><div>Name first syllable → Moon nakshatra pada <span class="chip cok">High weight</span></div></div>
+      <div class="row"><div class="dot dp"></div><div>Build (tall/medium/short) → Lagna lord + nakshatra <span class="chip cok">High weight</span></div></div>
+      <div class="row"><div class="dot dp"></div><div>Complexion → Lagna sign element <span class="chip cok">High weight</span></div></div>
+      <div class="row"><div class="dot da"></div><div>Mark/scar location → Mars/Rahu house <span class="chip cfix">Medium</span></div></div>
+      <div class="row"><div class="dot da"></div><div>Eye quality → Lagna nakshatra <span class="chip cfix">Medium</span></div></div>
+      <div class="row"><div class="dot dgr"></div><div>Hair type → Saturn/Moon aspect <span class="chip">Low</span></div></div>
+      <div class="row"><div class="dot da"></div><div>Voice quality → Mercury nakshatra + 2nd house <span class="chip cfix">Medium</span></div></div>
+    </div>
+    <div class="card">
+      <h3>Father (9th house · Sun · Pitrukaraka)</h3>
+      <div class="row"><div class="dot dp"></div><div>Father's profession category <span class="chip cok">High weight</span></div></div>
+      <div class="row"><div class="dot dp"></div><div>Was father away/travelling often <span class="chip cok">High weight</span></div></div>
+      <div class="row"><div class="dot da"></div><div>Father's complexion → Sun sign/nakshatra <span class="chip cfix">Medium</span></div></div>
+      <div class="row"><div class="dot da"></div><div>Father's health issues (organ type) → 6th from 9th <span class="chip cfix">Medium</span></div></div>
+      <div class="row"><div class="dot da"></div><div>Father's sibling count → 3rd from 9th <span class="chip cfix">Medium</span></div></div>
+      <div class="row"><div class="dot dp"></div><div>Ancestral career pattern → 9th lord vs 10th lord <span class="chip cok">High weight</span></div></div>
+    </div>
+    <div class="card">
+      <h3>Mother (4th house · Moon · Matrukaraka)</h3>
+      <div class="row"><div class="dot dp"></div><div>Mother's personality type <span class="chip cok">High weight</span></div></div>
+      <div class="row"><div class="dot dp"></div><div>Mother's relationship closeness → 4th lord placement <span class="chip cok">High weight</span></div></div>
+      <div class="row"><div class="dot da"></div><div>Mother's complexion → Moon sign <span class="chip cfix">Medium</span></div></div>
+    </div>
+    <div class="card">
+      <h3>Spouse (7th · Venus · Darakaraka · UL)</h3>
+      <div class="row"><div class="dot dp"></div><div>Spouse's profession category <span class="chip cok">High weight</span></div></div>
+      <div class="row"><div class="dot dp"></div><div>Spouse's build and complexion → 7th lord nakshatra <span class="chip cok">High weight</span></div></div>
+      <div class="row"><div class="dot dp"></div><div>How spouse was met <span class="chip cok">High weight</span></div></div>
+      <div class="row"><div class="dot da"></div><div>Age difference → Saturn/Venus relationship <span class="chip cfix">Medium</span></div></div>
+      <div class="row"><div class="dot da"></div><div>Relationship history depth → Venus nakshatra <span class="chip cfix">Medium</span></div></div>
+    </div>
+    <div class="card">
+      <h3>Career + Education</h3>
+      <div class="row"><div class="dot dp"></div><div>Profession function category → 10th lord + Atmakaraka <span class="chip cok">High weight</span></div></div>
+      <div class="row"><div class="dot dp"></div><div>Industry sector → 10th lord nakshatra lord <span class="chip cok">High weight</span></div></div>
+      <div class="row"><div class="dot da"></div><div>Self-employed vs employed → 10th vs 6th lord dominance <span class="chip cfix">Medium</span></div></div>
+      <div class="row"><div class="dot da"></div><div>Foreign work element → Rahu + 9th lord + 12th <span class="chip cfix">Medium</span></div></div>
+    </div>
+    <div class="card">
+      <h3>Verified Life Events (KP anchors)</h3>
+      <div class="row"><div class="dot dp"></div><div>First child birth year → 5th lord dasha <span class="chip cok">Strongest anchor</span></div></div>
+      <div class="row"><div class="dot dp"></div><div>Marriage year → 7th KP sub-lord event pin <span class="chip cok">High weight</span></div></div>
+      <div class="row"><div class="dot dp"></div><div>Major career change → 10th lord dasha <span class="chip cok">High weight</span></div></div>
+      <div class="row"><div class="dot da"></div><div>First property purchase → 4th lord dasha <span class="chip cfix">Medium</span></div></div>
+      <div class="row"><div class="dot da"></div><div>Health episode (organ type) → 6th/8th lord <span class="chip cfix">Medium</span></div></div>
+    </div>
+  </div>
+
+  <h2>Birth Time Rectification — KP Method</h2>
+  <div class="card">
+    <p>When 3+ key indicator mismatches occur, Agent 4 runs a binary search over a ±2h birth time window. Each candidate time is scored against confirmed observable facts.</p>
+    <table class="tbl">
+      <tr><th>Candidate time</th><th>Lagna</th><th>Match score</th><th>Indicators matched</th></tr>
+      <tr><td>6:24 AM (−21 min)</td><td>Libra 28°</td><td><div style="background:var(--red-lt);height:6px;border-radius:3px;width:25%"></div></td><td>2 / 7</td></tr>
+      <tr><td><strong>6:52 AM (+7 min)</strong></td><td>Scorpio 2°</td><td><div style="background:var(--green);height:6px;border-radius:3px;width:82%"></div></td><td><strong>6 / 7 ✓ recommended</strong></td></tr>
+      <tr><td>7:10 AM (+25 min)</td><td>Scorpio 6°</td><td><div style="background:var(--amber);height:6px;border-radius:3px;width:55%"></div></td><td>4 / 7</td></tr>
+      <tr><td>7:38 AM (+53 min)</td><td>Scorpio 12°</td><td><div style="background:var(--amber);height:6px;border-radius:3px;width:40%"></div></td><td>3 / 7</td></tr>
+    </table>
+    <div class="card-sm" style="margin-top:8px"><strong>KP sub-lord event pinning:</strong> For marriage confirmed in October 2015 — the 7th house KP sub-lord at candidate time 6:52 AM must signify houses 2, 7, 11. If it does AND the active dasha lord is a marriage significator → time is confirmed. Three confirmed events = birth time locked.</div>
+    <div class="card-sm"><strong>Family triangulation:</strong> If father's or mother's birth data is provided, Matrukaraka-Moon cross-check and Pitrukaraka-Sun cross-check run. When native's Moon sign lord connects to mother's Lagna lord → +25 trust pts (single largest boost available in the system).</div>
+  </div>
+
+  <h2>Collective Learning Stats (live across all users)</h2>
+  <div class="card">
+    <h3>Name-Nakshatra Match Rates</h3>
+    <div class="row"><div style="width:180px;font-size:11px;color:var(--text2)">Rohini → O/Va/Vi/Vu</div><div style="flex:1;height:6px;background:var(--bd);border-radius:3px;margin-top:5px"><div style="background:var(--purple);height:100%;border-radius:3px;width:79%"></div></div><div style="width:36px;font-family:monospace;font-weight:700;text-align:right">79%</div></div>
+    <div class="row"><div style="width:180px;font-size:11px;color:var(--text2)">Punarvasu → Ke/Ko/Ha</div><div style="flex:1;height:6px;background:var(--bd);border-radius:3px;margin-top:5px"><div style="background:var(--purple);height:100%;border-radius:3px;width:71%"></div></div><div style="width:36px;font-family:monospace;font-weight:700;text-align:right">71%</div></div>
+    <div class="row"><div style="width:180px;font-size:11px;color:var(--text2)">Hasta → Pa/Tha/Na</div><div style="flex:1;height:6px;background:var(--bd);border-radius:3px;margin-top:5px"><div style="background:var(--purple);height:100%;border-radius:3px;width:58%"></div></div><div style="width:36px;font-family:monospace;font-weight:700;text-align:right">58%</div></div>
+    <p style="font-size:11px;color:var(--text3);margin-top:6px">Lower rates for diaspora users with Western names — cultural context modifier reduces weight to 0.4× for these users automatically.</p>
+    <h3 style="margin-top:12px">Empirically Disputed Classical Claims</h3>
+    <div class="row"><div class="dot dr"></div><div style="flex:1;font-size:12px"><strong>Mangal Dosha → divorce/widowhood:</strong> Confirmed in only 23% of cases. System auto-reduces weight to 0.2×. Displayed to user with disclaimer.</div></div>
+    <div class="row"><div class="dot da"></div><div style="flex:1;font-size:12px"><strong>Kala Sarpa → extreme suffering:</strong> Confirmed in 38% of cases as significant. Weight 0.4×. Context (benefic aspects) matters more.</div></div>
+    <div class="row"><div class="dot dg"></div><div style="flex:1;font-size:12px"><strong>Moon in Hasta → skilled hands:</strong> Confirmed in 71% of cases. Weight 0.7×. Strong classical indicator validated empirically.</div></div>
+  </div>
+</div><!-- end s3 -->
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 4 — PROFILE GAPS (22+8)
+═══════════════════════════════════════════ -->
+<div id="s4" class="section">
+  <div class="sec-header">
+    <div class="sec-num" style="background:var(--blue-lt);color:var(--blue)">§4</div>
+    <div><div class="sec-title">Full Profile Gap Tracker — 22 + 8 Gaps</div><div class="sec-sub">Every observable indicator · planetary mapping · AI collection action · career COMBOS table</div></div>
+  </div>
+
+  <div class="g4" style="margin-bottom:16px">
+    <div class="stat"><div class="stat-num" style="color:var(--purple)">22</div><div class="stat-lbl">Original gaps</div></div>
+    <div class="stat"><div class="stat-num" style="color:var(--red)">8</div><div class="stat-lbl">New from review</div></div>
+    <div class="stat"><div class="stat-num" style="color:var(--teal)">30</div><div class="stat-lbl">Total gaps</div></div>
+    <div class="stat"><div class="stat-num" style="color:var(--amber)">16</div><div class="stat-lbl">Career COMBOS</div></div>
+  </div>
+
+  <h2>Critical Gaps (Phase 1 — build first)</h2>
+  <div class="card" style="padding:8px 14px">
+    <div class="gap-item"><div class="gap-num" style="background:var(--red-lt);color:var(--red-dk)">1</div><div class="gap-body"><div class="gap-title">Birth time source reliability</div><div class="gap-planet">→ Multiplier on ALL confidence scores downstream</div><div class="gap-action">Collect: source type (4 options). Map to multiplier: hospital=0.95, certificate=0.80, memory=0.55, approximate=0.20. Every trust score, every confidence score is multiplied by this value. A 70% trust on a memory chart = 38.5% actual confidence. Display this to user explicitly.</div></div></div>
+    <div class="gap-item"><div class="gap-num" style="background:var(--red-lt);color:var(--red-dk)">2</div><div class="gap-body"><div class="gap-title">Birth order + sibling count</div><div class="gap-planet">→ 3rd house (younger siblings) · 11th house (elder siblings)</div><div class="gap-action">Collect: birth_order (eldest/middle/youngest/only), elder_sibling_count, younger_sibling_count, any sibling deceased. Maps directly to 3rd lord strength and 11th lord condition. Sibling mismatch = strong birth time investigation signal.</div></div></div>
+    <div class="gap-item"><div class="gap-num" style="background:var(--red-lt);color:var(--red-dk)">3</div><div class="gap-body"><div class="gap-title">Children data</div><div class="gap-planet">→ 5th house · Jupiter · Putrakona transit</div><div class="gap-action">Collect: has_children, number_of_children, year_first_child_born, gender if known. First child birth year is one of the strongest KP event-pinning anchors available — more reliable than marriage for rectification because birth dates are exact. "No children at 38" with strong 5th lord = investigation flag.</div></div></div>
+    <div class="gap-item"><div class="gap-num" style="background:var(--red-lt);color:var(--red-dk)">4</div><div class="gap-body"><div class="gap-title">Special birth circumstances</div><div class="gap-planet">→ Fundamentally changes chart interpretation</div><div class="gap-action">Collect: is_premature (weeks), is_twin (A/B), is_adopted. Twins: KP sub-lord changes with 2-minute difference — must differentiate twin A from twin B. Adopted: 4th house = adoptive family context; 9th house validation weight reduced to 0.3×. Affects ~4% of users but breaks standard interpretation if unhandled.</div></div></div>
+    <div class="gap-item"><div class="gap-num" style="background:var(--coral-lt);color:var(--coral-dk)">5</div><div class="gap-body"><div class="gap-title">Privacy consent tiers (GDPR)</div><div class="gap-planet">→ Legal requirement · health data = GDPR Article 9 special category</div><div class="gap-action">Collect: consent per category (health/legal/financial/relationship/family_chain/behavioural). System calculates available_indicators based on consented categories. Predictions always state: "Based on N of M possible indicators — X% unavailable due to privacy settings."</div></div></div>
+  </div>
+
+  <h2>All 30 Gaps — Complete Reference</h2>
+  <div class="card" style="padding:8px 14px">
+    <table class="tbl">
+      <tr><th>#</th><th>Gap</th><th>Planetary indicator</th><th>Phase</th></tr>
+      <tr><td>1</td><td>Birth time source reliability</td><td>All confidence multiplier</td><td><span class="chip cr">Phase 1</span></td></tr>
+      <tr><td>2</td><td>Birth order + sibling count</td><td>3rd lord · 11th lord</td><td><span class="chip cr">Phase 1</span></td></tr>
+      <tr><td>3</td><td>Children count + first birth year</td><td>5th lord · Jupiter · Putrakona</td><td><span class="chip cr">Phase 1</span></td></tr>
+      <tr><td>4</td><td>Special birth flags (twins/adoption)</td><td>Chart interpretation modifier</td><td><span class="chip cr">Phase 1</span></td></tr>
+      <tr><td>5</td><td>Privacy consent tiers</td><td>Data availability gate</td><td><span class="chip cr">Phase 1</span></td></tr>
+      <tr><td>6</td><td>Health organ mapping</td><td>Planet body rulership + 6th/8th lord</td><td><span class="chip cfix">Phase 2</span></td></tr>
+      <tr><td>7</td><td>Accident history with body part</td><td>Mars house + 8th lord + Gulika</td><td><span class="chip cfix">Phase 2</span></td></tr>
+      <tr><td>8</td><td>Sleep/dream patterns</td><td>12th house · Moon · Ketu</td><td><span class="chip cfix">Phase 2</span></td></tr>
+      <tr><td>9</td><td>Voice quality + communication style</td><td>Mercury nakshatra + 2nd house</td><td><span class="chip cfix">Phase 2</span></td></tr>
+      <tr><td>10</td><td>Recurring life pattern detector</td><td>Rahu/Ketu axis · Saturn karma</td><td><span class="chip cfix">Phase 2</span></td></tr>
+      <tr><td>11</td><td>Legal/authority conflict history</td><td>Saturn + 6th/12th house</td><td><span class="chip cfix">Phase 2</span></td></tr>
+      <tr><td>12</td><td>Intuition + psychic sensitivity</td><td>Ketu + 12th lord + Moon-Ketu</td><td><span class="chip cfix">Phase 2</span></td></tr>
+      <tr><td>13</td><td>Relationship history depth</td><td>Venus nakshatra · 7th lord · Upapada</td><td><span class="chip cfix">Phase 2</span></td></tr>
+      <tr><td>14</td><td>Property + vehicle ownership timeline</td><td>4th house · Moon · Venus</td><td><span class="chip cfix">Phase 2</span></td></tr>
+      <tr><td>15</td><td>Ancestral/generational career pattern</td><td>9th lord × 10th lord relationship</td><td><span class="chip">Phase 3</span></td></tr>
+      <tr><td>16</td><td>Family chart triangulation</td><td>Matrukaraka-Moon + Pitrukaraka-Sun</td><td><span class="chip">Phase 3</span></td></tr>
+      <tr><td>17</td><td>Atmakaraka life theme (single question)</td><td>Highest-degree planet = soul teacher</td><td><span class="chip">Phase 3</span></td></tr>
+      <tr><td>18</td><td>Longitudinal profile versioning</td><td>Delta-based life trajectory</td><td><span class="chip cp">Infra</span></td></tr>
+      <tr><td>19</td><td>Cultural context weight modifiers</td><td>Regional indicator weight table</td><td><span class="chip cp">Infra</span></td></tr>
+      <tr><td>20</td><td>Implicit app usage analytics</td><td>Real-time transit activation signal</td><td><span class="chip">Phase 4</span></td></tr>
+      <tr><td>21</td><td>Financial behaviour pattern</td><td>2nd lord · 11th lord character</td><td><span class="chip">Phase 3</span></td></tr>
+      <tr><td>22</td><td>Geographic move direction (Digbala)</td><td>Dominant planet directional strength</td><td><span class="chip">Phase 3</span></td></tr>
+      <tr style="background:var(--red-lt)"><td>23★</td><td>D9 modification rules for every prediction</td><td>Navamsa co-reading with D1</td><td><span class="chip cnew">New · Phase 1</span></td></tr>
+      <tr style="background:var(--red-lt)"><td>24★</td><td>Gochara always from Moon sign</td><td>Janma Rasi transit computation</td><td><span class="chip cnew">New · Phase 1</span></td></tr>
+      <tr style="background:var(--red-lt)"><td>25★</td><td>Tajaka annual chart for sub-year precision</td><td>Varshaphal Lagna + Muntha</td><td><span class="chip cnew">New · Phase 2</span></td></tr>
+      <tr style="background:var(--red-lt)"><td>26★</td><td>KP ruling planets session filter</td><td>5 ruling planets of current moment</td><td><span class="chip cnew">New · Phase 2</span></td></tr>
+      <tr style="background:var(--red-lt)"><td>27★</td><td>Yoga hierarchy in prediction agent</td><td>Mahayoga → simple combos tier system</td><td><span class="chip cnew">New · Phase 2</span></td></tr>
+      <tr style="background:var(--red-lt)"><td>28★</td><td>ChartDigestFilter class</td><td>Role-specific context window management</td><td><span class="chip cnew">New · Infra</span></td></tr>
+      <tr style="background:var(--red-lt)"><td>29★</td><td>Shadbala minimum threshold gate</td><td>Structural present vs functionally weak</td><td><span class="chip cnew">New · Phase 1</span></td></tr>
+      <tr style="background:var(--red-lt)"><td>30★</td><td>Three-part BV Raman prediction format</td><td>Promise + Timing + Nature enforced</td><td><span class="chip cnew">New · Phase 1</span></td></tr>
+    </table>
+    <p style="font-size:11px;color:var(--text3);margin-top:6px">★ = New gaps found during end-to-end review, not in the original 22-gap list</p>
+  </div>
+
+  <h2>Career COMBOS Table — Dual-Planet Yoga Readings</h2>
+  <p>The most important section in the entire profile system. <strong>Function × Industry = the actual planetary yoga.</strong> A software engineer in aviation is Mercury + Rahu — not just Mercury. This insight changes the prediction entirely.</p>
+  <div class="card" style="padding:8px 14px">
+    <div style="display:grid;grid-template-columns:140px 150px 1fr;gap:8px;padding:6px 0;border-bottom:2px solid var(--bd);font-size:10px;font-family:monospace;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--text3)"><div>Function</div><div>Industry</div><div>Connected-dot reading</div></div>
+    <div class="combo-row"><div class="combo-fn">Technical/Engineering</div><div class="combo-ind">Aviation/Aerospace</div><div class="combo-read">Mercury (analysis, precision) + Rahu (heights, machines, foreign, unconventional) → Rahu–Mercury conjunction OR Mercury in a Rahu nakshatra (Ardra, Swati, Shatabhisha). BV Raman: "Rahu gives the career its unconventional or foreign character; Mercury provides the analytical tool." Check 3rd lord (travel) connecting to 10th.</div></div>
+    <div class="combo-row"><div class="combo-fn">Technical/Engineering</div><div class="combo-ind">Banking/Finance</div><div class="combo-read">Mercury (computation) + Jupiter (banking, expansion, wealth) → Budha-Guru yoga. 2nd/11th lords connected to Mercury. Extremely common in software engineering at banks and fintech. Gemini or Virgo 10th with Jupiter aspecting, or Mercury in 2nd/11th aspected by Jupiter.</div></div>
+    <div class="combo-row"><div class="combo-fn">Technical/Engineering</div><div class="combo-ind">Government/Defense</div><div class="combo-read">Mercury (tech) + Sun (government, state, authority) → Budha-Aditya yoga in or aspecting 10th. Saturn adds bureaucratic layer — Sun–Mercury–Saturn triangle common. Strong in Virgo/Leo 10th.</div></div>
+    <div class="combo-row"><div class="combo-fn">Technical/Engineering</div><div class="combo-ind">Healthcare/Medtech</div><div class="combo-read">Mercury (systems, information) + Moon (care, public health) + Mars (medical tools) → health-IT yoga. Virgo 10th (Mercury exalted in sign of service/analysis). 6th lord connecting to 10th for service dimension.</div></div>
+    <div class="combo-row"><div class="combo-fn">Technical/Engineering</div><div class="combo-ind">Energy/Oil & Gas</div><div class="combo-read">Mercury (engineering) + Sun (energy/fire/power) + Mars (power generation) → energy engineer combination. Sun and Mars in angular positions. Aries/Leo in 10th or 6th. Rahu amplifies into nuclear/unconventional energy.</div></div>
+    <div class="combo-row"><div class="combo-fn">Financial/Accounting</div><div class="combo-ind">Banking/Finance</div><div class="combo-read">Jupiter (banking, wealth expansion) + Mercury (accounting, analysis) — the purest financial yoga. Both 2nd and 11th lords strong. Jupiter in Sagittarius/Pisces or conjunct Mercury in 10th. Classic Dhana yoga manifesting as career in the wealth sector. Saturn adds regulatory dimension.</div></div>
+    <div class="combo-row"><div class="combo-fn">Financial/Accounting</div><div class="combo-ind">Government</div><div class="combo-read">Jupiter (wealth management) + Sun (state authority) → 2nd lord + 10th lord combination. Tax authorities, treasury, finance ministries. Saturn almost always involved — giving the regulatory, rule-bound character. Classic government finance chart.</div></div>
+    <div class="combo-row"><div class="combo-fn">Medical/Healthcare</div><div class="combo-ind">Healthcare</div><div class="combo-read">Mars (surgery, tools) + Moon (care, healing) + Jupiter (medicine, healing philosophy) → classical medical trinity. 6th lord (disease/service) + 10th lord + Mars/Jupiter. Scorpio, Pisces, or Virgo in 10th or 6th. Rahu = specialisation in unconventional medicine or medical tech.</div></div>
+    <div class="combo-row"><div class="combo-fn">Teaching/Training</div><div class="combo-ind">Education/Academic</div><div class="combo-read">Jupiter (knowledge, wisdom) + Mercury (communication, articulation) → Guru-Budha yoga. 5th lord connected to 10th lord. Jupiter in 5th, 9th, or strongly aspecting 10th. The purest expression of Brihaspati — the person who transmits knowledge fulfils their chart's highest purpose.</div></div>
+    <div class="combo-row"><div class="combo-fn">Communication/Media</div><div class="combo-ind">Media/Entertainment</div><div class="combo-read">Mercury (words, information) + Rahu (mass reach, modern platforms) → media yoga. 3rd lord strong, Mercury prominent, Rahu amplifying to the masses. Moon adds emotional storytelling. Venus adds aesthetic/entertainment media. Gemini/Virgo 10th or 3rd house dominant.</div></div>
+    <div class="combo-row"><div class="combo-fn">Administration/Governance</div><div class="combo-ind">Government</div><div class="combo-read">Sun (authority, the state) + Saturn (systems, discipline, rule of law) → the bureaucratic yoga. Sun–Saturn combination or mutual aspect. 10th lord in Leo/Capricorn or with Sun/Saturn. Classic IAS/civil service pattern. Mercury adds administrative efficiency.</div></div>
+    <div class="combo-row"><div class="combo-fn">Business/Sales</div><div class="combo-ind">Trade/Import-Export</div><div class="combo-read">Mercury (commerce, transactions) + Venus (goods, luxury, exchange) + 2nd/11th lords active → merchant combination (Vaishya yoga). Gemini/Taurus/Libra 10th. 3rd and 9th lords active for import/export. Jupiter amplifies to wholesale/distribution. Rahu modernises to e-commerce/global trade.</div></div>
+    <div class="combo-row"><div class="combo-fn">Research/Data Science</div><div class="combo-ind">Technology</div><div class="combo-read">Ketu (depth, specialisation, past mastery) + Mercury (precision, analysis, data) + Rahu (future, cutting-edge, AI) → deep-tech researcher. Ketu with Mercury or in 10th. Saturn adds methodical rigour. Chart of AI researcher, data scientist, or deep systems engineer. Jupiter adds theoretical/academic dimension.</div></div>
+    <div class="combo-row"><div class="combo-fn">Legal/Compliance</div><div class="combo-ind">Law/Judiciary</div><div class="combo-read">Jupiter (justice, dharma) + Saturn (rules, procedure, time) + Mercury (argumentation, precision) → complete legal yoga. 9th lord exalted or in own sign. Jupiter in Sagittarius or aspecting 9th. Saturn gives procedural discipline. If Sun joins → judicial officer rather than advocate.</div></div>
+    <div class="combo-row"><div class="combo-fn">Arts/Design</div><div class="combo-ind">Media/Entertainment</div><div class="combo-read">Venus (beauty, aesthetics) + Mercury (communication) + Rahu (mass reach, platform) → content creator/designer in media. Moon adds emotional resonance. Venus in 3rd or with 3rd lord. Strong in Libra/Taurus. If Jupiter joins → fine arts meets philosophy — artist who also teaches or writes.</div></div>
+    <div class="combo-row"><div class="combo-fn">Management/Leadership</div><div class="combo-ind">Government</div><div class="combo-read">Sun (authority, leadership) + Jupiter (wisdom, strategy, ethics) + Saturn (longevity, systems) → senior government leader. Sun in 10th or aspecting 10th. Jupiter gives ethical dimension. Saturn ensures long, methodical career. Chart of IAS officer or senior public servant.</div></div>
+  </div>
+
+  <h2>Atmakaraka Life Theme Validator (Gap 17)</h2>
+  <p>Single question, soul-level validation. The planet with the highest degree in the natal chart is the Atmakaraka — the soul's primary karmic teacher. The user's answer should align with this planet's themes.</p>
+  <div class="g2">
+    <div class="card-sm"><strong>Sun AK:</strong> Conflict with authority → then becoming the authority. Ego dissolution as theme.</div>
+    <div class="card-sm"><strong>Moon AK:</strong> Emotional depth and attachment. Family karma. Mind as the teacher.</div>
+    <div class="card-sm"><strong>Mars AK:</strong> Recurring conflict, courage challenges, competition. Physical tests and discipline.</div>
+    <div class="card-sm"><strong>Mercury AK:</strong> Analysis and service. Communication errors teaching precision. Intellectual journey.</div>
+    <div class="card-sm"><strong>Jupiter AK:</strong> Expansion followed by wisdom. Generosity as both gift and lesson. Teaching others.</div>
+    <div class="card-sm"><strong>Venus AK:</strong> Attachment through beauty and relationships. Harmony as theme. Aesthetic refinement.</div>
+    <div class="card-sm"><strong>Saturn AK:</strong> Delayed but permanent success. Patience as the master lesson. Hard-won rewards only.</div>
+    <div class="card-sm"><strong>Rahu AK:</strong> Obsession and desire. Material achievement through unconventional means. Foreign element.</div>
+    <div class="card-sm"><strong>Ketu AK:</strong> Detachment and liberation. Past-life mastery surfacing. Spiritual theme dominant.</div>
+  </div>
+</div><!-- end s4 -->
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 5 — 5-SCREEN UX DESIGN
+═══════════════════════════════════════════ -->
+<div id="s5" class="section">
+  <div class="sec-header">
+    <div class="sec-num" style="background:var(--teal-lt);color:var(--teal)">§5</div>
+    <div><div class="sec-title">5-Screen UX Design</div><div class="sec-sub">Zero forms · 7 design patterns · 12 pattern cards enumerated · AI observes first always</div></div>
+  </div>
+
+  <div class="hl" style="border-left:4px solid var(--teal);background:var(--teal-lt)">
+    <p style="color:var(--teal-dk);margin:0;font-size:13px;line-height:1.7"><strong>Core UX principle:</strong> The user should never feel like they are filling a form. They should feel like they are talking to a brilliant astrologer who keeps making observations that prove the astrologer already knows more than the user told them. Every data collection moment is disguised as a revelation or a confirmation.</p>
+  </div>
+
+  <h2>The 7 Design Patterns Replacing Forms</h2>
+  <div class="g2">
+    <div class="card"><div style="font-size:12px;font-weight:700;margin-bottom:4px">1 — Conversational oracle</div><p>AI speaks first. "Your Scorpio Lagna suggests a medium-to-tall build with magnetic intensity — does this match?" User taps Yes/Partly/No. Data captured invisibly. User experienced a revelation, not a form field.</p></div>
+    <div class="card"><div style="font-size:12px;font-weight:700;margin-bottom:4px">2 — Visual birth chart canvas</div><p>South Indian chart renders immediately. Every house and planet is a tap target. Tapping the 10th house: AI narrates the career yoga. Tapping Saturn: AI reveals the father pattern. The chart IS the interface. Exploration is data collection.</p></div>
+    <div class="card"><div style="font-size:12px;font-weight:700;margin-bottom:4px">3 — Life timeline scrubber</div><p>Horizontal scrollable timeline from birth to present. Dasha bands shown as coloured layers. User drops event pins by tapping — "got married," "moved country," "health episode." Each pin snaps to its dasha band. AI validates immediately: "This places your marriage in Jupiter–Venus dasha."</p></div>
+    <div class="card"><div style="font-size:12px;font-weight:700;margin-bottom:4px">4 — Pattern recognition cards</div><p>Swipeable deck of 12 cards — one recurring life pattern per card. User swipes right (resonates) or left (not me) or up (partially). Each accepted card maps to a Rahu/Ketu axis. Captures Gaps 10–13 in 90 seconds. Feels like personality discovery, not data entry.</p></div>
+    <div class="card"><div style="font-size:12px;font-weight:700;margin-bottom:4px">5 — Family constellation map</div><p>Visual family tree — nodes for Father, Mother, Spouse, Children. User taps a node and selects 3 descriptive chips: "[practical/spiritual/ambitious] + [government/business/trade] + [travelled/stayed home]". Node lights up with planetary mapping. Tree glows as family picture builds.</p></div>
+    <div class="card"><div style="font-size:12px;font-weight:700;margin-bottom:4px">6 — Body map interaction</div><p>Simple body silhouette. User taps any health episode or scar location. AI immediately maps it: "You tapped your right knee — this is a Saturn/Mars indicator. Has this been recurring?" Confirmation in one tap. Captures health organ gaps (6+7) with zero dropdowns.</p></div>
+    <div class="card"><div style="font-size:12px;font-weight:700;margin-bottom:4px">7 — Progressive trust meter</div><p>A living confidence arc visible on every screen. Fills as validations are confirmed. Shows: "You've unlocked 3 of 8 prediction categories." Gamifies validation — users complete more because they see what unlocks, not because they must fill fields.</p></div>
+    <div class="card" style="border:2px solid var(--teal)"><div style="font-size:12px;font-weight:700;margin-bottom:4px">Key differentiator — AI observes first, always</div><p>The system never opens a screen with an empty input. It always opens with an AI declaration from the chart. The user responds through reactions, not inputs. This is the BV Raman method operationalised as UX. Data is a by-product of the conversation — never the point.</p></div>
+  </div>
+
+  <h2>Screen 1 — Cosmic Entry</h2>
+  <div class="screen">
+    <div class="screen-bar"><div class="sdot"></div><div class="sdot"></div><div class="sdot"></div><div style="font-size:11px;color:var(--text3);margin-left:8px;font-family:monospace">JyotishAI — birth entry</div></div>
+    <div class="screen-body">
+      <p>Large centered text input accepts natural language: "15 March 1988, 6:45am, Chennai." NLP parser extracts date/time/place (handles "6:45 in the morning," "born around midnight," regional city aliases). Then one question: "Was this from a hospital record, birth certificate, or your mother's memory?" — three large tap cards with precision ranges shown. Chart renders in 1.2s as user watches planets drop into the South Indian grid.</p>
+      <div class="g3" style="margin-top:8px">
+        <div style="padding:8px;background:var(--green-lt);border-radius:8px;text-align:center;font-size:11px;color:var(--green-dk);font-weight:700">Hospital record<br><span style="font-weight:400;font-size:10px">±2 min precision · 0.95×</span></div>
+        <div style="padding:8px;background:var(--amber-lt);border-radius:8px;text-align:center;font-size:11px;color:var(--amber-dk);font-weight:700">Birth certificate<br><span style="font-weight:400;font-size:10px">±15 min · 0.80×</span></div>
+        <div style="padding:8px;background:var(--coral-lt);border-radius:8px;text-align:center;font-size:11px;color:var(--coral-dk);font-weight:700">Mother's memory<br><span style="font-weight:400;font-size:10px">±45 min · 0.55× — rectification recommended</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Screen 2 — The Living Chart</h2>
+  <div class="screen">
+    <div class="screen-bar"><div class="sdot"></div><div class="sdot"></div><div class="sdot"></div><div style="font-size:11px;color:var(--text3);margin-left:8px;font-family:monospace">JyotishAI — your chart</div></div>
+    <div class="screen-body">
+      <p>Full-width South Indian SVG chart from PyJHora. Each house = tap target (fires WebSocket event). Each planet = tap target. Active dasha-period yogas glow amber. Trust meter arc above the chart fills as taps are confirmed. Tapping the 10th house: AI streams the career yoga reading. Tapping Saturn: AI reveals the father-related placements. The chart collects all observable data through natural exploration — the user never knows they are "filling a form."</p>
+      <div class="g2" style="margin-top:8px">
+        <div style="padding:8px;background:var(--purple-lt);border-radius:8px;font-size:11px;color:var(--purple-dk)"><strong>Tap 10th house →</strong><br>Mercury + Rahu · tech career in unconventional industry · Confirm?</div>
+        <div style="padding:8px;background:var(--amber-lt);border-radius:8px;font-size:11px;color:var(--amber-dk)"><strong>Active dasha glow →</strong><br>Saturn–Mercury 2023–26 highlighted · current period shown</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Screen 3 — The Life River</h2>
+  <div class="screen">
+    <div class="screen-bar"><div class="sdot"></div><div class="sdot"></div><div class="sdot"></div><div style="font-size:11px;color:var(--text3);margin-left:8px;font-family:monospace">JyotishAI — your life river</div></div>
+    <div class="screen-body">
+      <p>D3.js horizontal scrollable timeline. Birth year left → current year → future right. Dasha periods as coloured bands (Jupiter=indigo, Saturn=slate, Mercury=green, etc.). User drops event pins by tapping — chip selector appears for event type. Pin snaps to dasha boundary and AI validates in real time. Future portion shows predicted windows as soft glows — brightest where triple alignment peaks.</p>
+      <div style="display:flex;gap:2px;border-radius:6px;overflow:hidden;margin-top:8px">
+        <div style="flex:2;height:22px;background:var(--purple-lt);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--purple-dk);font-family:monospace">Jupiter 16yr</div>
+        <div style="flex:1.5;height:22px;background:var(--gray-lt);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--text2);font-family:monospace">Saturn 19yr</div>
+        <div style="flex:1;height:22px;background:var(--green-lt);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--green-dk);font-family:monospace">Mercury 17yr</div>
+        <div style="flex:0.5;height:22px;background:var(--coral-lt);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--coral-dk);font-family:monospace">Ketu 7yr</div>
+      </div>
+      <p style="font-size:10px;color:var(--text3);margin-top:4px">Dasha bands · user drops event pins · AI validates against sub-lord immediately</p>
+    </div>
+  </div>
+
+  <h2>Screen 4 — The Pattern Deck (all 12 cards)</h2>
+  <div class="screen">
+    <div class="screen-bar"><div class="sdot"></div><div class="sdot"></div><div class="sdot"></div><div style="font-size:11px;color:var(--text3);margin-left:8px;font-family:monospace">JyotishAI — your patterns</div></div>
+    <div class="screen-body">
+      <p>react-spring physics-based swipe. Swipe right = resonates (this is me), left = doesn't apply, up = partially. 90-second session. Captures Gaps 10, 11, 12, 13 completely.</p>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="pcard"><div class="pcard-title">"Money arrives, but doesn't stay long enough to build."</div><p style="font-size:11px;color:var(--text2)">Income comes in good phases then dissipates before consolidating into lasting wealth.</p><div class="pcard-map">→ Rahu in 2nd/11th · Jupiter–Ketu tension · 2nd lord in dusthana</div></div>
+    <div class="pcard"><div class="pcard-title">"I attract emotionally unavailable or absent partners."</div><p style="font-size:11px;color:var(--text2)">Relationships form but emotional intimacy remains elusive or partners are physically distant.</p><div class="pcard-map">→ Ketu on 7th axis · Moon–Saturn in 7th · Saturn aspecting Venus</div></div>
+    <div class="pcard"><div class="pcard-title">"My career is disrupted by external forces, not my performance."</div><p style="font-size:11px;color:var(--text2)">Job losses or career setbacks arrive through organisational changes, not personal failure.</p><div class="pcard-map">→ Rahu in 10th · Ketu on 10th axis · 10th lord with Rahu/Ketu</div></div>
+    <div class="pcard"><div class="pcard-title">"I start well in relationships then something goes wrong just as they deepen."</div><p style="font-size:11px;color:var(--text2)">Early relationship stages are strong but commitment or deepening triggers problems.</p><div class="pcard-map">→ Mars in 7th or aspecting · Venus with Saturn · Upapada lord afflicted</div></div>
+    <div class="pcard"><div class="pcard-title">"Authorities — bosses, institutions, government — create recurring problems for me."</div><p style="font-size:11px;color:var(--text2)">Repeated friction with authority figures, legal systems, or regulatory bodies.</p><div class="pcard-map">→ Afflicted Saturn + 6th/12th · Sun–Rahu conflict · 10th lord in 6th/8th/12th</div></div>
+    <div class="pcard"><div class="pcard-title">"I know things before they happen — strongly intuitive, sometimes uncomfortably so."</div><p style="font-size:11px;color:var(--text2)">Prophetic dreams, strong gut feelings that prove accurate, sensing others' unexpressed emotions.</p><div class="pcard-map">→ Ketu in 1st/4th/8th/12th · Moon–Ketu conjunction · 12th house active</div></div>
+    <div class="pcard"><div class="pcard-title">"I work very hard and achieve — but others seem to benefit from my effort more than I do."</div><p style="font-size:11px;color:var(--text2)">Labour and achievement don't translate proportionally into personal recognition or reward.</p><div class="pcard-map">→ Viparita Raja Yoga pattern · Saturn in 10th · 11th lord in 6th/12th</div></div>
+    <div class="pcard"><div class="pcard-title">"My most significant growth has come through crisis, loss, or sudden endings."</div><p style="font-size:11px;color:var(--text2)">Transformation rather than gradual progress defines life chapters. Endings lead to better beginnings.</p><div class="pcard-map">→ Ketu prominent · 8th house active · Rahu–Ketu on 1st/7th or 4th/10th axis</div></div>
+    <div class="pcard"><div class="pcard-title">"I am drawn to foreign lands, cultures, or people — feel more at home abroad than at birth-place."</div><p style="font-size:11px;color:var(--text2)">Strong connection to places and people from different cultural backgrounds than one's own.</p><div class="pcard-map">→ Rahu in 1st/7th/9th/12th · 9th/12th lord active · Venus or Jupiter in foreign signs</div></div>
+    <div class="pcard"><div class="pcard-title">"Health issues tend to return to the same body system or organ repeatedly."</div><p style="font-size:11px;color:var(--text2)">Chronic or recurring health themes in a specific area rather than varied random issues.</p><div class="pcard-map">→ Planet ruling that body system in 6th/8th · Upagraha Gulika placement · 6th lord nakshatra</div></div>
+    <div class="pcard"><div class="pcard-title">"I have deep spiritual or philosophical yearnings that feel more real than material ambitions."</div><p style="font-size:11px;color:var(--text2)">Inner life, meaning, and transcendence feel more urgent than career success or material achievement.</p><div class="pcard-map">→ Jupiter dominant · 9th/12th house emphasis · Ketu strong · Saturn–Jupiter conjunction</div></div>
+    <div class="pcard"><div class="pcard-title">"My family relationship dynamics feel karmic — patterns repeat across generations."</div><p style="font-size:11px;color:var(--text2)">Family repeating the same dynamics as parents' family. Awareness of ancestral patterns.</p><div class="pcard-map">→ Nodes on 4th/10th axis · Saturn in 4th or aspecting 4th lord · Moon–Saturn family karma</div></div>
+  </div>
+
+  <h2>Screen 5 — The Oracle Session</h2>
+  <div class="screen">
+    <div class="screen-bar"><div class="sdot"></div><div class="sdot"></div><div class="sdot"></div><div style="font-size:11px;color:var(--text3);margin-left:8px;font-family:monospace">JyotishAI — session</div></div>
+    <div class="screen-body">
+      <p>WebSocket streaming oracle session. AI declarations appear word by word. Trust meter fills at top. At 65%+ trust: "Predictions unlocked" banner appears. User responds via quick-tap buttons — never typed text. Prediction cards slide in below the conversation — each card shows: statement · confidence bar · supporting yogas (collapsible) · timing window · citations. "Why do you believe this?" tap triggers Agent 6 inline research stream. Outcome reminder scheduled automatically.</p>
+      <div class="msg-ai" style="margin-top:8px">Your Moon in Rohini, Pada 2 — your given name should begin with Va, Vi, Vu, or O. Is this true?</div>
+      <div class="msg-user">Yes — my name begins with Va.</div>
+      <div class="msg-sys"><div style="width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0"></div>Name confirmed. +18 trust points. Chart trust: 52%. Source reliability multiplier: 0.55 (memory). Actual confidence: 28.6%.</div>
+    </div>
+  </div>
+</div><!-- end s5 -->
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 6 — NADI ENGINE + SELF-HEALING
+═══════════════════════════════════════════ -->
+<div id="s6" class="section">
+  <div class="sec-header">
+    <div class="sec-num" style="background:var(--amber-lt);color:var(--amber)">§6</div>
+    <div><div class="sec-title">Nadi Engine + 5 Self-Healing Loops</div><div class="sec-sub">The Nadi leaf search · dual-vector similarity · empirical calibration · living oracle</div></div>
+  </div>
+
+  <div class="hl" style="border-left:4px solid var(--amber);background:var(--amber-lt)">
+    <p style="color:var(--amber-dk);margin:0;font-size:13px;line-height:1.7"><strong>The Nadi insight:</strong> The Nadi reader finds the leaf that already has your name, your father's name, your wife's name. They are not predicting — they are reading what is written. AI equivalent: find 10,000+ user profiles whose confirmed observable life most closely matches yours. What happened to them IS what your chart is likely to bring you. Evidence, not mythology.</p>
+  </div>
+
+  <h2>Nadi Engine — 5-Step Leaf Search</h2>
+  <div class="card" style="padding:8px 14px">
+    <div class="nstep"><div class="nstep-n">1</div><div style="flex:1"><div style="font-weight:700;font-size:12px;margin-bottom:2px">Chart embedding — 512 dimensions</div><div style="font-size:11px;color:var(--text2);line-height:1.6">Each chart embedded as 512-dimensional vector. Dimensions encode: planetary degree positions (9 planets × longitude/nakshatra/pada), house lord placements (12 lords × house number), active yoga flags (300 binary), ayanamsha used, Shadbala ratios per planet, Ashtakavarga total bindus per house, Vimshottari dasha period at embedding time. Stored in pgvector.</div></div></div>
+    <div class="nstep"><div class="nstep-n">2</div><div style="flex:1"><div style="font-weight:700;font-size:12px;margin-bottom:2px">Life profile embedding — 256 dimensions</div><div style="font-size:11px;color:var(--text2);line-height:1.6">The confirmed observable profile embedded separately: complexion category, education field, job function + industry (the dual-planet pair), employment mode, father's career pair, spouse descriptor, how-met category, confirmed past event types with dasha periods, accepted pattern cards. Separate from chart embedding — both must match.</div></div></div>
+    <div class="nstep"><div class="nstep-n">3</div><div style="flex:1"><div style="font-weight:700;font-size:12px;margin-bottom:2px">Dual-vector cosine similarity search</div><div style="font-size:11px;color:var(--text2);line-height:1.6">Query condition: chart_embedding cosine_sim ≥ 0.82 AND life_embedding cosine_sim ≥ 0.75. BOTH conditions must hold. This eliminates charts that look astronomically similar but belong to people living different lives — which is the entire validation point. Two charts with identical planetary positions but different observable lives → different Lagnas or ayanamshas → chart was wrong, not the person.</div></div></div>
+    <div class="nstep"><div class="nstep-n">4</div><div style="flex:1"><div style="font-weight:700;font-size:12px;margin-bottom:2px">Outcome extraction from matched profiles</div><div style="font-size:11px;color:var(--text2);line-height:1.6">For each matched profile: confirmed life events with years, which predictions were marked accurate, prediction timing errors (e.g. "predicted 2019, occurred 2020 — 12-month drift"), yoga combinations that held vs failed, which self-healing loop was triggered. Aggregated: "Of 14 similar charts, 11 (79%) experienced a major career shift in Saturn–Mercury antardasha. Average age: 36.4. 9 of 14 involved relocation."</div></div></div>
+    <div class="nstep"><div class="nstep-n">5</div><div style="flex:1"><div style="font-weight:700;font-size:12px;margin-bottom:2px">The Nadi declaration — evidence not prediction</div><div style="font-size:11px;color:var(--text2);line-height:1.6">Displayed to user as: "Among 14 charts in our database that share your core yoga combination, confirmed observable profile, and active dasha period — here is what actually happened." Statistical outcomes from real verified lives. Confidence score reflects sample size and outcome consistency. This is where astrology becomes empirical.</div></div></div>
+  </div>
+
+  <h2>Seeding the Nadi Database</h2>
+  <div class="g2">
+    <div class="card-sm"><strong>Phase 1 seed (launch):</strong> 1,000+ famous verified horoscopes — Indian politicians (Nehru, Indira Gandhi, Modi), scientists (Ramanujan, Bose), sportspeople (Tendulkar, Dhoni), musicians, filmmakers. Each with: full chart, confirmed life events with dates, known death date (for longevity validation), primary career achievements. These are the first Nadi leaves.</div>
+    <div class="card-sm"><strong>Phase 2 seed:</strong> BV Raman's published case studies from "Notable Horoscopes" and "How to Judge a Horoscope" — 300+ charts with documented outcomes. Classified by: yoga type, dasha period of event, accuracy of original prediction.</div>
+    <div class="card-sm"><strong>Phase 3 — user growth:</strong> Every user who completes validation AND later confirms outcomes contributes an anonymised profile. At 500 users with 3+ confirmed outcomes → Nadi engine becomes useful. At 5,000 → powerful. At 50,000 → unprecedented.</div>
+    <div class="card-sm"><strong>Quality gate:</strong> A profile enters the Nadi database only when: birth time is rectified (or hospital-grade) AND trust score ≥ 65% AND at least 3 life events confirmed AND at least 1 prediction outcome marked. Uncertified profiles are excluded — they would contaminate the similarity search.</div>
+  </div>
+
+  <h2>The 5 Self-Healing Loops</h2>
+
+  <div class="hloop" style="border-left:3px solid var(--purple)">
+    <div class="hloop-title">Loop 1 — Yoga weight drift detection (weekly)</div>
+    <div class="hloop-body">For each yoga in the database: compute (confirmed accurate predictions / total predictions) over rolling 90-day window. If hit rate drops below 40% over 100+ predictions → auto-reduce confidence contribution weight by 20% and flag for manual review. If above 75% → elevate weight by 10%. The yoga weight table is a living document. No yoga is infallible.<br><br>
+    Example: Mangal Dosha historically overclaimed in texts. System discovers 23% empirical hit rate. Auto-reduces to 0.2×. User sees: "Mangal Dosha identified (classical weight), empirically confirmed in only 23% of similar charts. Adjusted confidence: low."<br><br>
+    <span class="chip cp">Celery task: weekly_yoga_weight_scan()</span> <span class="chip ca">Triggers on: 100+ new outcomes for any yoga</span></div>
+  </div>
+
+  <div class="hloop" style="border-left:3px solid var(--teal)">
+    <div class="hloop-title">Loop 2 — Birth time drift self-correction (event-triggered)</div>
+    <div class="hloop-body">When a user confirms a life event predicted to happen in a specific dasha period but the dasha computation (based on current birth time) places the event 6+ months outside the active period → system flags birth time drift. Automatically requests 2 more event confirmations. Re-runs Agent 4 rectification. If new birth time explains the confirmed event AND original validation questions still hold → updates birth time silently and recomputes all pending predictions.<br><br>
+    <span class="chip ct">Trigger: event_confirmation where dasha_mismatch &gt; 6 months</span> <span class="chip ca">Action: re-run Agent 4 with accumulated event history</span></div>
+  </div>
+
+  <div class="hloop" style="border-left:3px solid var(--amber)">
+    <div class="hloop-title">Loop 3 — Prediction prompt LoRA fine-tuning (monthly)</div>
+    <div class="hloop-body">Every month: collects all predictions with outcome data. Groups by: yoga combination + Lagna + prediction theme. For each group, computes average timing error and narrative accuracy score (user rates 1–5). Builds fine-tuning dataset: (chart_digest_filtered + observable_profile + research_brief) → (actual_outcome_text). Runs LoRA fine-tune pass on local Llama 3.3 70B using Unsloth. The next month's predictions are made by a model that has learned from its own mistakes.<br><br>
+    <span class="chip ca">Celery task: monthly_lora_finetune_pipeline()</span> <span class="chip cgr">Stack: Unsloth + LoRA adapter + 4-bit quantisation + RTX 4090</span></div>
+  </div>
+
+  <div class="hloop" style="border-left:3px solid var(--coral)">
+    <div class="hloop-title">Loop 4 — Socratic question hit rate auto-optimiser (continuous)</div>
+    <div class="hloop-body">Every Socratic declaration has a question_id and hit_rate tracked across all users. Questions with persistent hit rates below 35% (after 200+ responses) are automatically retired from the active question bank. Questions above 70% hit rate are promoted to appear earlier in the dialogue sequence (higher trust per question unit). The sequence self-optimises toward the most reliable chart validators.<br><br>
+    Current high performers (from collective data): Name syllable (Rohini 79%), Lagna physical description (72%), Father's travel/abroad pattern (70%), Spouse profession category (68%).<br><br>
+    <span class="chip cc">Trigger: every 200 new responses per question</span> <span class="chip cp">Action: update question_bank rank_order + active flag</span></div>
+  </div>
+
+  <div class="hloop" style="border-left:3px solid var(--green)">
+    <div class="hloop-title">Loop 5 — Ayanamsha A/B calibration (quarterly)</div>
+    <div class="hloop-body">The system runs all users' charts in both BV Raman AND Lahiri ayanamsha simultaneously (hidden from user). For each prediction outcome, records which ayanamsha version would have produced the more accurate prediction. Over time builds per-user ayanamsha preference based on which version better validates their observable facts.<br><br>
+    Discovers: some user clusters (traditional South Indian families, specific birth decades) are consistently better described by one ayanamsha. System learns which ayanamsha to default to for which demographic — without requiring the user to know what an ayanamsha is.<br><br>
+    <span class="chip cgr">Celery task: quarterly_ayanamsha_calibration()</span> <span class="chip ct">Output: user.preferred_ayanamsha field updated with confidence score</span></div>
+  </div>
+
+  <h2>Multi-Chart Session Handling</h2>
+  <div class="card">
+    <p>The LangGraph state must support multiple ChartDigests in one session, clearly labelled. Common session expansions:</p>
+    <table class="tbl">
+      <tr><th>Session type</th><th>Charts active</th><th>Agent behaviour</th></tr>
+      <tr><td>Single natal chart</td><td>native_chart</td><td>Standard flow</td></tr>
+      <tr><td>Compatibility session</td><td>native_chart + partner_chart</td><td>Agent 7 computes synastry; Agent 8 reads Kuta matching + composite</td></tr>
+      <tr><td>Family triangulation</td><td>native + father + mother charts</td><td>Agent 4 runs Matrukaraka + Pitrukaraka cross-check → +25 trust pts</td></tr>
+      <tr><td>Muhurta session</td><td>native_chart + candidate_event_chart</td><td>Muhurta sub-agent checks Panchanga + Ashtakavarga + Dasha compatibility</td></tr>
+      <tr><td>Child's chart added</td><td>native_chart + child_chart</td><td>Agent 2 updates family constellation node; 5th house validation updated</td></tr>
+    </table>
+    <p style="font-size:11px;color:var(--text3);margin-top:6px">LangGraph state key: session.charts = {"native": ChartDigest, "partner": ChartDigest, ...}. Every agent checks session.current_chart_context before accessing ChartDigestFilter.</p>
+  </div>
+</div><!-- end s6 -->
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 7 — PYJHORA WIRING + API
+═══════════════════════════════════════════ -->
+<div id="s7" class="section">
+  <div class="sec-header">
+    <div class="sec-num" style="background:var(--coral-lt);color:var(--coral)">§7</div>
+    <div><div class="sec-title">PyJHora Wiring + API Design</div><div class="sec-sub">15 computation types mapped to agents · ChartDigest JSON · all 12 API endpoints</div></div>
+  </div>
+
+  <div class="hl" style="border-left:4px solid var(--coral);background:var(--coral-lt)">
+    <p style="color:var(--coral-dk);margin:0;font-size:13px;line-height:1.7"><strong>Architecture principle:</strong> PyJHora does all computation. It never interprets. The AI agents interpret. No agent calls PyJHora directly — all computation flows through ChartService, which returns a structured ChartDigest JSON. ChartDigestFilter then creates role-specific subsets per agent to prevent context overflow.</p>
+  </div>
+
+  <h2>15 PyJHora Computations → Agent Mapping</h2>
+  <div class="card" style="padding:8px 14px">
+    <div class="trow"><div class="tname">Rasi chart (D1)</div><div class="tdesc">All house positions, planetary degrees, Lagna degree, nakshatra/pada per planet → <span class="chip ct">Agent 1</span> base computation <span class="chip cc">Agent 3</span> Socratic declarations <span class="chip ca">Agent 7</span> Gochara timing</div></div>
+    <div class="trow"><div class="tname">All 16 vargas</div><div class="tdesc">D9 Navamsa (marriage+soul), D10 Dashamsa (career), D7 Saptamsa (children), D12 Dwadasamsa (parents), D1–D60 full set → <span class="chip cc">Agent 3</span> varga-specific declarations <span class="chip cp">Agent 8</span> D9 modification rules</div></div>
+    <div class="trow"><div class="tname">Vimshottari dasha</div><div class="tdesc">Full tree to pratyantardasha with start/end dates → <span class="chip cr">Agent 4</span> KP sub-lord check <span class="chip ca">Agent 7</span> dasha × Gochara alignment <span class="chip cgr">Timeline UI</span> dasha bands</div></div>
+    <div class="trow"><div class="tname">KP sub-lords</div><div class="tdesc">All 12 house cusp sub-lords with significations → <span class="chip cr">Agent 4</span> event-pinning rectification (7th cusp sub-lord must signify 2,7,11 for marriage) <span class="chip ca">Agent 7</span> Ruling planets computation</div></div>
+    <div class="trow"><div class="tname">Shadbala</div><div class="tdesc">Full Shadbala (Sthana, Dig, Kala, Cheshta, Naisargika, Drik bala) per planet in Rupas → <span class="chip cc">Agent 3</span> declaration weights <span class="chip cp">Agent 8</span> Shadbala minimum threshold gate (1.0/0.7 Rupa)</div></div>
+    <div class="trow"><div class="tname">Ashtakavarga</div><div class="tdesc">Bindu counts per planet per house (Sarvashtakavarga + per-planet) → <span class="chip ca">Agent 7</span> transit bindu gate (4+=open, 6+=strongly open, 0-3=blocked) <span class="chip cc">Agent 3</span> Sade-Sati intensity scoring</div></div>
+    <div class="trow"><div class="tname">Special lagnas</div><div class="tdesc">Arudha Lagna (AL), Karakamsha, Upapada Lagna (UL), Bhrigu Bindu, Indu Lagna, Sree Lagna → <span class="chip cp">Agent 8</span> Jaimini predictions <span class="chip cc">Agent 3</span> UL for spouse declarations</div></div>
+    <div class="trow"><div class="tname">Upagrahas</div><div class="tdesc">Gulika, Maandi, Dhuma, Vyatipaata, Parivesha, Indrachapa, Upakethu → <span class="chip cc">Agent 3</span> affliction declarations (Gulika in 7th = marriage obstacles) <span class="chip cp">Agent 8</span> negative period modifiers</div></div>
+    <div class="trow"><div class="tname">Jaimini Karakas</div><div class="tdesc">Atmakaraka (AK), Amatyakaraka (AmK), Darakaraka (DK), Matrukaraka (MK), Pitrukaraka (PiK), Putrakaraka (PuK), Gnatikaraka (GK) → <span class="chip cc">Agent 3</span> Atmakaraka life theme (Gap 17) <span class="chip cp">Agent 8</span> Chara dasha</div></div>
+    <div class="trow"><div class="tname">Panchanga</div><div class="tdesc">Tithi, Nakshatra, Yoga, Karana, Vara at birth moment → <span class="chip cc">Agent 3</span> birth nakshatra name syllable question (highest-weight validator) <span class="chip cgr">Muhurta sub-agent</span> auspicious timing</div></div>
+    <div class="trow"><div class="tname">Gochara (transits)</div><div class="tdesc">Current + 10-year planetary transits computed from BOTH Lagna and Moon sign → <span class="chip ca">Agent 7</span> triple-alignment windows (Moon-based weighted more heavily) <span class="chip cgr">Timeline UI</span> future glow zones</div></div>
+    <div class="trow"><div class="tname">Nakshatra details</div><div class="tdesc">Each planet's nakshatra lord, nakshatra sub-lord (KP), nakshatra dispositor chain → <span class="chip cc">Agent 3</span> name/physical/career declarations <span class="chip cb">Agent 5</span> chart embedding dimensions</div></div>
+    <div class="trow"><div class="tname">Tajaka annual chart</div><div class="tdesc">Solar return for current and next year: Varshaphal Lagna, Muntha, year lord, Sahams → <span class="chip ca">Agent 7</span> sub-year event timing precision (Q1/Q2 etc.)</div></div>
+    <div class="trow"><div class="tname">Yogas identified</div><div class="tdesc">300+ yogas with strength rating (strong/moderate/weak) and Bhanga flag → <span class="chip cgr">Agent 6</span> RAG lookup per yoga <span class="chip cp">Agent 8</span> yoga hierarchy tier assignment <span class="chip cb">Agent 5</span> yoga flags in chart embedding</div></div>
+    <div class="trow"><div class="tname">Multiple ayanamshas</div><div class="tdesc">BV Raman (primary), Lahiri, KP computed simultaneously → <span class="chip cgr">Agent 9</span> quarterly A/B calibration loop per user cohort</div></div>
+  </div>
+
+  <h2>ChartDigest JSON Structure</h2>
+  <pre>{
+  "meta": {
+    "dob": "1988-03-15", "tob": "06:52:00", "pob": "Chennai",
+    "lat": 13.08, "lon": 80.27, "tz": "Asia/Kolkata",
+    "ayanamsha": "BV_RAMAN", "reliability_score": 0.55,
+    "reliability_source": "mothers_memory", "rectified": false,
+    "ruling_planets": ["Saturn","Mercury","Moon","Mars","Jupiter"]
+  },
+  "lagna": {"sign":"Scorpio","degree":2.4,"nakshatra":"Anuradha","pada":1,"lord":"Mars"},
+  "planets": [
+    {"name":"Moon","sign":"Taurus","house":7,"degree":14.2,
+     "nakshatra":"Rohini","pada":2,"nakshatra_lord":"Moon",
+     "shadbala_rupas":1.42,"shadbala_adequate":true,
+     "status":"strong","d9_sign":"Scorpio","vargottama":false}
+  ],
+  "house_lords": {"1":"Mars","2":"Jupiter","3":"Saturn","4":"Saturn",
+                  "5":"Jupiter","6":"Mars","7":"Venus","8":"Mercury",
+                  "9":"Moon","10":"Sun","11":"Mercury","12":"Venus"},
+  "active_dasha": {"maha":"Saturn","antar":"Mercury",
+                   "pratyantar":"Jupiter","start":"2023-04","end":"2026-01"},
+  "yogas": [
+    {"name":"Gaja-Kesari","tier":2,"strength":"strong","houses":[1,7],
+     "bhanga":false,"confidence_weight":0.85}
+  ],
+  "kp_sublords": {
+    "7th_cusp_sublord":"Mercury","7th_sublord_signifies":[2,7,11],
+    "10th_cusp_sublord":"Sun","10th_sublord_signifies":[1,10,11]
+  },
+  "ashtakavarga": {"7th_house_bindus":5,"10th_house_bindus":4,
+                   "transit_house_bindus":{"current_saturn_house":3}},
+  "karakas": {"atmakaraka":"Saturn","amatyakaraka":"Venus",
+              "darakaraka":"Mercury","matrukaraka":"Moon",
+              "pitrukaraka":"Sun"},
+  "special_lagnas": {"arudha":"Taurus","upapada":"Virgo",
+                     "karakamsha":"Aquarius",
+                     "bhrigu_bindu":{"sign":"Aries","degree":22.4}},
+  "tajaka": {"varshaphal_year":2026,"varshaphal_lagna":"Leo",
+             "muntha_house":10,"year_lord":"Sun","active_saham":"career"},
+  "gochara_moon_based": [
+    {"planet":"Saturn","house_from_moon":7,"sade_sati_phase":"mid",
+     "bindus":3,"verdict":"blocked"}
+  ]
+}</pre>
+
+  <h2>API Endpoints — Complete Reference</h2>
+  <div class="card" style="padding:8px 14px">
+    <div class="trow"><div class="tname">POST /chart/compute</div><div class="tdesc">Body: {dob, tob, pob, ayanamsha?, source_reliability}. Triggers Agent 1. Returns ChartDigest JSON + Tajaka + Ruling planets. Cached 24h in Redis on SHA256(dob+tob+pob+ayanamsha). Also returns ChartDigestFilter views pre-computed per agent role.</div></div>
+    <div class="trow"><div class="tname">POST /chart/render-svg</div><div class="tdesc">Returns South Indian chart as inline SVG with data-house and data-planet attributes on each element for frontend tap handling. Includes active dasha glow CSS classes on relevant yogas.</div></div>
+    <div class="trow"><div class="tname">WS /session/stream</div><div class="tdesc">WebSocket. Agent 0 orchestrates session. Client sends: {type:"confirm"|"swipe"|"event_pin"|"body_tap", data:{...}}. Server streams: {type:"declaration"|"trust_update"|"prediction_token"|"research_chunk"|"state_change"}. Loading state messages sent before stream starts.</div></div>
+    <div class="trow"><div class="tname">POST /profile/observable</div><div class="tdesc">Saves observable tracker data. Triggers Agent 2 to map each field to planetary indicators and return connected-dots reading immediately. Creates versioned ProfileSnapshot. Returns {indicators_activated, connected_dots_reading, trust_delta}.</div></div>
+    <div class="trow"><div class="tname">POST /timeline/event</div><div class="tdesc">Body: {event_type, year, body_part?, legal_context?, health_organ?}. Agent 7 computes active dasha period for that year. Returns {dasha_period, kp_sublord_check, validation_result, trust_delta}. Feeds rectification event pinning.</div></div>
+    <div class="trow"><div class="tname">POST /patterns/swipe</div><div class="tdesc">Body: {card_id:1-12, direction:"right"|"left"|"up"}. Maps to planetary axis (Rahu/Ketu/Saturn theme). Updates ObservableProfile. Returns {indicator_added, planetary_axis, trust_delta}.</div></div>
+    <div class="trow"><div class="tname">POST /rectify/run</div><div class="tdesc">Body: {confirmed_events:[{type,year}], family_charts?:[{relation,dob,tob,pob}]}. Triggers Agent 4. Returns {candidates:[{time, lagna, match_score, matched_indicators, kp_sublord_verified}]} ranked by score. Family triangulation result included if family charts provided (+25 trust bonus).</div></div>
+    <div class="trow"><div class="tname">GET /predictions/list</div><div class="tdesc">Returns predictions for user ordered by ruling_planets_match then confidence. Requires trust_score × source_reliability ≥ 0.40 (actual confidence gate). Each prediction includes: statement, tier, yogas, citations, timing_distribution, confidence_breakdown, outcome_status.</div></div>
+    <div class="trow"><div class="tname">POST /predictions/{id}/outcome</div><div class="tdesc">Body: {outcome:"accurate"|"inaccurate"|"partial", failure_mode?:"yoga_wrong"|"timing_wrong"|"narrative_wrong"|"confidence_too_high", notes?}. Triggers Agent 9 async routing to correct self-healing loop.</div></div>
+    <div class="trow"><div class="tname">POST /family/add-chart</div><div class="tdesc">Body: {relation:"father"|"mother"|"spouse"|"child", dob, tob, pob}. Runs PyJHora for family member. Triggers triangulation check: Matrukaraka-Moon (for mother) or Pitrukaraka-Sun (for father). Returns {matrukaraka_match, pitrukaraka_match, trust_boost, cross_chart_reading}.</div></div>
+    <div class="trow"><div class="tname">GET /research/{yoga_id}</div><div class="tdesc">Triggers Agent 6: returns {rag_citations:[{text,source,chapter}], web_results:[{url,summary}], famous_charts:[{name,outcome,similarity}]}. Called when user taps "why do you believe this?" on a prediction card. Streamed.</div></div>
+    <div class="trow"><div class="tname">GET /nadi/similar-charts</div><div class="tdesc">Triggers Agent 5. Returns top 10 profiles: chart_similarity, life_similarity, confirmed_events, predictions_accurate_pct, relevant_outcome. Displayed as "14 charts like yours showed X during Saturn–Mercury dasha."</div></div>
+  </div>
+</div><!-- end s7 -->
+
+<!-- ═══════════════════════════════════════════
+     SECTION 8 — TECH STACK + BUILD SPRINTS
+═══════════════════════════════════════════ -->
+<div id="s8" class="section">
+  <div class="sec-header">
+    <div class="sec-num" style="background:var(--green-lt);color:var(--green)">§8</div>
+    <div><div class="sec-title">Full Tech Stack + 6-Sprint Build Order</div><div class="sec-sub">Every technology justified · 6 deployable sprints · first ship in week 4</div></div>
+  </div>
+
+  <h2>Frontend Stack</h2>
+  <div class="card" style="padding:8px 14px">
+    <div class="trow"><div class="tname">Next.js 14</div><div class="tdesc">App Router + React 18. Server Components for fast initial chart render. Client Components only where needed (chart canvas, swipe deck, timeline, WebSocket streaming). SSR ensures chart appears before LLM response.</div></div>
+    <div class="trow"><div class="tname">South Indian chart</div><div class="tdesc">Custom React component. Receives ChartDigest JSON, renders inline SVG. Adds tap event handlers (data-house, data-planet) that fire WebSocket events to Agent 0. Active dasha yogas get CSS glow class. Fully interactive, no third-party chart library.</div></div>
+    <div class="trow"><div class="tname">D3.js timeline</div><div class="tdesc">Life river scrubber. Horizontal scroll. Dasha period bands as coloured <code>rect</code> layers (one per dasha). Drag-to-drop event pins via D3 drag behaviour — snaps to dasha boundary on mouseup/touchend. Future prediction glow zones as gradient overlays. Framer Motion for pin drop animation.</div></div>
+    <div class="trow"><div class="tname">react-spring</div><div class="tdesc">Physics-based swipe animation for pattern card deck. Card flings off screen on gesture completion. Cards 1–12 stack in z-order. Accepted cards trigger trust meter animation via Zustand store update.</div></div>
+    <div class="trow"><div class="tname">Zustand + React Query</div><div class="tdesc">Zustand: global session state (chart digest, trust score, confirmed indicators, ruling planets, current state). React Query: API calls with optimistic updates, background refetch for predictions list.</div></div>
+    <div class="trow"><div class="tname">WebSocket client</div><div class="tdesc">Native browser WebSocket. Reconnect with exponential backoff. Incoming tokens appended word-by-word to prediction stream div. Trust meter animates on each trust_update event. Loading state ("Researching classical texts…") shown during pre-stream computation phase.</div></div>
+  </div>
+
+  <h2>Backend Stack</h2>
+  <div class="card" style="padding:8px 14px">
+    <div class="trow"><div class="tname">FastAPI</div><div class="tdesc">Main backend. Async throughout (asyncio). Uvicorn workers (4 per node). JWT auth with 15-min access + 7-day refresh tokens. Rate limiting via slowapi (100 req/min per user). CORS for claude.ai origins.</div></div>
+    <div class="trow"><div class="tname">LangGraph</div><div class="tdesc">Agent orchestration graph. One StateGraph instance per session stored in Redis. Nodes = 9 agents + Lagna_Verify node. Edges = conditional confidence gates (trust thresholds, event count gates). State schema: ChartDigest + ObservableProfile + TrustScore + EventAnchors + PatternMatches + ResearchBrief + TimingWindows + PredictionDraft. Critical: use LangGraph not LangChain chains — conditional routing and state persistence require the graph model.</div></div>
+    <div class="trow"><div class="tname">PyJHora microservice</div><div class="tdesc">Separate FastAPI process (port 8001). Isolation prevents PyJHora crashes from taking down main API. Called via internal HTTP. Input: BirthDataRequest. Output: ChartDigest JSON. Redis cache keyed on SHA256(input). Moshier fallback for extreme dates/latitudes.</div></div>
+    <div class="trow"><div class="tname">LlamaIndex + Qdrant</div><div class="tdesc">RAG pipeline. LlamaIndex: ingestion with shloka-boundary chunking (custom splitter that respects verse numbers), indexing, query pipeline with source attribution. Qdrant: semantic text vectors for classical texts. BV Raman 12 volumes + BPHS + Saravali + Phala Deepika + Jataka Parijata.</div></div>
+    <div class="trow"><div class="tname">pgvector</div><div class="tdesc">Chart and life profile similarity search inside PostgreSQL. chart_embeddings table (512-dim) + life_embeddings table (256-dim). Dual-vector query: JOIN on user_id WHERE chart_sim > 0.82 AND life_sim > 0.75. No separate vector DB needed — pgvector extension handles both.</div></div>
+    <div class="trow"><div class="tname">Ollama + Llama 3.3 70B</div><div class="tdesc">Local LLM. BV Raman system prompt. All inference local for privacy. LoRA adapter per user cohort (mounted from /models/lora/cohort_{id}.safetensors). Falls back to Claude Sonnet API if GPU unavailable or for complex multi-document synthesis. Langfuse traces all calls.</div></div>
+    <div class="trow"><div class="tname">Celery + Redis</div><div class="tdesc">Agent 9 self-healing tasks. Task queue: weekly_yoga_weight_scan, event_confirmation_drift_check, monthly_lora_finetune, quarterly_ayanamsha_calibration, question_hitrate_optimiser. Celery Beat for scheduled tasks. Redis as broker and result backend.</div></div>
+    <div class="trow"><div class="tname">PostgreSQL 16</div><div class="tdesc">Primary database. Tables: users, chart_digests (with reliability_score), observable_profiles (versioned), validation_sessions, socratic_responses, predictions, prediction_outcomes, yoga_weights, question_hit_rates, event_anchors, family_charts, consent_tiers, session_analytics, nadi_profiles, profile_snapshots.</div></div>
+    <div class="trow"><div class="tname">Tavily API</div><div class="tdesc">Agentic web research in Agent 6. Queries: "{yoga_name} astrological research", "BV Raman {yoga_name} prediction", "{nakshatra_name} career patterns". Returns cited sources with snippets. Integrated into research brief assembly.</div></div>
+    <div class="trow"><div class="tname">Langfuse</div><div class="tdesc">LLM observability. Traces every agent invocation: prompt, output, latency, token cost, prediction quality score. Monthly fine-tune dataset exported from Langfuse. Cost tracking per user cohort. Prompt version management for Agent 8 system prompts.</div></div>
+  </div>
+
+  <h2>Infrastructure</h2>
+  <div class="card" style="padding:8px 14px">
+    <div class="trow"><div class="tname">Docker Compose (dev)</div><div class="tdesc">One command starts: FastAPI (8000) + PyJHora service (8001) + PostgreSQL + Redis + Qdrant + Ollama + Langfuse + Celery worker + Celery Beat. Volume mounts for ephemeris files (/ephe), Ollama models, and database data.</div></div>
+    <div class="trow"><div class="tname">Kubernetes (prod)</div><div class="tdesc">Separate Deployments: main-api (3 replicas, HPA on CPU), pyjhora-service (2 replicas), celery-worker (auto-scale), langfuse, postgres (StatefulSet). GPU node pool (RTX 4090 or A100) for Ollama. PersistentVolumeClaims for all stateful data.</div></div>
+    <div class="trow"><div class="tname">GPU requirement</div><div class="tdesc">Minimum: 1× RTX 4090 (24GB VRAM) for Llama 3.3 70B in 4-bit quantisation (requires ~20GB). Preferred: 1× A100 80GB for full precision + LoRA training. Cloud fallback: Modal or RunPod for monthly fine-tune job.</div></div>
+  </div>
+
+  <h2>6-Sprint Build Order</h2>
+  <div class="card" style="padding:8px 14px">
+    <div class="sprint"><div class="sprint-dot" style="background:var(--red)"></div><div><div class="sprint-title">Sprint 1 — Weeks 1–4: The Living Chart</div><div class="sprint-desc">PyJHora microservice + full ChartDigest JSON (including Tajaka + Ruling planets + Shadbala). South Indian chart React component (tap-to-explore). Birth entry screen with reliability tier selection. LAGNA_VERIFY state + first 3 Socratic questions. Trust meter. ChartDigestFilter class. Error handling (PyJHora fallback). Privacy consent schema.<br><br><strong>Ship:</strong> Users enter birth data, see their chart, tap planets for AI narration, and source reliability multiplier is applied from the first session.</div></div></div>
+    <div class="sprint"><div class="sprint-dot" style="background:var(--amber)"></div><div><div class="sprint-title">Sprint 2 — Weeks 5–9: The Life River + Pattern Deck</div><div class="sprint-desc">D3.js timeline scrubber with dasha bands and event pins. All 12 pattern swipe cards with planetary mappings. Family constellation node map. Body silhouette tap for health gaps. Career dual-planet COMBOS mapping in real time. Observable profile versioning (profile_snapshots table). POST /profile/observable and POST /patterns/swipe endpoints.<br><br><strong>Ship:</strong> All 30 profile gaps captured through 5 innovative screens — zero form fields anywhere.</div></div></div>
+    <div class="sprint"><div class="sprint-dot" style="background:var(--amber)"></div><div><div class="sprint-title">Sprint 3 — Weeks 10–14: Socratic Dialogue + Rectification</div><div class="sprint-desc">LangGraph graph with Agents 0–3 + Lagna_Verify node. Full 40-question dynamic bank generated from ChartDigest. WebSocket streaming oracle session. KP sub-lord rectification engine (Agent 4) — binary search + event pinning. Family triangulation (POST /family/add-chart). Trust score confidence gates. Granular feedback form (4 failure modes).<br><br><strong>Ship:</strong> The AI declares first and earns its right to predict. Birth time rectification fully working. KP ruling planets filter active.</div></div></div>
+    <div class="sprint"><div class="sprint-dot" style="background:var(--purple)"></div><div><div class="sprint-title">Sprint 4 — Weeks 15–20: Research + First Predictions</div><div class="sprint-desc">RAG pipeline with classical texts ingested (shloka-boundary chunking). Agent 6 three-stream research (RAG + Tavily + famous charts). Agent 7 timing engine with all 6 layers (Gochara from Moon, Tajaka, Shadbala gate, Ashtakavarga bindu gate). Agent 8 with yoga hierarchy + D9 modification + three-part BV Raman format. Prediction cards with "why do you believe this?" tap.<br><br><strong>Ship:</strong> First real predictions with classical citations, timing windows, Tajaka sub-year precision, and full confidence score breakdown. World's first citation-backed, empirically weighted astrology prediction engine.</div></div></div>
+    <div class="sprint"><div class="sprint-dot" style="background:var(--teal)"></div><div><div class="sprint-title">Sprint 5 — Weeks 21–27: Nadi Engine + Family Triangulation</div><div class="sprint-desc">Chart embedding model (512-dim). Life profile embedding (256-dim). pgvector dual-vector search (both conditions required). Famous chart database seeded (1,000+). Nadi similar-chart display in prediction cards. Outcome tracking (POST /predictions/{id}/outcome). Agent 9 basic outcome harvesting + yoga weight update. Multi-chart session support in LangGraph state.<br><br><strong>Ship:</strong> "14 charts like yours showed this" evidence layer live. The Nadi intelligence is active. Agent 9 starts learning from outcomes.</div></div></div>
+    <div class="sprint"><div class="sprint-dot" style="background:var(--green)"></div><div><div class="sprint-title">Sprint 6 — Weeks 28–36: Self-Healing + LoRA Fine-Tuning</div><div class="sprint-desc">All 5 Celery self-healing loops deployed. Weekly yoga weight drift scan. Birth time drift self-correction. Monthly LoRA fine-tune pipeline (Unsloth + LoRA adapter). Socratic question hit-rate auto-optimiser. Quarterly ayanamsha A/B calibration. Cultural context weight modifiers (diaspora/regional adjustments). Implicit usage analytics (Gap 20). Muhurta + Prasna sub-modules added to Agent 8.<br><br><strong>Ship:</strong> The living oracle. System improves itself every month from its own prediction outcomes. No human intervention required to increase accuracy over time.</div></div></div>
+  </div>
+
+  <h2>The One Technical Decision That Matters Most</h2>
+  <div class="hl" style="border-left:4px solid var(--red);background:var(--red-lt)">
+    <p style="color:var(--red-dk);margin:0;font-size:13px;line-height:1.7"><strong>Use LangGraph, not LangChain chains.</strong> LangChain chains run linearly. They cannot model the conditional flow of a real astrology session — where Agent 4 (rectification) might loop 3 times before Agent 5 is unlocked, or where Agent 9 running 6 months later triggers Agent 4 to re-run. LangGraph is a directed graph with persistent state. Each node is an agent. Edges are conditional. The chart trust score is the state variable that gates every transition. This is the only architecture that correctly models "prediction is earned, not assumed."</p>
+  </div>
+
+  <div style="margin-top:20px;padding:16px;background:var(--bg2);border-radius:var(--rl);border:1px solid var(--bd)">
+    <div style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;font-family:monospace">Build start: first component to build</div>
+    <p>The <strong>ChartService microservice</strong> (PyJHora FastAPI wrapper returning ChartDigest JSON with all 15 computation types, Tajaka, Ruling planets, and Shadbala) is the first component to build. Everything else depends on its output contract. Once it returns clean ChartDigest JSON, all other components can be built in parallel — the frontend chart component, the LangGraph orchestrator, the RAG pipeline, the timeline scrubber, the pattern cards — because they all consume the same well-defined JSON schema.</p>
+    <p style="font-size:11px;color:var(--text3);margin-top:8px">Second component: the LangGraph session graph with all 9 agents and the 10-state machine. Third: the frontend chart canvas with tap handlers. Everything else follows.</p>
+  </div>
+</div><!-- end s8 -->
+
+
+</div><!-- end container -->
+
+<script>
+var dScore=34;
+function go(id){
+  document.querySelectorAll('.section').forEach(function(s){s.classList.remove('active')});
+  document.querySelectorAll('.nav-item').forEach(function(n){n.classList.remove('active')});
+  document.getElementById(id).classList.add('active');
+  var idx={'s1':0,'s2':1,'s3':2,'s4':3,'s5':4,'s6':5,'s7':6,'s8':7}[id];
+  document.querySelectorAll('.nav-item')[idx].classList.add('active');
+  window.scrollTo(0,0);
+}
+function dq(q,v){
+  document.querySelectorAll('[id^="q'+q+'"]').forEach(function(b){if(b.tagName==='BUTTON'){b.disabled=true}});
+  var score=0,resp='',ctx='';
+  if(q===0){
+    if(v===true){score=18;resp='Yes — my name begins with one of those syllables.';ctx='Moon nakshatra naming tradition confirmed. +18 pts — strong validation.';document.getElementById('q0y').classList.add('ok');}
+    else if(v===false){score=-5;resp='No — my name begins differently.';ctx='Possible Moon nakshatra mismatch — flagged for birth time investigation. −5 pts.';document.getElementById('q0n').classList.add('no');}
+    else{score=5;resp='I use a different name.';ctx='Traditional name unknown. +5 pts partial.';document.getElementById('q0u').classList.add('ok');}
+  }
+  else if(q===1){
+    if(v===true){score=20;resp='Yes — the description is accurate.';ctx='Scorpio Lagna + Mars indicators confirmed. +20 pts — excellent.';document.getElementById('q1y').classList.add('ok');}
+    else if(v===false){score=-8;resp='No — my appearance is quite different.';ctx='Lagna mismatch detected. Birth time investigation required. −8 pts.';document.getElementById('q1n').classList.add('no');}
+    else{score=10;resp='Partially — some features match.';ctx='Partial Lagna confirmation. +10 pts.';document.getElementById('q1p').classList.add('ok');}
+  }
+  else if(q===2){
+    if(v===true){score=18;resp='Yes — this describes my father.';ctx='9th house + Sun indicators for father confirmed. +18 pts.';document.getElementById('q2y').classList.add('ok');}
+    else if(v===false){score=-5;resp='No — my father was different.';ctx='Father indicators need review. −5 pts.';document.getElementById('q2n').classList.add('no');}
+    else{score=10;resp='Some of this is right.';ctx='Partial father confirmation. +10 pts.';document.getElementById('q2p').classList.add('ok');}
+  }
+  else if(q===3){
+    if(v===true){score=22;resp='Yes — very accurate.';ctx='7th lord + Venus + Darakaraka confirmed against real relationship. +22 pts.';document.getElementById('q3y').classList.add('ok');}
+    else if(v===false){score=-5;resp='No — different person.';ctx='Spouse indicators need review. −5 pts.';document.getElementById('q3n').classList.add('no');}
+    else if(v==='partial'){score=10;resp='Somewhat correct.';ctx='Partial spouse confirmation. +10 pts.';document.getElementById('q3p').classList.add('ok');}
+    else{score=8;resp='Not yet in a relationship.';ctx='Noted. +8 pts — consistent with chart timing for relationship ahead.';document.getElementById('q3u').classList.add('ok');}
+  }
+  dScore=Math.max(10,Math.min(98,dScore+score));
+  document.getElementById('demo-score').textContent=Math.round(dScore);
+  document.getElementById('demo-bar').style.width=Math.round(dScore)+'%';
+  if(q<3){
+    var w=document.getElementById('q'+(q+1)+'-wrap');
+    document.getElementById('q'+q+'-resp').textContent=resp;
+    document.getElementById('q'+(q+1)+'-ctx').textContent=ctx;
+    w.style.display='block';
+    setTimeout(function(){w.scrollIntoView({behavior:'smooth',block:'nearest'})},100);
+  } else {
+    document.getElementById('q3-resp').textContent=resp;
+    var msg=dScore>=80?'Chart highly validated. All prediction categories unlocked.':dScore>=60?'Good validation. Continue with past event anchoring for full unlock.':'Moderate trust. Birth time rectification recommended before major predictions.';
+    document.getElementById('result-msg').textContent='Session complete. Chart trust: '+Math.round(dScore)+'%. Source reliability multiplier: 0.55 (mother\'s memory). Actual confidence: '+Math.round(dScore*0.55)+'%. '+msg;
+    document.getElementById('result-wrap').style.display='block';
+    setTimeout(function(){document.getElementById('result-wrap').scrollIntoView({behavior:'smooth',block:'nearest'})},100);
+  }
+}
+</script>
+</body>
+</html>

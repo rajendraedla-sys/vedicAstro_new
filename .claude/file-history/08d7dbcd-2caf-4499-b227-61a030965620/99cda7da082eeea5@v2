@@ -1,0 +1,92 @@
+# JyotishAI Environment Configuration
+# Copy this file to .env and update the values
+
+# ============================================
+# Application Environment
+# ============================================
+JYOTISH_ENV=development  # development, testing, staging, production
+
+# ============================================
+# API Configuration
+# ============================================
+API_HOST=0.0.0.0
+API_PORT=8100
+API_DEBUG=false
+API_RELOAD=false
+
+# ============================================
+# Database Configuration (local PostgreSQL)
+# ============================================
+POSTGRES_PASSWORD=jyotishai_local_dev
+DATABASE_URL=postgresql://jyotishai:${POSTGRES_PASSWORD}@localhost:5432/jyotishai
+PGHOST=localhost
+PGPORT=5432
+PGUSER=jyotishai
+PGPASSWORD=jyotishai_local_dev
+PGDATABASE=jyotishai
+
+# ============================================
+# Redis Configuration (local)
+# ============================================
+REDIS_URL=redis://localhost:6379/0
+CACHE_ENABLED=true
+CACHE_TTL=3600
+CACHE_BACKEND=redis
+
+# ============================================
+# Vector Database - Qdrant (local)
+# ============================================
+QDRANT_HOST=localhost
+QDRANT_PORT=6333
+QDRANT_URL=http://localhost:6333
+
+# ============================================
+# LLM Configuration
+# ============================================
+# Provider: openai, anthropic, deepseek, local, or mock
+LLM_PROVIDER=mock
+
+# OpenAI Configuration
+OPENAI_API_KEY=sk-your-openai-key-here
+LLM_MODEL=gpt-4
+
+# Anthropic Configuration (alternative)
+ANTHROPIC_API_KEY=sk-ant-your-anthropic-key-here
+
+# DeepSeek Configuration
+DEEPSEEK_API_KEY=sk-your-deepseek-key-here
+
+# Local LLM (llama.cpp, Ollama, vLLM)
+LOCAL_LLM_BASE_URL=http://localhost:8080/v1
+LOCAL_LLM_MODEL=your-model-name
+
+# LLM Parameters
+LLM_TEMPERATURE=0.7
+LLM_MAX_TOKENS=2000
+
+# ============================================
+# Research/RAG Configuration
+# ============================================
+TAVILY_API_KEY=tvly-your-tavily-key-here
+
+# ============================================
+# Logging
+# ============================================
+LOG_LEVEL=INFO
+LOG_REQUESTS=true
+
+# ============================================
+# CORS Configuration
+# ============================================
+CORS_ORIGINS=http://localhost:5000,http://localhost:5050,http://localhost:3000
+
+# ============================================
+# Feature Flags
+# ============================================
+FEATURE_STREAMING=true
+FEATURE_WEB_SEARCH=false
+FEATURE_CHART_COMPARISON=true
+FEATURE_DASHA=true
+FEATURE_YOGA=true
+FEATURE_DIVISIONAL=true
+FEATURE_ASHTAKAVARGA=true

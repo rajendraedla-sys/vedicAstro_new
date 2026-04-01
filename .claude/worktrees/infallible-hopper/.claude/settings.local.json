@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m pytest:*)",
+      "Bash(pip show:*)",
+      "Bash(docker-compose:*)",
+      "Bash(docker logs:*)",
+      "Bash(docker exec:*)",
+      "Bash(curl:*)",
+      "Bash(docker ps:*)",
+      "Bash(timeout 120 bash -c 'while ! grep -q \"\"Container jyotishai-backend Started\"\" \"\"C:\\\\Users\\\\PRAVEE~1.PON\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\D--vedicastro\\\\tasks\\\\bd1d269.output\"\" 2>/dev/null; do sleep 5; echo \"\"Waiting for build...\"\"; done; echo \"\"Build complete!\"\"')",
+      "Bash(docker rm:*)",
+      "Bash(docker rmi:*)",
+      "Bash(python:*)",
+      "Bash(docker cp:*)",
+      "Bash(for:*)",
+      "Bash(do curl -s -X POST http://localhost:8100/nadi/session/event -H \"Content-Type: application/json\" -d \"{\"\"session_id\"\": \"\"nadi_95f09279be3b\"\", \"\"event_type\"\": \"\"career_change\"\", \"\"year\"\": $year, \"\"month\"\": 6}\")",
+      "Bash(done)",
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "Bash(findstr:*)",
+      "Bash(pip install:*)",
+      "Bash(dir:*)",
+      "Bash(find:*)",
+      "Bash(pip search:*)",
+      "Bash(docker compose build:*)",
+      "Bash(docker compose up:*)",
+      "Bash(npm run dev:*)",
+      "Bash(timeout:*)",
+      "Bash(npx playwright test:*)",
+      "Bash(find /d/vedicastro/.claude/worktrees/infallible-hopper -type f \\\\\\(-name *.pkl -o -name *.joblib -o -name *.h5 -o -name *.pt -o -name *.onnx -o -name model* \\\\\\))",
+      "Bash(wc -l /d/vedicastro/.claude/worktrees/infallible-hopper/backend/*.py /d/vedicastro/.claude/worktrees/infallible-hopper/frontend/src/**/*.jsx)",
+      "Bash(ls -lh /d/vedicastro/.claude/worktrees/infallible-hopper/backend/*.py)",
+      "Bash(wc -l /d/vedicastro/.claude/worktrees/infallible-hopper/backend/*.py)",
+      "Bash(wc -l /d/vedicastro/backend/deep_matrix/*.py /d/vedicastro/backend/*.py /d/vedicastro/agents/*.py /d/vedicastro/api/*.py /d/vedicastro/api/routes/*.py)",
+      "Bash(wc -l /d/vedicastro/backend/deep_matrix/*.py)",
+      "Bash(wc -l /d/vedicastro/backend/*.py)",
+      "Bash(wc -l /d/vedicastro/agents/*.py)",
+      "Bash(wc -l /d/vedicastro/api/routes/*.py)"
+    ]
+  }
+}

@@ -1,0 +1,327 @@
+import { useState } from 'react'
+import { useStore } from '../store'
+import { generateLifeReport, exportChartData, getDashaTable } from '../lib/api'
+import { Download, Loader2, FileText, Calendar, BarChart3, Star, Clock } from 'lucide-react'
+import ReactMarkdown from 'react-markdown'
+
+const MarkdownComponents = {
+  h1: ({children}) => <h1 className="text-lg font-bold text-on-surface mb-2">{children}</h1>,
+  h2: ({children}) => <h2 className="text-base font-semibold text-on-surface mb-2 mt-4 pb-1 border-b border-outline-variant/30">{children}</h2>,
+  h3: ({children}) => <h3 className="text-sm font-semibold text-primary mb-1 mt-3">{children}</h3>,
+  p: ({children}) => <p className="text-sm text-on-surface-variant leading-relaxed mb-2">{children}</p>,
+  ul: ({children}) => <ul className="list-disc list-inside text-sm text-on-surface-variant mb-2 space-y-1">{children}</ul>,
+  li: ({children}) => <li className="text-sm text-on-surface-variant">{children}</li>,
+  strong: ({children}) => <strong className="font-semibold text-on-surface">{children}</strong>,
+  em: ({children}) => <em className="italic text-primary">{children}</em>,
+  hr: () => <hr className="my-3 border-outline-variant/30" />,
+}
+
+export default function ReportsScreen() {
+  const { chartDigest, hasChart } = useStore()
+  const [activeTab, setActiveTab] = useState('life')
+  const [lifeReport, setLifeReport] = useState(null)
+  const [dashaTable, setDashaTable] = useState(null)
+  const [chartExport, setChartExport] = useState(null)
+  const [loading, setLoading] = useState('')
+  const [error, setError] = useState(null)
+
+  const dob = chartDigest?.dob || ''
+  const name = chartDigest?.name || 'Native'
+  const lagna = chartDigest?.lagna || chartDigest?.ascendant || ''
+
+  const handleGenerateLife = async () => {
+    if (!chartDigest) return
+    setLoading('life')
+    setError(null)
+    try {
+      const data = await generateLifeReport({
+        chart_data: chartDigest, dob, name
+      })
+      setLifeReport(data)
+      setActiveTab('life')
+    } catch (e) {
+      setError('Failed to generate 20-year report. Please try again.')
+    } finally {
+      setLoading('')
+    }
+  }
+
+  const handleFetchDasha = async () => {
+    if (!chartDigest) return
+    setLoading('dasha')
+    try {
+      const data = await getDashaTable({ chart_data: chartDigest, dob })
+      setDashaTable(data)
+      setActiveTab('dasha')
+    } catch (e) {
+      setError('Failed to fetch dasha table.')
+    } finally {
+      setLoading('')
+    }
+  }
+
+  const handleExportChart = async () => {
+    if (!chartDigest) return
+    setLoading('export')
+    try {
+      const data = await exportChartData({ chart_data: chartDigest, dob, name })
+      setChartExport(data)
+      // Auto-download
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = `chart_export_${lagna}_${dob}.json`
+      a.click()
+      URL.revokeObjectURL(url)
+    } catch (e) {
+      setError('Failed to export chart data.')
+    } finally {
+      setLoading('')
+    }
+  }
+
+  const downloadFile = (content, filename, type = 'text/markdown') => {
+    const blob = new Blob([content], { type })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = filename
+    a.click()
+    URL.revokeObjectURL(url)
+  }
+
+  if (!hasChart) {
+    return (
+      <div className="p-4 max-w-lg mx-auto">
+        <div className="text-center py-12">
+          <FileText size={40} className="mx-auto text-on-surface-variant/30 mb-3" />
+          <p className="text-on-surface-variant text-sm">No chart computed yet.</p>
+          <p className="text-on-surface-variant/50 text-xs mt-1">Go to Birth Entry to cast your chart first.</p>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="p-4 max-w-lg mx-auto">
+      {/* Header */}
+      <div className="mb-4">
+        <h1 className="text-lg font-bold text-on-surface">Reports & Downloads</h1>
+        <p className="text-xs text-on-surface-variant">{name} · {lagna} Lagna · DOB: {dob}</p>
+      </div>
+
+      {/* Action Buttons */}
+      <div className="grid grid-cols-1 gap-2 mb-4">
+        {/* 20-Year Life Report */}
+        <button
+          onClick={handleGenerateLife}
+          disabled={!!loading}
+          className={`p-3 rounded-xl border text-left transition-all ${
+            lifeReport
+              ? 'bg-green-50 border-green-300 hover:bg-green-100'
+              : 'bg-amber-50 border-amber-300 hover:bg-amber-100'
+          } disabled:opacity-50`}
+        >
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              {loading === 'life' ? (
+                <Loader2 size={16} className="animate-spin text-amber-600" />
+              ) : lifeReport ? (
+                <Star size={16} className="text-green-600" />
+              ) : (
+                <BarChart3 size={16} className="text-amber-600" />
+              )}
+              <div>
+                <span className="text-sm font-semibold text-on-surface block">
+                  {loading === 'life' ? 'Generating 20-Year Report...' :
+                   lifeReport ? '20-Year Life Report Ready' :
+                   'Generate 20-Year Life Report'}
+                </span>
+                <span className="text-[10px] text-on-surface-variant">
+                  Career · Children · Finance — period by period with star ratings
+                </span>
+              </div>
+            </div>
+            {lifeReport && (
+              <Download size={14} className="text-green-600" />
+            )}
+          </div>
+        </button>
+
+        {/* Dasha Table */}
+        <button
+          onClick={handleFetchDasha}
+          disabled={!!loading}
+          className={`p-3 rounded-xl border text-left transition-all ${
+            dashaTable
+              ? 'bg-violet-50 border-violet-300 hover:bg-violet-100'
+              : 'bg-violet-50/50 border-violet-200 hover:bg-violet-50'
+          } disabled:opacity-50`}
+        >
+          <div className="flex items-center gap-2">
+            {loading === 'dasha' ? (
+              <Loader2 size={16} className="animate-spin text-violet-600" />
+            ) : (
+              <Calendar size={16} className="text-violet-600" />
+            )}
+            <div>
+              <span className="text-sm font-semibold text-on-surface block">
+                {dashaTable ? 'Full Dasha Table Loaded' : 'Load Full Dasha Table'}
+              </span>
+              <span className="text-[10px] text-on-surface-variant">
+                All Mahadashas × Antardashas with calendar dates (120 years)
+              </span>
+            </div>
+          </div>
+        </button>
+
+        {/* Chart Export */}
+        <button
+          onClick={handleExportChart}
+          disabled={!!loading}
+          className="p-3 rounded-xl border bg-emerald-50/50 border-emerald-200 hover:bg-emerald-50 text-left transition-all disabled:opacity-50"
+        >
+          <div className="flex items-center gap-2">
+            {loading === 'export' ? (
+              <Loader2 size={16} className="animate-spin text-emerald-600" />
+            ) : (
+              <Download size={16} className="text-emerald-600" />
+            )}
+            <div>
+              <span className="text-sm font-semibold text-on-surface block">Export Chart Data (JSON)</span>
+              <span className="text-[10px] text-on-surface-variant">
+                Planets, divisionals, special lagnas, Jaimini, shadbala, ashtakavarga
+              </span>
+            </div>
+          </div>
+        </button>
+      </div>
+
+      {error && (
+        <p className="text-error text-xs mb-3 p-2 bg-error-container/20 rounded">{error}</p>
+      )}
+
+      {/* Tab Switcher */}
+      {(lifeReport || dashaTable) && (
+        <div className="flex gap-1 mb-3 bg-surface-container rounded-lg p-1">
+          {lifeReport && (
+            <button
+              onClick={() => setActiveTab('life')}
+              className={`flex-1 py-2 px-3 rounded-md text-xs font-medium transition-all ${
+                activeTab === 'life'
+                  ? 'bg-primary text-on-primary shadow-sm'
+                  : 'text-on-surface-variant hover:bg-surface-container-high'
+              }`}
+            >
+              20-Year Report
+            </button>
+          )}
+          {dashaTable && (
+            <button
+              onClick={() => setActiveTab('dasha')}
+              className={`flex-1 py-2 px-3 rounded-md text-xs font-medium transition-all ${
+                activeTab === 'dasha'
+                  ? 'bg-primary text-on-primary shadow-sm'
+                  : 'text-on-surface-variant hover:bg-surface-container-high'
+              }`}
+            >
+              Dasha Table
+            </button>
+          )}
+        </div>
+      )}
+
+      {/* Life Report Content */}
+      {activeTab === 'life' && lifeReport && (
+        <div className="bg-surface-container-low rounded-xl p-4 shadow-card">
+          {/* Download bar */}
+          <div className="flex gap-2 mb-3 p-2 bg-green-50 rounded-lg border border-green-200">
+            <button
+              onClick={() => downloadFile(lifeReport.report_text, `life_report_${lagna}_${dob}.md`)}
+              className="flex-1 flex items-center justify-center gap-1.5 py-2 bg-green-600 text-white text-xs rounded-lg font-medium hover:bg-green-700 transition-colors"
+            >
+              <Download size={12} />
+              Download Report (.md)
+            </button>
+            <button
+              onClick={() => downloadFile(JSON.stringify(lifeReport, null, 2), `life_report_${lagna}_${dob}.json`, 'application/json')}
+              className="flex-1 flex items-center justify-center gap-1.5 py-2 bg-green-100 text-green-800 text-xs rounded-lg font-medium hover:bg-green-200 transition-colors"
+            >
+              <Download size={12} />
+              Download Full (.json)
+            </button>
+          </div>
+
+          {/* Report content */}
+          <div className="prose prose-sm max-w-none">
+            <ReactMarkdown components={MarkdownComponents}>
+              {lifeReport.report_text}
+            </ReactMarkdown>
+          </div>
+        </div>
+      )}
+
+      {/* Dasha Table Content */}
+      {activeTab === 'dasha' && dashaTable && (
+        <div className="bg-surface-container-low rounded-xl p-4 shadow-card">
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-sm font-bold text-on-surface">
+              Lifetime Dasha Table · {dashaTable.lagna} Lagna
+            </span>
+            <button
+              onClick={() => downloadFile(JSON.stringify(dashaTable, null, 2), `dasha_table_${lagna}_${dob}.json`, 'application/json')}
+              className="px-2 py-1 bg-violet-100 text-violet-800 text-[10px] rounded hover:bg-violet-200 flex items-center gap-1"
+            >
+              <Download size={10} />Download JSON
+            </button>
+          </div>
+          <p className="text-[10px] text-on-surface-variant mb-3">
+            Birth: {dashaTable.birth_date} · Age: {dashaTable.current_age} · Yogakarakas: {(dashaTable.yogakarakas || []).join(', ') || 'None'}
+          </p>
+
+          <div className="space-y-2 max-h-[500px] overflow-y-auto">
+            {(dashaTable.mahadashas || []).map((md, i) => (
+              <details key={i} open={md.is_current} className={`rounded-lg border ${
+                md.is_current ? 'bg-violet-50 border-violet-300' : 'bg-white border-outline-variant/20'
+              }`}>
+                <summary className="p-2 cursor-pointer flex items-center justify-between">
+                  <span className="text-xs font-bold text-on-surface flex items-center gap-1.5">
+                    {md.lord} Mahadasha ({md.years}y)
+                    {md.is_yogakaraka && <span className="px-1 bg-violet-600 text-white text-[7px] rounded">YK</span>}
+                    {md.is_current && <span className="px-1 bg-green-600 text-white text-[7px] rounded">NOW</span>}
+                  </span>
+                  <span className="text-[10px] text-on-surface-variant">
+                    {md.start_date?.slice(0,7)} → {md.end_date?.slice(0,7)}
+                  </span>
+                </summary>
+                {md.antardashas && (
+                  <div className="px-2 pb-2 grid grid-cols-3 gap-1">
+                    {md.antardashas.map((ad, j) => (
+                      <div key={j} className={`px-1.5 py-1 rounded text-[9px] ${
+                        ad.is_current ? 'bg-green-200 text-green-900 font-bold ring-1 ring-green-400' : 'bg-surface-container text-on-surface-variant'
+                      }`}>
+                        <div className="font-medium">{ad.lord}</div>
+                        <div>{ad.months}m · {ad.start_date?.slice(2,7)}-{ad.end_date?.slice(2,7)}</div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </details>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Empty state */}
+      {!lifeReport && !dashaTable && (
+        <div className="text-center py-8">
+          <Clock size={32} className="mx-auto text-on-surface-variant/20 mb-2" />
+          <p className="text-xs text-on-surface-variant">
+            Generate a report or load the dasha table to see results here.
+          </p>
+        </div>
+      )}
+    </div>
+  )
+}

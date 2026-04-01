@@ -1,0 +1,324 @@
+{
+  "description": "Real chart test fixtures with documented life events for retrospective validation testing",
+  "charts": [
+    {
+      "id": "chart_001",
+      "name": "Test Case 1 - Early Marriage",
+      "dob": "1985-03-15",
+      "tob": "06:30:00",
+      "pob": "Mumbai, India",
+      "gender": "male",
+      "lagna": "Aquarius",
+      "moon_nakshatra": "Uttara Bhadrapada",
+      "planets": {
+        "Sun": {"sign": "Pisces", "house": 2, "degree": 1.5, "nakshatra": "Uttara Bhadrapada"},
+        "Moon": {"sign": "Pisces", "house": 2, "degree": 15.0, "nakshatra": "Uttara Bhadrapada"},
+        "Mars": {"sign": "Aries", "house": 3, "degree": 12.0, "nakshatra": "Ashwini"},
+        "Mercury": {"sign": "Pisces", "house": 2, "degree": 25.0, "nakshatra": "Revati"},
+        "Jupiter": {"sign": "Capricorn", "house": 12, "degree": 8.0, "nakshatra": "Uttara Ashadha"},
+        "Venus": {"sign": "Aquarius", "house": 1, "degree": 18.0, "nakshatra": "Shatabhisha"},
+        "Saturn": {"sign": "Scorpio", "house": 10, "degree": 22.0, "nakshatra": "Jyeshtha"},
+        "Rahu": {"sign": "Aries", "house": 3, "degree": 5.0, "nakshatra": "Ashwini"},
+        "Ketu": {"sign": "Libra", "house": 9, "degree": 5.0, "nakshatra": "Chitra"}
+      },
+      "documented_events": [
+        {
+          "category": "education",
+          "age": 21,
+          "year": 2006,
+          "description": "Completed engineering degree",
+          "expected_dasha": "Saturn",
+          "event_date": "2006-06-15"
+        },
+        {
+          "category": "career_start",
+          "age": 22,
+          "year": 2007,
+          "description": "First job as software engineer",
+          "expected_dasha": "Saturn",
+          "event_date": "2007-01-10"
+        },
+        {
+          "category": "marriage",
+          "age": 26,
+          "year": 2011,
+          "description": "Marriage",
+          "expected_dasha": "Saturn-Mercury or Saturn-Ketu",
+          "event_date": "2011-11-25"
+        },
+        {
+          "category": "child_birth",
+          "age": 29,
+          "year": 2014,
+          "description": "First child born",
+          "expected_dasha": "Mercury",
+          "event_date": "2014-08-12"
+        }
+      ],
+      "dasha_sequence": [
+        {"lord": "Jupiter", "start_year": 1985, "end_year": 1992},
+        {"lord": "Saturn", "start_year": 1992, "end_year": 2011},
+        {"lord": "Mercury", "start_year": 2011, "end_year": 2028}
+      ]
+    },
+    {
+      "id": "chart_002",
+      "name": "Test Case 2 - Delayed Marriage",
+      "dob": "1982-08-22",
+      "tob": "14:15:00",
+      "pob": "Chennai, India",
+      "gender": "female",
+      "lagna": "Scorpio",
+      "moon_nakshatra": "Rohini",
+      "planets": {
+        "Sun": {"sign": "Leo", "house": 10, "degree": 5.5, "nakshatra": "Magha"},
+        "Moon": {"sign": "Taurus", "house": 7, "degree": 18.0, "nakshatra": "Rohini"},
+        "Mars": {"sign": "Libra", "house": 12, "degree": 8.0, "nakshatra": "Swati"},
+        "Mercury": {"sign": "Leo", "house": 10, "degree": 22.0, "nakshatra": "Purva Phalguni"},
+        "Jupiter": {"sign": "Libra", "house": 12, "degree": 15.0, "nakshatra": "Swati"},
+        "Venus": {"sign": "Cancer", "house": 9, "degree": 10.0, "nakshatra": "Pushya"},
+        "Saturn": {"sign": "Virgo", "house": 11, "degree": 28.0, "nakshatra": "Chitra"},
+        "Rahu": {"sign": "Cancer", "house": 9, "degree": 20.0, "nakshatra": "Ashlesha"},
+        "Ketu": {"sign": "Capricorn", "house": 3, "degree": 20.0, "nakshatra": "Shravana"}
+      },
+      "documented_events": [
+        {
+          "category": "education",
+          "age": 22,
+          "year": 2004,
+          "description": "MBA completed",
+          "expected_dasha": "Moon-Rahu",
+          "event_date": "2004-05-20"
+        },
+        {
+          "category": "career_start",
+          "age": 23,
+          "year": 2005,
+          "description": "Started working in banking",
+          "expected_dasha": "Moon-Jupiter",
+          "event_date": "2005-03-01"
+        },
+        {
+          "category": "marriage",
+          "age": 35,
+          "year": 2017,
+          "description": "Married after long delay",
+          "expected_dasha": "Mars-Saturn or Mars-Mercury",
+          "event_date": "2017-12-10"
+        },
+        {
+          "category": "career_change",
+          "age": 38,
+          "year": 2020,
+          "description": "Promotion to senior manager",
+          "expected_dasha": "Rahu",
+          "event_date": "2020-07-01"
+        }
+      ],
+      "dasha_sequence": [
+        {"lord": "Moon", "start_year": 1982, "end_year": 1992},
+        {"lord": "Mars", "start_year": 1992, "end_year": 1999},
+        {"lord": "Rahu", "start_year": 1999, "end_year": 2017},
+        {"lord": "Jupiter", "start_year": 2017, "end_year": 2033}
+      ]
+    },
+    {
+      "id": "chart_003",
+      "name": "Test Case 3 - Health Focus",
+      "dob": "1975-12-01",
+      "tob": "08:45:00",
+      "pob": "Delhi, India",
+      "gender": "male",
+      "lagna": "Sagittarius",
+      "moon_nakshatra": "Mrigashira",
+      "planets": {
+        "Sun": {"sign": "Scorpio", "house": 12, "degree": 15.0, "nakshatra": "Anuradha"},
+        "Moon": {"sign": "Gemini", "house": 7, "degree": 8.0, "nakshatra": "Mrigashira"},
+        "Mars": {"sign": "Gemini", "house": 7, "degree": 22.0, "nakshatra": "Punarvasu"},
+        "Mercury": {"sign": "Sagittarius", "house": 1, "degree": 5.0, "nakshatra": "Mula"},
+        "Jupiter": {"sign": "Pisces", "house": 4, "degree": 18.0, "nakshatra": "Revati"},
+        "Venus": {"sign": "Scorpio", "house": 12, "degree": 28.0, "nakshatra": "Jyeshtha"},
+        "Saturn": {"sign": "Cancer", "house": 8, "degree": 12.0, "nakshatra": "Pushya"},
+        "Rahu": {"sign": "Scorpio", "house": 12, "degree": 8.0, "nakshatra": "Anuradha"},
+        "Ketu": {"sign": "Taurus", "house": 6, "degree": 8.0, "nakshatra": "Krittika"}
+      },
+      "documented_events": [
+        {
+          "category": "education",
+          "age": 24,
+          "year": 1999,
+          "description": "Medical degree completed",
+          "expected_dasha": "Rahu",
+          "event_date": "1999-07-01"
+        },
+        {
+          "category": "marriage",
+          "age": 28,
+          "year": 2003,
+          "description": "Marriage",
+          "expected_dasha": "Jupiter",
+          "event_date": "2003-11-20"
+        },
+        {
+          "category": "health_issue",
+          "age": 42,
+          "year": 2017,
+          "description": "Surgery - Saturn-Mars period",
+          "expected_dasha": "Saturn-Mars",
+          "event_date": "2017-03-15"
+        },
+        {
+          "category": "career_change",
+          "age": 45,
+          "year": 2020,
+          "description": "Started own clinic",
+          "expected_dasha": "Saturn-Venus",
+          "event_date": "2020-06-01"
+        }
+      ],
+      "dasha_sequence": [
+        {"lord": "Mars", "start_year": 1975, "end_year": 1982},
+        {"lord": "Rahu", "start_year": 1982, "end_year": 2000},
+        {"lord": "Jupiter", "start_year": 2000, "end_year": 2016},
+        {"lord": "Saturn", "start_year": 2016, "end_year": 2035}
+      ]
+    },
+    {
+      "id": "chart_004",
+      "name": "Test Case 4 - Business Success",
+      "dob": "1978-04-10",
+      "tob": "10:30:00",
+      "pob": "Bangalore, India",
+      "gender": "male",
+      "lagna": "Cancer",
+      "moon_nakshatra": "Chitra",
+      "planets": {
+        "Sun": {"sign": "Aries", "house": 10, "degree": 26.0, "nakshatra": "Bharani"},
+        "Moon": {"sign": "Virgo", "house": 3, "degree": 20.0, "nakshatra": "Chitra"},
+        "Mars": {"sign": "Cancer", "house": 1, "degree": 5.0, "nakshatra": "Pushya"},
+        "Mercury": {"sign": "Aries", "house": 10, "degree": 12.0, "nakshatra": "Ashwini"},
+        "Jupiter": {"sign": "Gemini", "house": 12, "degree": 22.0, "nakshatra": "Punarvasu"},
+        "Venus": {"sign": "Pisces", "house": 9, "degree": 8.0, "nakshatra": "Uttara Bhadrapada"},
+        "Saturn": {"sign": "Leo", "house": 2, "degree": 15.0, "nakshatra": "Magha"},
+        "Rahu": {"sign": "Virgo", "house": 3, "degree": 10.0, "nakshatra": "Uttara Phalguni"},
+        "Ketu": {"sign": "Pisces", "house": 9, "degree": 10.0, "nakshatra": "Uttara Bhadrapada"}
+      },
+      "documented_events": [
+        {
+          "category": "education",
+          "age": 22,
+          "year": 2000,
+          "description": "Engineering completed",
+          "expected_dasha": "Mars",
+          "event_date": "2000-05-15"
+        },
+        {
+          "category": "career_start",
+          "age": 23,
+          "year": 2001,
+          "description": "First job in IT",
+          "expected_dasha": "Rahu",
+          "event_date": "2001-02-01"
+        },
+        {
+          "category": "marriage",
+          "age": 30,
+          "year": 2008,
+          "description": "Marriage",
+          "expected_dasha": "Rahu-Venus",
+          "event_date": "2008-12-05"
+        },
+        {
+          "category": "wealth_gain",
+          "age": 35,
+          "year": 2013,
+          "description": "Started successful business",
+          "expected_dasha": "Jupiter",
+          "event_date": "2013-09-01"
+        },
+        {
+          "category": "property",
+          "age": 40,
+          "year": 2018,
+          "description": "Bought large property",
+          "expected_dasha": "Jupiter-Venus",
+          "event_date": "2018-04-20"
+        }
+      ],
+      "dasha_sequence": [
+        {"lord": "Mars", "start_year": 1978, "end_year": 1985},
+        {"lord": "Rahu", "start_year": 1985, "end_year": 2003},
+        {"lord": "Jupiter", "start_year": 2003, "end_year": 2019},
+        {"lord": "Saturn", "start_year": 2019, "end_year": 2038}
+      ]
+    },
+    {
+      "id": "chart_005",
+      "name": "Test Case 5 - Foreign Settlement",
+      "dob": "1988-09-18",
+      "tob": "16:00:00",
+      "pob": "Hyderabad, India",
+      "gender": "female",
+      "lagna": "Capricorn",
+      "moon_nakshatra": "Swati",
+      "planets": {
+        "Sun": {"sign": "Virgo", "house": 9, "degree": 2.0, "nakshatra": "Uttara Phalguni"},
+        "Moon": {"sign": "Libra", "house": 10, "degree": 8.0, "nakshatra": "Swati"},
+        "Mars": {"sign": "Aries", "house": 4, "degree": 18.0, "nakshatra": "Bharani"},
+        "Mercury": {"sign": "Virgo", "house": 9, "degree": 18.0, "nakshatra": "Hasta"},
+        "Jupiter": {"sign": "Taurus", "house": 5, "degree": 5.0, "nakshatra": "Krittika"},
+        "Venus": {"sign": "Leo", "house": 8, "degree": 25.0, "nakshatra": "Purva Phalguni"},
+        "Saturn": {"sign": "Sagittarius", "house": 12, "degree": 5.0, "nakshatra": "Mula"},
+        "Rahu": {"sign": "Aquarius", "house": 2, "degree": 25.0, "nakshatra": "Purva Bhadrapada"},
+        "Ketu": {"sign": "Leo", "house": 8, "degree": 25.0, "nakshatra": "Purva Phalguni"}
+      },
+      "documented_events": [
+        {
+          "category": "education",
+          "age": 22,
+          "year": 2010,
+          "description": "Masters in USA",
+          "expected_dasha": "Rahu",
+          "event_date": "2010-08-20"
+        },
+        {
+          "category": "travel",
+          "age": 22,
+          "year": 2010,
+          "description": "Moved to USA for studies",
+          "expected_dasha": "Rahu",
+          "event_date": "2010-08-15"
+        },
+        {
+          "category": "career_start",
+          "age": 24,
+          "year": 2012,
+          "description": "First job in USA",
+          "expected_dasha": "Rahu-Saturn",
+          "event_date": "2012-06-01"
+        },
+        {
+          "category": "marriage",
+          "age": 28,
+          "year": 2016,
+          "description": "Marriage in USA",
+          "expected_dasha": "Jupiter",
+          "event_date": "2016-10-15"
+        },
+        {
+          "category": "property",
+          "age": 32,
+          "year": 2020,
+          "description": "Bought house in USA",
+          "expected_dasha": "Jupiter-Venus",
+          "event_date": "2020-03-01"
+        }
+      ],
+      "dasha_sequence": [
+        {"lord": "Rahu", "start_year": 1988, "end_year": 2006},
+        {"lord": "Jupiter", "start_year": 2006, "end_year": 2022},
+        {"lord": "Saturn", "start_year": 2022, "end_year": 2041}
+      ]
+    }
+  ]
+}

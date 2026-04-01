@@ -1,0 +1,634 @@
+{
+  "rules": [
+    {
+      "rule_id": "marriage_001",
+      "name": "Venus in Own Sign in 7th",
+      "source": "BPHS",
+      "event_type": "marriage",
+      "conditions": [
+        {
+          "feature": "Venus_house",
+          "operator": "==",
+          "value": 7
+        },
+        {
+          "feature": "Venus_is_own",
+          "operator": "==",
+          "value": 1
+        }
+      ],
+      "outcome": "positive",
+      "outcome_score": 0.9,
+      "classical_confidence": 0.95,
+      "description": "Venus in own sign (Taurus/Libra) in 7th house gives excellent marriage",
+      "sanskrit_reference": "Shukra svasthe saptame kalatra sukham"
+    },
+    {
+      "rule_id": "marriage_002",
+      "name": "Venus Exalted",
+      "source": "BPHS",
+      "event_type": "marriage",
+      "conditions": [
+        {
+          "feature": "Venus_is_exalted",
+          "operator": "==",
+          "value": 1
+        }
+      ],
+      "outcome": "positive",
+      "outcome_score": 0.85,
+      "classical_confidence": 0.9,
+      "description": "Exalted Venus (in Pisces) gives beautiful, devoted spouse",
+      "sanskrit_reference": null
+    },
+    {
+      "rule_id": "marriage_003",
+      "name": "7th Lord in Kendra",
+      "source": "BV Raman",
+      "event_type": "marriage",
+      "conditions": [
+        {
+          "feature": "house_7_lord_in_kendra",
+          "operator": "==",
+          "value": 1
+        }
+      ],
+      "outcome": "positive",
+      "outcome_score": 0.8,
+      "classical_confidence": 0.85,
+      "description": "7th lord in kendra (1,4,7,10) gives stable marriage",
+      "sanskrit_reference": null
+    },
+    {
+      "rule_id": "marriage_004",
+      "name": "Venus-Jupiter Conjunction",
+      "source": "BPHS",
+      "event_type": "marriage",
+      "conditions": [
+        {
+          "feature": "conjunction_Jupiter_Venus_exists",
+          "operator": "==",
+          "value": 1
+        }
+      ],
+      "outcome": "positive",
+      "outcome_score": 0.85,
+      "classical_confidence": 0.9,
+      "description": "Jupiter-Venus conjunction gives dharmic, happy marriage",
+      "sanskrit_reference": null
+    },
+    {
+      "rule_id": "marriage_005",
+      "name": "Venus Combust",
+      "source": "BPHS",
+      "event_type": "marriage",
+      "conditions": [
+        {
+          "feature": "Venus_is_combust",
+          "operator": "==",
+          "value": 1
+        }
+      ],
+      "outcome": "negative",
+      "outcome_score": 0.3,
+      "classical_confidence": 0.8,
+      "description": "Combust Venus creates relationship difficulties",
+      "sanskrit_reference": null
+    },
+    {
+      "rule_id": "marriage_006",
+      "name": "7th Lord Debilitated",
+      "source": "BPHS",
+      "event_type": "marriage",
+      "conditions": [
+        {
+          "feature": "house_7_lord_dignity",
+          "operator": "<=",
+          "value": 0.2
+        }
+      ],
+      "outcome": "negative",
+      "outcome_score": 0.25,
+      "classical_confidence": 0.85,
+      "description": "Debilitated 7th lord indicates marriage problems",
+      "sanskrit_reference": null
+    },
+    {
+      "rule_id": "marriage_007",
+      "name": "Saturn in 7th",
+      "source": "BV Raman",
+      "event_type": "marriage",
+      "conditions": [
+        {
+          "feature": "Saturn_house",
+          "operator": "==",
+          "value": 7
+        }
+      ],
+      "outcome": "mixed",
+      "outcome_score": 0.4,
+      "classical_confidence": 0.75,
+      "description": "Saturn in 7th delays marriage, older or serious spouse",
+      "sanskrit_reference": null
+    },
+    {
+      "rule_id": "marriage_008",
+      "name": "Rahu in 7th",
+      "source": "PVR",
+      "event_type": "marriage",
+      "conditions": [
+        {
+          "feature": "Rahu_house",
+          "operator": "==",
+          "value": 7
+        }
+      ],
+      "outcome": "mixed",
+      "outcome_score": 0.45,
+      "classical_confidence": 0.7,
+      "description": "Rahu in 7th - unconventional marriage, foreign spouse possible",
+      "sanskrit_reference": null
+    },
+    {
+      "rule_id": "marriage_009",
+      "name": "Jupiter Aspects 7th",
+      "source": "BPHS",
+      "event_type": "marriage",
+      "conditions": [
+        {
+          "feature": "aspect_Jupiter_to_house_7",
+          "operator": ">=",
+          "value": 0.5
+        }
+      ],
+      "outcome": "positive",
+      "outcome_score": 0.8,
+      "classical_confidence": 0.9,
+      "description": "Jupiter's aspect on 7th protects and blesses marriage",
+      "sanskrit_reference": null
+    },
+    {
+      "rule_id": "marriage_010",
+      "name": "Mars in 7th (Kuja Dosha)",
+      "source": "Classical",
+      "event_type": "marriage",
+      "conditions": [
+        {
+          "feature": "Mars_house",
+          "operator": "==",
+          "value": 7
+        }
+      ],
+      "outcome": "negative",
+      "outcome_score": 0.35,
+      "classical_confidence": 0.7,
+      "description": "Mars in 7th creates Kuja Dosha - conflicts in marriage",
+      "sanskrit_reference": null
+    },
+    {
+      "rule_id": "career_001",
+      "name": "10th Lord Exalted",
+      "source": "BPHS",
+      "event_type": "career",
+      "conditions": [
+        {
+          "feature": "house_10_lord_dignity",
+          "operator": ">=",
+          "value": 0.9
+        }
+      ],
+      "outcome": "positive",
+      "outcome_score": 0.9,
+      "classical_confidence": 0.95,
+      "description": "Exalted 10th lord gives exceptional career success and fame",
+      "sanskrit_reference": null
+    },
+    {
+      "rule_id": "career_002",
+      "name": "Sun in 10th",
+      "source": "BV Raman",
+      "event_type": "career",
+      "conditions": [
+        {
+          "feature": "Sun_house",
+          "operator": "==",
+          "value": 10
+        }
+      ],
+      "outcome": "positive",
+      "outcome_score": 0.85,
+      "classical_confidence": 0.9,
+      "description": "Sun in 10th gives government position, authority, leadership",
+      "sanskrit_reference": null
+    },
+    {
+      "rule_id": "career_003",
+      "name": "Saturn in 10th Own Sign",
+      "source": "BPHS",
+      "event_type": "career",
+      "conditions": [
+        {
+          "feature": "Saturn_house",
+          "operator": "==",
+          "value": 10
+        },
+        {
+          "feature": "Saturn_is_own",
+          "operator": "==",
+          "value": 1
+        }
+      ],
+      "outcome": "positive",
+      "outcome_score": 0.85,
+      "classical_confidence": 0.9,
+      "description": "Saturn in own sign in 10th - steady rise, long career",
+      "sanskrit_reference": null
+    },
+    {
+      "rule_id": "career_004",
+      "name": "Mercury-Jupiter Conjunction",
+      "source": "PVR",
+      "event_type": "career",
+      "conditions": [
+        {
+          "feature": "conjunction_Mercury_Jupiter_exists",
+          "operator": "==",
+          "value": 1
+        }
+      ],
+      "outcome": "positive",
+      "outcome_score": 0.8,
+      "classical_confidence": 0.85,
+      "description": "Mercury-Jupiter gives success in teaching, writing, consulting",
+      "sanskrit_reference": null
+    },
+    {
+      "rule_id": "career_005",
+      "name": "10th Lord in 6th/8th/12th",
+      "source": "BV Raman",
+      "event_type": "career",
+      "conditions": [
+        {
+          "feature": "house_10_lord_in_dusthana",
+          "operator": "==",
+          "value": 1
+        }
+      ],
+      "outcome": "negative",
+      "outcome_score": 0.3,
+      "classical_confidence": 0.8,
+      "description": "10th lord in dusthana causes career obstacles",
+      "sanskrit_reference": null
+    },
+    {
+      "rule_id": "career_006",
+      "name": "Ruchaka Yoga",
+      "source": "BPHS",
+      "event_type": "career",
+      "conditions": [
+        {
+          "feature": "yoga_ruchaka",
+          "operator": "==",
+          "value": 1
+        }
+      ],
+      "outcome": "positive",
+      "outcome_score": 0.85,
+      "classical_confidence": 0.9,
+      "description": "Ruchaka Yoga (Mars in kendra in own/exalted) - military, police, sports success",
+      "sanskrit_reference": null
+    },
+    {
+      "rule_id": "career_007",
+      "name": "Bhadra Yoga",
+      "source": "BPHS",
+      "event_type": "career",
+      "conditions": [
+        {
+          "feature": "yoga_bhadra",
+          "operator": "==",
+          "value": 1
+        }
+      ],
+      "outcome": "positive",
+      "outcome_score": 0.85,
+      "classical_confidence": 0.9,
+      "description": "Bhadra Yoga (Mercury in kendra in own/exalted) - business, commerce success",
+      "sanskrit_reference": null
+    },
+    {
+      "rule_id": "career_008",
+      "name": "10th Lord Retrograde",
+      "source": "PVR",
+      "event_type": "career",
+      "conditions": [
+        {
+          "feature": "house_10_lord_retrograde",
+          "operator": "==",
+          "value": 1
+        }
+      ],
+      "outcome": "mixed",
+      "outcome_score": 0.5,
+      "classical_confidence": 0.7,
+      "description": "Retrograde 10th lord - unconventional career path, may change fields",
+      "sanskrit_reference": null
+    },
+    {
+      "rule_id": "wealth_001",
+      "name": "Jupiter in 2nd or 11th",
+      "source": "BPHS",
+      "event_type": "wealth",
+      "conditions": [
+        {
+          "feature": "Jupiter_house",
+          "operator": "in",
+          "value": [
+            2,
+            11
+          ]
+        }
+      ],
+      "outcome": "positive",
+      "outcome_score": 0.85,
+      "classical_confidence": 0.9,
+      "description": "Jupiter in 2nd/11th brings wealth through righteous means",
+      "sanskrit_reference": null
+    },
+    {
+      "rule_id": "wealth_002",
+      "name": "Dhana Yoga - 2nd and 11th Lords Exchange",
+      "source": "BPHS",
+      "event_type": "wealth",
+      "conditions": [
+        {
+          "feature": "yoga_dhana",
+          "operator": "==",
+          "value": 1
+        }
+      ],
+      "outcome": "positive",
+      "outcome_score": 0.9,
+      "classical_confidence": 0.95,
+      "description": "Dhana Yoga gives substantial wealth accumulation",
+      "sanskrit_reference": null
+    },
+    {
+      "rule_id": "wealth_003",
+      "name": "Lakshmi Yoga",
+      "source": "BPHS",
+      "event_type": "wealth",
+      "conditions": [
+        {
+          "feature": "yoga_lakshmi",
+          "operator": "==",
+          "value": 1
+        }
+      ],
+      "outcome": "positive",
+      "outcome_score": 0.95,
+      "classical_confidence": 0.95,
+      "description": "Lakshmi Yoga - great fortune, royal comforts",
+      "sanskrit_reference": null
+    },
+    {
+      "rule_id": "wealth_004",
+      "name": "2nd Lord in 11th",
+      "source": "BV Raman",
+      "event_type": "wealth",
+      "conditions": [
+        {
+          "feature": "house_2_lord_house",
+          "operator": "==",
+          "value": 11
+        }
+      ],
+      "outcome": "positive",
+      "outcome_score": 0.8,
+      "classical_confidence": 0.85,
+      "description": "2nd lord in 11th - wealth through gains, elder siblings, friends",
+      "sanskrit_reference": null
+    },
+    {
+      "rule_id": "wealth_005",
+      "name": "Saturn in 11th",
+      "source": "BV Raman",
+      "event_type": "wealth",
+      "conditions": [
+        {
+          "feature": "Saturn_house",
+          "operator": "==",
+          "value": 11
+        }
+      ],
+      "outcome": "positive",
+      "outcome_score": 0.75,
+      "classical_confidence": 0.8,
+      "description": "Saturn in 11th - steady gains, wealth through hard work",
+      "sanskrit_reference": null
+    },
+    {
+      "rule_id": "wealth_006",
+      "name": "Daridra Yoga",
+      "source": "BPHS",
+      "event_type": "wealth",
+      "conditions": [
+        {
+          "feature": "yoga_daridra",
+          "operator": "==",
+          "value": 1
+        }
+      ],
+      "outcome": "negative",
+      "outcome_score": 0.15,
+      "classical_confidence": 0.85,
+      "description": "Daridra Yoga - poverty, financial struggles",
+      "sanskrit_reference": null
+    },
+    {
+      "rule_id": "health_001",
+      "name": "Lagna Lord Strong",
+      "source": "BPHS",
+      "event_type": "health",
+      "conditions": [
+        {
+          "feature": "house_1_lord_strength",
+          "operator": ">=",
+          "value": 0.7
+        }
+      ],
+      "outcome": "positive",
+      "outcome_score": 0.85,
+      "classical_confidence": 0.9,
+      "description": "Strong Lagna lord gives good health and vitality",
+      "sanskrit_reference": null
+    },
+    {
+      "rule_id": "health_002",
+      "name": "Sun Strong",
+      "source": "BPHS",
+      "event_type": "health",
+      "conditions": [
+        {
+          "feature": "Sun_total_bala",
+          "operator": ">=",
+          "value": 0.7
+        }
+      ],
+      "outcome": "positive",
+      "outcome_score": 0.8,
+      "classical_confidence": 0.85,
+      "description": "Strong Sun gives good constitution and vitality",
+      "sanskrit_reference": null
+    },
+    {
+      "rule_id": "health_003",
+      "name": "6th Lord in 6th",
+      "source": "BV Raman",
+      "event_type": "health",
+      "conditions": [
+        {
+          "feature": "house_6_lord_house",
+          "operator": "==",
+          "value": 6
+        }
+      ],
+      "outcome": "positive",
+      "outcome_score": 0.75,
+      "classical_confidence": 0.8,
+      "description": "6th lord in 6th (Viparita Raja) - overcomes diseases",
+      "sanskrit_reference": null
+    },
+    {
+      "rule_id": "health_004",
+      "name": "Malefics in 6th/8th",
+      "source": "BPHS",
+      "event_type": "health",
+      "conditions": [
+        {
+          "feature": "house_6_malefic_count",
+          "operator": ">=",
+          "value": 2
+        }
+      ],
+      "outcome": "negative",
+      "outcome_score": 0.35,
+      "classical_confidence": 0.75,
+      "description": "Multiple malefics in 6th indicate health issues",
+      "sanskrit_reference": null
+    },
+    {
+      "rule_id": "health_005",
+      "name": "Moon Afflicted",
+      "source": "BPHS",
+      "event_type": "health",
+      "conditions": [
+        {
+          "feature": "Moon_is_combust",
+          "operator": "==",
+          "value": 1
+        }
+      ],
+      "outcome": "negative",
+      "outcome_score": 0.4,
+      "classical_confidence": 0.7,
+      "description": "Afflicted Moon causes mental/emotional health issues",
+      "sanskrit_reference": null
+    },
+    {
+      "rule_id": "spiritual_001",
+      "name": "Jupiter in 9th",
+      "source": "BPHS",
+      "event_type": "spiritual",
+      "conditions": [
+        {
+          "feature": "Jupiter_house",
+          "operator": "==",
+          "value": 9
+        }
+      ],
+      "outcome": "positive",
+      "outcome_score": 0.9,
+      "classical_confidence": 0.95,
+      "description": "Jupiter in 9th - deeply religious, wise, blessed by guru",
+      "sanskrit_reference": null
+    },
+    {
+      "rule_id": "spiritual_002",
+      "name": "Ketu in 12th",
+      "source": "PVR",
+      "event_type": "spiritual",
+      "conditions": [
+        {
+          "feature": "Ketu_house",
+          "operator": "==",
+          "value": 12
+        }
+      ],
+      "outcome": "positive",
+      "outcome_score": 0.85,
+      "classical_confidence": 0.85,
+      "description": "Ketu in 12th - moksha karaka placement, spiritual liberation",
+      "sanskrit_reference": null
+    },
+    {
+      "rule_id": "spiritual_003",
+      "name": "Hamsa Yoga",
+      "source": "BPHS",
+      "event_type": "spiritual",
+      "conditions": [
+        {
+          "feature": "yoga_hamsa",
+          "operator": "==",
+          "value": 1
+        }
+      ],
+      "outcome": "positive",
+      "outcome_score": 0.9,
+      "classical_confidence": 0.9,
+      "description": "Hamsa Yoga - pure, spiritual, learned in scriptures",
+      "sanskrit_reference": null
+    },
+    {
+      "rule_id": "spiritual_004",
+      "name": "9th Lord in 9th",
+      "source": "BPHS",
+      "event_type": "spiritual",
+      "conditions": [
+        {
+          "feature": "house_9_lord_house",
+          "operator": "==",
+          "value": 9
+        }
+      ],
+      "outcome": "positive",
+      "outcome_score": 0.85,
+      "classical_confidence": 0.9,
+      "description": "9th lord in 9th - fortunate, religious, father is blessed",
+      "sanskrit_reference": null
+    }
+  ],
+  "statistics": {
+    "total_rules": 33,
+    "by_event_type": {
+      "marriage": 10,
+      "career": 8,
+      "wealth": 6,
+      "health": 5,
+      "spiritual": 4
+    },
+    "by_outcome": {
+      "positive": 23,
+      "negative": 8,
+      "mixed": 2
+    },
+    "by_source": {
+      "BPHS": 21,
+      "BV Raman": 7,
+      "PVR": 4,
+      "Classical": 1
+    },
+    "avg_confidence": 0.8515151515151516
+  },
+  "exported_at": "2026-03-24T14:09:59.743180"
+}

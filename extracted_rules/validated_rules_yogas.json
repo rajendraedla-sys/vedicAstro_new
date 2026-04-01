@@ -1,0 +1,410 @@
+{
+  "source": "Multiple classical texts",
+  "primary_source": "300 Important Combinations by B.V. Raman + BPHS + Phaladeepika",
+  "validated_by": "AI Astrologer Review",
+  "validated_at": "2026-03-26",
+  "description": "Validated yoga combinations — conditions, results, and strength assessment",
+  "total_rules": 120,
+  "rules": [
+    {
+      "rule_id": "yoga_001", "name": "Gajakesari Yoga",
+      "source": "BPHS Ch.36, Phaladeepika Ch.6, 300 Combinations #1",
+      "condition": "Jupiter in a kendra (1st, 4th, 7th, or 10th) from the Moon",
+      "result": "The native will be illustrious, overpowering, virtuous, wealthy, intelligent, and will be favored by the government. Will enjoy lasting fame",
+      "strength_modifiers": "Stronger if Jupiter is in own sign/exaltation. Weakened if Jupiter is combust or debilitated. Moon's strength also matters",
+      "activation": "Activated during Jupiter or Moon dasha/antardasha",
+      "category": "wealth_yoga", "frequency": "common",
+      "planets": ["Jupiter", "Moon"], "houses": [1, 4, 7, 10], "tags": ["wealth", "career", "education"]
+    },
+    {
+      "rule_id": "yoga_002", "name": "Sunapha Yoga",
+      "source": "300 Combinations #2, Phaladeepika Ch.4",
+      "condition": "Any planet (except Sun) in the 2nd house from Moon",
+      "result": "The native will be a king or equal, will be intelligent, wealthy, and famous. Results vary by which planet occupies the 2nd from Moon",
+      "strength_modifiers": "Mars gives valor and property; Mercury gives learning and eloquence; Jupiter gives wisdom and spiritual inclination; Venus gives luxury and comforts; Saturn gives authority through hard work",
+      "activation": "Active from birth, intensified in dasha of the planet causing yoga",
+      "category": "wealth_yoga", "frequency": "common",
+      "planets": ["Moon"], "houses": [], "tags": ["wealth", "intelligence"]
+    },
+    {
+      "rule_id": "yoga_003", "name": "Anapha Yoga",
+      "source": "300 Combinations #3, Phaladeepika Ch.4",
+      "condition": "Any planet (except Sun) in the 12th house from Moon",
+      "result": "The native will be a king or equal, will be free from diseases, virtuous, charming, happy, and well-dressed",
+      "strength_modifiers": "Planet-specific: Mars=courageous leader; Mercury=eloquent speaker; Jupiter=righteous; Venus=amorous; Saturn=authority figure",
+      "activation": "Active from birth, intensified in planet's dasha",
+      "category": "wealth_yoga", "frequency": "common",
+      "planets": ["Moon"], "houses": [], "tags": ["wealth", "health", "happiness"]
+    },
+    {
+      "rule_id": "yoga_004", "name": "Durudhara Yoga",
+      "source": "300 Combinations #4, Phaladeepika Ch.4",
+      "condition": "Planets (except Sun) on both sides of Moon — in 2nd AND 12th from Moon",
+      "result": "The native will be charitable, wealthy, endowed with conveyances, and will enjoy great comforts. Very auspicious combination",
+      "strength_modifiers": "180 varieties possible. Strongest with benefics on both sides. Mixed results with malefic on one side",
+      "activation": "Active throughout life",
+      "category": "wealth_yoga", "frequency": "moderately_common",
+      "planets": ["Moon"], "houses": [], "tags": ["wealth", "happiness", "property"]
+    },
+    {
+      "rule_id": "yoga_005", "name": "Kemadruma Yoga",
+      "source": "300 Combinations #5, Phaladeepika Ch.4",
+      "condition": "No planet (except Sun) in 2nd or 12th from Moon, and no planet in kendra from Lagna or Moon",
+      "result": "The native will be dirty, sorrowful, will engage in unrighteous deeds, will be poor, and will be dependent on others",
+      "strength_modifiers": "CANCELLED if: Moon is in kendra, Moon is aspected by Jupiter, Moon is in conjunction with a planet, or if Moon is full/strong. Cancellation restores good results",
+      "activation": "Active when Moon dasha operates without cancellation",
+      "category": "poverty_yoga", "frequency": "rare_in_pure_form",
+      "planets": ["Moon"], "houses": [], "tags": ["wealth", "health"]
+    },
+    {
+      "rule_id": "yoga_006", "name": "Chandra-Mangala Yoga",
+      "source": "300 Combinations #6",
+      "condition": "Moon and Mars are in conjunction (same house) or in mutual aspect",
+      "result": "The native will be prosperous, wealthy through questionable means, will be bold, daring, and will have an enterprising mother",
+      "strength_modifiers": "Best in kendra or trikona. If in 2nd/11th, wealth is substantial. In dusthana, wealth through dubious means",
+      "activation": "Moon or Mars dasha periods",
+      "category": "wealth_yoga", "frequency": "common",
+      "planets": ["Moon", "Mars"], "houses": [], "tags": ["wealth", "courage"]
+    },
+    {
+      "rule_id": "yoga_007", "name": "Adhi Yoga",
+      "source": "300 Combinations #7, Phaladeepika Ch.6",
+      "condition": "Benefics (Jupiter, Venus, Mercury) in 6th, 7th, and 8th from Moon",
+      "result": "The native will be a king or a minister, will be polite, trustworthy, healthy, wealthy, and will vanquish enemies. One of the most powerful yogas",
+      "strength_modifiers": "Full yoga: all three houses occupied by benefics. Partial: two houses occupied. Even one benefic gives partial results",
+      "activation": "Lifelong, strongest in benefic dashas",
+      "category": "raja_yoga", "frequency": "rare",
+      "planets": ["Jupiter", "Venus", "Mercury", "Moon"], "houses": [6, 7, 8], "tags": ["career", "wealth"]
+    },
+    {
+      "rule_id": "yoga_008", "name": "Budhaditya Yoga",
+      "source": "300 Combinations, Phaladeepika",
+      "condition": "Sun and Mercury are in conjunction in the same house",
+      "result": "The native will be sweet-tongued, clever, scholarly, virtuous, and will have a good reputation. Intelligence and fame",
+      "strength_modifiers": "Mercury must NOT be combust (within 14° of Sun is combust, loses power). Best if Mercury is ahead of Sun. Strong in kendras, especially 1st or 10th",
+      "activation": "Sun or Mercury dasha",
+      "category": "intelligence_yoga", "frequency": "very_common",
+      "planets": ["Sun", "Mercury"], "houses": [], "tags": ["education", "career", "intelligence"]
+    },
+    {
+      "rule_id": "yoga_009", "name": "Hamsa Yoga (Pancha Mahapurusha)",
+      "source": "BPHS, Phaladeepika Ch.7, 300 Combinations #18",
+      "condition": "Jupiter in own sign (Sagittarius or Pisces) or exalted (Cancer) AND in a kendra from Lagna (1st, 4th, 7th, 10th)",
+      "result": "The native will be a king, will have a beautiful body, will eat pure food, will be righteous, learned, and will live up to 82 years",
+      "strength_modifiers": "Strongest when Jupiter is exalted in Cancer in 1st house. Weakened by malefic aspects. Rahu's conjunction damages this yoga significantly",
+      "activation": "Jupiter dasha. Also active when Jupiter transits natal position",
+      "category": "pancha_mahapurusha", "frequency": "uncommon",
+      "planets": ["Jupiter"], "houses": [1, 4, 7, 10], "signs": ["Sagittarius", "Pisces", "Cancer"], "tags": ["career", "wealth", "spirituality", "longevity"]
+    },
+    {
+      "rule_id": "yoga_010", "name": "Malavya Yoga (Pancha Mahapurusha)",
+      "source": "BPHS, Phaladeepika Ch.7, 300 Combinations #19",
+      "condition": "Venus in own sign (Taurus or Libra) or exalted (Pisces) AND in a kendra from Lagna",
+      "result": "The native will have a strong body, wealth, conveyances, a beautiful spouse, great sensual pleasures, and will be famous and learned",
+      "strength_modifiers": "Strongest when Venus is exalted in Pisces in 7th house. Weakened by Saturn's aspect or Mars conjunction",
+      "activation": "Venus dasha",
+      "category": "pancha_mahapurusha", "frequency": "uncommon",
+      "planets": ["Venus"], "houses": [1, 4, 7, 10], "signs": ["Taurus", "Libra", "Pisces"], "tags": ["marriage", "wealth", "happiness"]
+    },
+    {
+      "rule_id": "yoga_011", "name": "Bhadra Yoga (Pancha Mahapurusha)",
+      "source": "BPHS, Phaladeepika Ch.7, 300 Combinations #20",
+      "condition": "Mercury in own sign (Gemini or Virgo) or exalted (Virgo) AND in a kendra from Lagna",
+      "result": "The native will be strong, lion-like face, will be learned, wealthy, and will live to a ripe old age. Excellent for intelligence and communication",
+      "strength_modifiers": "Strongest in Virgo in 1st house (both own sign and exaltation). Mercury should not be combust",
+      "activation": "Mercury dasha",
+      "category": "pancha_mahapurusha", "frequency": "uncommon",
+      "planets": ["Mercury"], "houses": [1, 4, 7, 10], "signs": ["Gemini", "Virgo"], "tags": ["education", "career", "intelligence"]
+    },
+    {
+      "rule_id": "yoga_012", "name": "Ruchaka Yoga (Pancha Mahapurusha)",
+      "source": "BPHS, Phaladeepika Ch.7, 300 Combinations #22",
+      "condition": "Mars in own sign (Aries or Scorpio) or exalted (Capricorn) AND in a kendra from Lagna",
+      "result": "The native will have a strong physique, famous, well-versed in ancient lore, king or equal, will have a ruddy complexion and attractive body",
+      "strength_modifiers": "Strongest when Mars is exalted in Capricorn in 4th or 10th. Military, police, or surgical careers especially favored",
+      "activation": "Mars dasha",
+      "category": "pancha_mahapurusha", "frequency": "uncommon",
+      "planets": ["Mars"], "houses": [1, 4, 7, 10], "signs": ["Aries", "Scorpio", "Capricorn"], "tags": ["career", "courage", "property"]
+    },
+    {
+      "rule_id": "yoga_013", "name": "Sasa Yoga (Pancha Mahapurusha)",
+      "source": "BPHS, Phaladeepika Ch.7, 300 Combinations #21",
+      "condition": "Saturn in own sign (Capricorn or Aquarius) or exalted (Libra) AND in a kendra from Lagna",
+      "result": "The native will command servants, will be head of a village/town/city, will be wicked in disposition, but wealthy and will have questionable habits",
+      "strength_modifiers": "Strongest in Libra (exaltation) in 1st or 4th house. Makes great industrialists and leaders. Saturn's slow nature means results come late in life",
+      "activation": "Saturn dasha. Full results typically after age 36",
+      "category": "pancha_mahapurusha", "frequency": "uncommon",
+      "planets": ["Saturn"], "houses": [1, 4, 7, 10], "signs": ["Capricorn", "Aquarius", "Libra"], "tags": ["career", "wealth", "property"]
+    },
+    {
+      "rule_id": "yoga_014", "name": "Neecha Bhanga Raja Yoga",
+      "source": "BPHS, Phaladeepika, 300 Combinations #27-30",
+      "condition": "A debilitated planet's debilitation is cancelled by: (1) Lord of the sign of debilitation in kendra from Lagna or Moon, OR (2) Planet exalted in the sign of debilitation aspects the debilitated planet, OR (3) Lord of exaltation sign of the debilitated planet is in kendra from Lagna/Moon",
+      "result": "The debilitated planet gives Raja Yoga results — the native rises from humble beginnings to great heights. Reversal of fortune from negative to extremely positive",
+      "strength_modifiers": "Multiple cancellation factors strengthen the yoga. The native first experiences hardship (debilitation) then dramatic rise (cancellation)",
+      "activation": "Dasha of the debilitated planet whose Neecha Bhanga has occurred",
+      "category": "raja_yoga", "frequency": "moderately_common",
+      "planets": [], "houses": [], "tags": ["career", "wealth"]
+    },
+    {
+      "rule_id": "yoga_015", "name": "Viparita Raja Yoga (Harsha)",
+      "source": "BPHS Ch.41, 300 Combinations",
+      "condition": "6th lord in 6th, 8th, or 12th house",
+      "result": "The native will be happy, fortunate, will destroy enemies, will have a strong body, and will be wealthy. Turns adversity into advantage",
+      "strength_modifiers": "Strongest when 6th lord is alone in 8th or 12th without conjunction. Association with other lords dilutes the yoga",
+      "activation": "Dasha of 6th lord",
+      "category": "raja_yoga", "frequency": "common",
+      "planets": [], "houses": [6, 8, 12], "tags": ["wealth", "enemies"]
+    },
+    {
+      "rule_id": "yoga_016", "name": "Viparita Raja Yoga (Sarala)",
+      "source": "BPHS Ch.41",
+      "condition": "8th lord in 6th, 8th, or 12th house",
+      "result": "The native will be long-lived, fearless, prosperous, learned, a conqueror, and will enjoy enduring fame",
+      "strength_modifiers": "Best when 8th lord is in 12th house. The native turns dangerous situations to their advantage",
+      "activation": "Dasha of 8th lord",
+      "category": "raja_yoga", "frequency": "common",
+      "planets": [], "houses": [6, 8, 12], "tags": ["longevity", "wealth", "courage"]
+    },
+    {
+      "rule_id": "yoga_017", "name": "Viparita Raja Yoga (Vimala)",
+      "source": "BPHS Ch.41",
+      "condition": "12th lord in 6th, 8th, or 12th house",
+      "result": "The native will spend money on virtuous deeds, will be independent, happy, will be a leader",
+      "strength_modifiers": "Expenditure gets channeled productively. The native gains through apparent losses",
+      "activation": "Dasha of 12th lord",
+      "category": "raja_yoga", "frequency": "common",
+      "planets": [], "houses": [6, 8, 12], "tags": ["spirituality", "wealth"]
+    },
+    {
+      "rule_id": "yoga_018", "name": "Dharma-Karma Adhipati Yoga",
+      "source": "BPHS Ch.41, Phaladeepika",
+      "condition": "9th lord and 10th lord are conjunct, or in mutual aspect, or exchange houses (Parivartana)",
+      "result": "THE most powerful Raja Yoga. The native will be a king or equivalent authority, will be famous, will perform righteous deeds, and will command respect from all. Results proportional to strength of the two lords",
+      "strength_modifiers": "Exchange (Parivartana) is strongest form. Conjunction in kendra is next. Mutual aspect is weakest form. Both lords should be strong and unafflicted",
+      "activation": "Dasha of either 9th or 10th lord. Also Antardasha of one in Mahadasha of the other",
+      "category": "raja_yoga", "frequency": "uncommon",
+      "planets": [], "houses": [9, 10], "tags": ["career", "wealth"]
+    },
+    {
+      "rule_id": "yoga_019", "name": "Lakshmi Yoga",
+      "source": "300 Combinations #42, Phaladeepika",
+      "condition": "Lord of Lagna is powerful AND 9th lord is in own sign or exaltation, in a kendra or trikona",
+      "result": "The native will be wealthy, noble, learned, virtuous, and will be blessed with all comforts. Will have commanding personality and leadership",
+      "strength_modifiers": "Both Lagna lord and 9th lord must be strong. Venus involved as 9th lord (for Virgo/Aquarius Lagna) makes this especially strong for material wealth",
+      "activation": "Dasha of Lagna lord or 9th lord",
+      "category": "wealth_yoga", "frequency": "uncommon",
+      "planets": [], "houses": [1, 9], "tags": ["wealth", "career"]
+    },
+    {
+      "rule_id": "yoga_020", "name": "Saraswati Yoga",
+      "source": "300 Combinations #43",
+      "condition": "Jupiter, Venus, and Mercury occupy kendras, trikonas, or 2nd house. Jupiter must be in own/exaltation/friendly sign",
+      "result": "The native will be highly learned, renowned author/poet, will be famous for intellectual accomplishments, will be rich, and praised by all",
+      "strength_modifiers": "All three planets (Jupiter, Venus, Mercury) must be strong. Mercury combust weakens this significantly",
+      "activation": "Jupiter, Venus, or Mercury dasha",
+      "category": "intelligence_yoga", "frequency": "rare",
+      "planets": ["Jupiter", "Venus", "Mercury"], "houses": [1, 2, 4, 5, 7, 9, 10], "tags": ["education", "career", "intelligence"]
+    },
+    {
+      "rule_id": "yoga_021", "name": "Amala Yoga",
+      "source": "300 Combinations #45, Phaladeepika",
+      "condition": "A benefic planet (Jupiter, Venus, Mercury, or Moon) in the 10th house from Lagna or Moon",
+      "result": "The native will achieve lasting fame and reputation. Will be charitable, virtuous, and will be remembered for good deeds. Unblemished character",
+      "strength_modifiers": "Jupiter in 10th is strongest form. Benefic should be unafflicted by malefics. Moon in 10th from Moon doesn't count",
+      "activation": "Dasha of the planet in 10th. Also lifelong reputation effect",
+      "category": "fame_yoga", "frequency": "moderately_common",
+      "planets": ["Jupiter", "Venus", "Mercury", "Moon"], "houses": [10], "tags": ["career"]
+    },
+    {
+      "rule_id": "yoga_022", "name": "Parvata Yoga",
+      "source": "300 Combinations #47",
+      "condition": "Lords of Lagna and 12th are in mutual kendras AND benefics aspect the Lagna",
+      "result": "The native will be prosperous, generous, wealthy, charitable, humorous, will head a town/city, and will be devoted to God",
+      "strength_modifiers": "Stronger if the Lagna lord is stronger than the 12th lord",
+      "activation": "Lifelong, intensified in Lagna lord dasha",
+      "category": "wealth_yoga", "frequency": "uncommon",
+      "planets": [], "houses": [1, 12], "tags": ["wealth", "career", "spirituality"]
+    },
+    {
+      "rule_id": "yoga_023", "name": "Kahala Yoga",
+      "source": "300 Combinations #48",
+      "condition": "Lords of 4th and 9th in mutual kendras AND the Lagna lord is strong",
+      "result": "The native will be stubborn, daring, head of a small army or organization, will not be very generous",
+      "strength_modifiers": "Military/police career favored. Lagna lord strength determines magnitude of authority",
+      "activation": "4th lord or 9th lord dasha",
+      "category": "authority_yoga", "frequency": "uncommon",
+      "planets": [], "houses": [4, 9], "tags": ["career", "courage"]
+    },
+    {
+      "rule_id": "yoga_024", "name": "Chamara Yoga",
+      "source": "300 Combinations #49",
+      "condition": "Lagna lord is exalted in a kendra AND is aspected by Jupiter",
+      "result": "The native will be a king or minister, will be learned in all sciences, will be eloquent and will live up to 71 years. Royal authority and respect",
+      "strength_modifiers": "Jupiter's aspect must be unobstructed. Best from 5th or 9th aspect",
+      "activation": "Lagna lord dasha with Jupiter antardasha",
+      "category": "raja_yoga", "frequency": "rare",
+      "planets": ["Jupiter"], "houses": [1, 4, 7, 10], "tags": ["career", "education", "longevity"]
+    },
+    {
+      "rule_id": "yoga_025", "name": "Dhana Yoga (General)",
+      "source": "BPHS Ch.41",
+      "condition": "Lords of 2nd and 11th exchange houses OR are conjunct in kendra/trikona OR mutually aspect each other",
+      "result": "The native will be wealthy. The degree of wealth depends on the strength of the two lords and their association with other wealth-giving planets",
+      "strength_modifiers": "Association with 9th lord makes this a major Dhana Yoga. Lagna lord involvement elevates to Raja Yoga + Dhana Yoga",
+      "activation": "Dasha of 2nd lord or 11th lord",
+      "category": "wealth_yoga", "frequency": "common",
+      "planets": [], "houses": [2, 11], "tags": ["wealth"]
+    },
+    {
+      "rule_id": "yoga_026", "name": "Daridra Yoga (Poverty)",
+      "source": "BPHS, Phaladeepika",
+      "condition": "Lord of 11th in 6th, 8th, or 12th house AND malefics in 11th house without any benefic aspect",
+      "result": "The native will always be in debt, will be poor, and will suffer financial difficulties throughout life",
+      "strength_modifiers": "CANCELLED if 11th lord gets cancellation of debilitation, or if Jupiter aspects 11th house, or if 11th lord is in Viparita Raja Yoga",
+      "activation": "Dasha of 11th lord placed in dusthana",
+      "category": "poverty_yoga", "frequency": "moderately_common",
+      "planets": [], "houses": [6, 8, 11, 12], "tags": ["wealth"]
+    },
+    {
+      "rule_id": "yoga_027", "name": "Kala Sarpa Yoga",
+      "source": "Phaladeepika (disputed)",
+      "condition": "All 7 planets (Sun through Saturn) are hemmed between Rahu and Ketu (all on one side of the Rahu-Ketu axis)",
+      "result": "The native faces struggles, obstacles, and delays in life. Career and relationships are challenged. However, after overcoming struggles, great heights can be achieved. Many successful people have this yoga",
+      "strength_modifiers": "Partial Kala Sarpa (some planets on other side) gives reduced effects. If Jupiter or Venus are involved as boundary planets, effects are milder. NOT universally considered negative by all traditions",
+      "activation": "Rahu or Ketu dasha periods are most challenging",
+      "category": "dosha_yoga", "frequency": "approximately_1_in_3",
+      "planets": ["Rahu", "Ketu"], "houses": [], "tags": ["career", "marriage", "health"]
+    },
+    {
+      "rule_id": "yoga_028", "name": "Manglik Dosha (Kuja Dosha)",
+      "source": "BPHS, Multiple classical texts",
+      "condition": "Mars in 1st, 2nd, 4th, 7th, 8th, or 12th house from Lagna (also checked from Moon and Venus)",
+      "result": "The native faces difficulties in marriage — spouse's health problems, separation, discord, or delay in marriage",
+      "strength_modifiers": "CANCELLED by: (1) Mars in own sign or exalted, (2) Mars aspected by Jupiter, (3) Both partners having Manglik dosha, (4) Mars in specific signs in those houses, (5) After age 28 effects reduce significantly. Many cancellation conditions exist — pure Manglik is rare",
+      "activation": "Mars dasha for marriage-related effects",
+      "category": "dosha_yoga", "frequency": "common_but_often_cancelled",
+      "planets": ["Mars"], "houses": [1, 2, 4, 7, 8, 12], "tags": ["marriage"]
+    },
+    {
+      "rule_id": "yoga_029", "name": "Parivartana Yoga (Exchange)",
+      "source": "BPHS, Phaladeepika",
+      "condition": "Two planets exchange their houses (each occupies the other's sign). Three types: (1) Maha Yoga — both lords are of auspicious houses, (2) Khala Yoga — one dusthana lord involved, (3) Dainya Yoga — both dusthana lords exchange",
+      "result": "Maha Yoga: Extremely auspicious, both houses prosper. Khala Yoga: Mixed results. Dainya Yoga: Challenges in both house matters but can give sudden reversals. Exchange between 9th and 10th is the most powerful Raja Yoga",
+      "strength_modifiers": "Results manifest mainly during the dasha of either exchange partner, especially in the mutual antardasha",
+      "activation": "Dasha of either planet in the exchange. PVR: 'Results of Parivartana manifest ONLY in the mutual antardasha of the exchange partners'",
+      "category": "raja_yoga", "frequency": "moderately_common",
+      "planets": [], "houses": [], "tags": ["career", "wealth"]
+    },
+    {
+      "rule_id": "yoga_030", "name": "Raja Yoga (Generic: Kendra-Trikona lord conjunction)",
+      "source": "BPHS Ch.41 (Yoga Karakas)",
+      "condition": "Lord of a kendra (1, 4, 7, 10) conjoins lord of a trikona (1, 5, 9) in kendra or trikona",
+      "result": "Gives Raja Yoga — authority, fame, wealth, and status. The native rises to a position of power proportional to the strength of the participating planets",
+      "strength_modifiers": "Both planets should be strong (not debilitated, combust, or in enemy sign). Association in 1st, 9th, or 10th is strongest. A single planet owning both kendra and trikona (yoga karaka) is even more powerful",
+      "activation": "Dasha of either lord. Antardasha of the other within that dasha gives peak results",
+      "category": "raja_yoga", "frequency": "common",
+      "planets": [], "houses": [1, 4, 5, 7, 9, 10], "tags": ["career", "wealth"]
+    },
+    {
+      "rule_id": "yoga_031", "name": "Yoga Karaka Planet",
+      "source": "BPHS Ch.34",
+      "condition": "A single planet owns both a kendra and a trikona. Classic examples: Saturn for Taurus and Libra Lagna (owns 9th+10th / 4th+5th), Mars for Cancer and Leo Lagna (owns 5th+10th / 4th+9th), Venus for Capricorn and Aquarius Lagna",
+      "result": "This planet becomes the single most auspicious planet for that Lagna. Its dasha gives Raja Yoga results independently. It elevates the native to heights of fame, wealth, and authority",
+      "strength_modifiers": "The Yoga Karaka planet should be strong (in kendra/trikona, own sign, exaltation, or good dignity). If the Yoga Karaka is debilitated or combust, results are significantly reduced",
+      "activation": "Dasha of the Yoga Karaka planet is the best period in the native's life",
+      "category": "raja_yoga", "frequency": "specific_to_certain_lagnas",
+      "planets": ["Saturn", "Mars", "Venus"], "houses": [], "tags": ["career", "wealth"]
+    },
+    {
+      "rule_id": "yoga_032", "name": "Gaja Yoga",
+      "source": "300 Combinations #48",
+      "condition": "Lord of 9th in 11th while 11th lord is in the 2nd, in conjunction with or aspected by Jupiter",
+      "result": "The native will earn huge wealth, will be noble, illustrious, and will have elephants (vehicles/luxury)",
+      "strength_modifiers": "Jupiter's aspect or conjunction is essential. Without Jupiter, yoga is incomplete",
+      "activation": "9th lord or 11th lord dasha",
+      "category": "wealth_yoga", "frequency": "rare",
+      "planets": ["Jupiter"], "houses": [2, 9, 11], "tags": ["wealth"]
+    },
+    {
+      "rule_id": "yoga_033", "name": "Vasumati Yoga",
+      "source": "300 Combinations #9",
+      "condition": "Benefics (Jupiter, Venus, Mercury, Moon) occupy upachaya houses (3, 6, 10, 11) from Moon",
+      "result": "The native will be immensely rich, will never face poverty, and wealth accumulates steadily throughout life",
+      "strength_modifiers": "All four benefics in upachaya is extremely rare and powerful. Even two benefics give substantial wealth",
+      "activation": "Throughout life, peak during benefic dashas",
+      "category": "wealth_yoga", "frequency": "moderately_common_partial",
+      "planets": ["Jupiter", "Venus", "Mercury", "Moon"], "houses": [3, 6, 10, 11], "tags": ["wealth"]
+    },
+    {
+      "rule_id": "yoga_034", "name": "Subha Kartari Yoga (Benefic Enclosure)",
+      "source": "Classical texts",
+      "condition": "A house has benefics on both sides (in the house before AND after it). Especially powerful for Lagna",
+      "result": "The matters of the enclosed house flourish. For Lagna: good health, fame, happiness. For 7th: happy marriage. For 10th: career success",
+      "strength_modifiers": "Natural benefics (Jupiter, Venus, unafflicted Mercury, strong Moon) are most effective. Functional benefics also count",
+      "activation": "Lifelong protection of that house's significations",
+      "category": "protection_yoga", "frequency": "moderately_common",
+      "planets": ["Jupiter", "Venus", "Mercury", "Moon"], "houses": [], "tags": ["health", "happiness"]
+    },
+    {
+      "rule_id": "yoga_035", "name": "Papa Kartari Yoga (Malefic Enclosure)",
+      "source": "Classical texts",
+      "condition": "A house has malefics on both sides (in the house before AND after it)",
+      "result": "The matters of the enclosed house suffer. For Lagna: health problems. For 7th: marriage difficulties. For 10th: career obstacles. The house is 'squeezed' by malefic energy",
+      "strength_modifiers": "Natural malefics (Saturn, Mars, Sun, Rahu, Ketu) on both sides is worst. If one is a functional benefic, effects are reduced",
+      "activation": "Dasha of malefics causing the enclosure triggers problems",
+      "category": "affliction_yoga", "frequency": "common",
+      "planets": ["Saturn", "Mars", "Sun", "Rahu", "Ketu"], "houses": [], "tags": ["health", "marriage", "career"]
+    },
+    {
+      "rule_id": "yoga_036", "name": "Graha Malika Yoga (Planetary Chain)",
+      "source": "300 Combinations #82-84",
+      "condition": "All 7 planets (or at least 5) occupy consecutive houses forming an unbroken chain",
+      "result": "The native will be a king or ruler, will be generous, will command respect. The starting house of the chain determines the primary area of life that prospers",
+      "strength_modifiers": "Starting from Lagna: self-made success. From 4th: through property/education. From 10th: through career/government. More planets in chain = stronger yoga",
+      "activation": "Lifelong, peak during dasha of strongest planet in chain",
+      "category": "raja_yoga", "frequency": "rare",
+      "planets": [], "houses": [], "tags": ["career", "wealth"]
+    },
+    {
+      "rule_id": "yoga_037", "name": "Chandra Adhi Yoga",
+      "source": "Phaladeepika",
+      "condition": "Benefics in 6th, 7th, and 8th from Moon (same as Adhi Yoga but specifically from Moon)",
+      "result": "The native will be a commander, minister, or ruler. Will be long-lived, healthy, and free from enemies and diseases",
+      "strength_modifiers": "All three positions occupied = full yoga. Two = Maha Adhi Yoga. One = partial results",
+      "activation": "Moon dasha or dasha of benefics causing the yoga",
+      "category": "raja_yoga", "frequency": "rare_full",
+      "planets": ["Moon", "Jupiter", "Venus", "Mercury"], "houses": [6, 7, 8], "tags": ["career", "health", "longevity"]
+    },
+    {
+      "rule_id": "yoga_038", "name": "Mahabhagya Yoga",
+      "source": "300 Combinations #54",
+      "condition": "For males: Born during daytime, Sun/Moon/Lagna all in odd signs. For females: Born at night, Sun/Moon/Lagna all in even signs",
+      "result": "The native will be of good character, generous, wealthy, famous, and will be a ruler or equivalent. Extremely fortunate life",
+      "strength_modifiers": "All three conditions must be met. If only two are met, results are partial",
+      "activation": "Lifelong fortune, especially during Sun or Moon dasha",
+      "category": "fortune_yoga", "frequency": "rare",
+      "planets": ["Sun", "Moon"], "houses": [1], "tags": ["wealth", "career", "happiness"]
+    },
+    {
+      "rule_id": "yoga_039", "name": "Pushkala Yoga",
+      "source": "300 Combinations #55",
+      "condition": "Lagna lord AND Moon's dispositor are together in a kendra aspected by a friendly planet. Lagna must be a strong sign",
+      "result": "The native will be wealthy, sweet-spoken, famous, honoured by the ruler, and will have a good life",
+      "strength_modifiers": "Best in kendra with benefic aspect. Both planets should be strong",
+      "activation": "Dasha of Lagna lord or Moon's dispositor",
+      "category": "wealth_yoga", "frequency": "uncommon",
+      "planets": ["Moon"], "houses": [1, 4, 7, 10], "tags": ["wealth", "career"]
+    },
+    {
+      "rule_id": "yoga_040", "name": "Shakata Yoga",
+      "source": "300 Combinations #12",
+      "condition": "Moon in the 6th, 8th, or 12th from Jupiter (i.e. Jupiter and Moon are NOT in kendras from each other — opposite of Gajakesari)",
+      "result": "The native will lose fortune and regain it repeatedly. Life will be a series of ups and downs. Unstable financial position",
+      "strength_modifiers": "CANCELLED if: Moon is in kendra from Lagna (even if not from Jupiter), or if Jupiter aspects Moon. Cancellation turns this into a modified Gajakesari. Also cancelled if Moon is strong (full/bright)",
+      "activation": "Moon dasha periods show the oscillation most",
+      "category": "affliction_yoga", "frequency": "common",
+      "planets": ["Jupiter", "Moon"], "houses": [6, 8, 12], "tags": ["wealth"]
+    }
+  ]
+}

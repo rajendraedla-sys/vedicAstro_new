@@ -1,0 +1,167 @@
+# Inline Prediction Feedback + Self-Learning System
+
+## Context
+
+The 20-year life report generates period-by-period predictions with star ratings. Currently these predictions are one-way — no mechanism to capture whether they were accurate. The reference report (`vedic_report_aquarius_2001.html`) has collapsible period cards that are perfect for inline feedback buttons.
+
+The system already has 3 feedback engines (ContinuousLearning, RuleFeedbackLoop, RetrospectiveValidation) — all in-memory, never persisted. Database schema (`db_schema.sql`) exists with `detailed_life_events` table ready. The fix: wire inline feedback from the report UI → database → RAG/rule confidence adjustment.
+
+## Architecture
+
+```
+Report Card (period prediction)
+    ↓ User clicks: ✓ Accurate / ◐ Partial / ✗ Wrong
+    ↓
+Frontend sends: {prediction_id, chart_id, period, domain, rating, user_note}
+    ↓
+Backend: POST /api/feedback/prediction
+    ↓
+1. Store in PostgreSQL (prediction_feedback table)
+2. Update rule confidence in rule_feedback_loop.py
+3. Store validated event in retrospective_validation_engine.py
+4. Tag Qdrant vectors with accuracy data (future: boost/demote rules)
+    ↓
+Next report generation: adjusted confidence flows into predictions
+```
+
+## Phase 1: Database + API (Backend)
+
+### New table: `prediction_feedback`
+```sql
+CREATE TABLE IF NOT EXISTS prediction_feedback (
+    id SERIAL PRIMARY KEY,
+    chart_id TEXT NOT NULL,          -- lagna + dob hash
+    session_id TEXT,
+    dob TEXT,
+    lagna TEXT,
+
+    -- What was predicted
+    domain TEXT NOT NULL,            -- career, marriage, children, finance, health
+    period_md TEXT,                  -- Mahadasha lord
+    period_ad TEXT,                  -- Antardasha lord
+    period_start TEXT,               -- Start date
+    period_end TEXT,                 -- End date
+    star_rating INT,                -- Original prediction rating (1-5 stars)
+    prediction_text TEXT,            -- The actual prediction text
+
+    -- User feedback
+    accuracy TEXT NOT NULL,          -- 'accurate', 'partial', 'wrong'
+    user_note TEXT,                  -- Optional user explanation
+    what_actually_happened TEXT,     -- User's description of reality
+
+    -- Rules involved (for confidence adjustment)
+    rules_used JSONB,               -- Array of rule_hashes that produced this prediction
+    spectrum_patterns JSONB,        -- Patterns from chart_spectrum that matched
+
+    -- Metadata
+    created_at TIMESTAMP DEFAULT NOW(),
+    updated_at TIMESTAMP,
+
+    -- For aggregation
+    dasha_combination TEXT,         -- "Mercury-Saturn" for pattern matching
+    houses_activated JSONB          -- [10, 6, 2] houses this period activated
+);
+
+CREATE INDEX idx_feedback_chart ON prediction_feedback(chart_id);
+CREATE INDEX idx_feedback_dasha ON prediction_feedback(dasha_combination);
+CREATE INDEX idx_feedback_accuracy ON prediction_feedback(accuracy);
+```
+
+### New endpoint: `POST /api/feedback/prediction`
+**File:** `main.py`
+```python
+@app.post("/api/feedback/prediction")
+async def submit_prediction_feedback(request: Request):
+    body = await request.json()
+    # 1. Store in PostgreSQL
+    # 2. Update rule confidence via rule_feedback_loop
+    # 3. Log for retrospective validation
+    # Returns: {status, confidence_adjustment, thank_you_message}
+```
+
+### New endpoint: `GET /api/feedback/stats/{chart_id}`
+Returns aggregated accuracy stats for a chart — how many predictions confirmed/denied.
+
+## Phase 2: Inline Feedback UI (Frontend)
+
+### In ReportsScreen.jsx markdown renderer:
+When a period card is detected (bold text with `Planet–Planet · Date`), render feedback buttons below each card:
+
+```jsx
+<div className="flex gap-2 mt-2 pt-2 border-t border-outline-variant/10">
+  <button className="accurate">✓ Accurate</button>
+  <button className="partial">◐ Partially</button>
+  <button className="wrong">✗ Didn't happen</button>
+  <input placeholder="What actually happened? (optional)" />
+</div>
+```
+
+### Visual states:
+- **Not rated:** 3 buttons visible
+- **Rated:** Badge shows "✓ Confirmed" or "◐ Partial" or "✗ Denied" with edit option
+- **For PAST periods:** Show feedback buttons (user can validate)
+- **For CURRENT:** Show "Is this happening now?" prompt
+- **For FUTURE:** Hide feedback (can't validate yet)
+
+### Badge on period card after feedback:
+```
+[PAST] [✓ CONFIRMED] or [◐ PARTIAL] or [✗ DENIED]
+```
+
+## Phase 3: Self-Learning Pipeline
+
+### On each feedback submission:
+
+**If ACCURATE:**
+- Boost confidence of rules_used by +3% each
+- Mark dasha_combination as "validated" in a correlation table
+- Tag spectrum patterns as "confirmed" → higher weight in future RAG queries
+
+**If PARTIAL:**
+- Rules keep current confidence (no change)
+- Store the "what actually happened" for future LLM context
+- Log which aspect was correct vs wrong
+
+**If WRONG:**
+- Reduce confidence of rules_used by -5% each
+- Flag dasha_combination for review
+- Store "what actually happened" as counter-evidence
+- If 3+ users deny the same rule, auto-flag for manual review
+
+### Feedback flows into next report:
+```python
+# In life_report_engine.py, before building prompt:
+past_feedback = get_feedback_for_chart(chart_id)
+if past_feedback:
+    # Add to extraction prompt:
+    "USER VALIDATED: Mercury-Saturn period for career was [CONFIRMED/DENIED]"
+    "User noted: 'Actually got promoted in 2023, not delayed as predicted'"
+```
+
+### Feedback correlation table (future):
+```
+dasha_combination | domain | total_feedback | accurate_pct | notes
+Mercury-Saturn    | career | 15            | 73%          | "delays but eventual success"
+Venus-Venus       | marriage | 8           | 88%          | "strongest marriage window"
+Ketu-Rahu         | career | 12           | 33%          | "career disruption overstated"
+```
+
+## Files to Modify
+
+| File | Change |
+|------|--------|
+| `main.py` | Add `/api/feedback/prediction` and `/api/feedback/stats/{chart_id}` endpoints |
+| `database.py` | Add `prediction_feedback` table creation in init |
+| `ReportsScreen.jsx` | Add inline feedback buttons to period cards in markdown renderer |
+| `api.js` | Add `submitPredictionFeedback()` API call |
+| `rule_feedback_loop.py` | Wire `record_outcome()` to DB persistence |
+| `life_report_engine.py` | Query past feedback when building prompts for returning users |
+
+## Verification
+
+1. Generate 20-year report for test chart
+2. Click "✓ Accurate" on a past period → verify DB insert
+3. Click "✗ Wrong" on another period → verify rule confidence decreases
+4. Generate report again → verify adjusted confidence appears
+5. Check `/api/feedback/stats/{chart_id}` returns aggregated accuracy
+6. Verify feedback persists across browser refreshes (DB-backed)

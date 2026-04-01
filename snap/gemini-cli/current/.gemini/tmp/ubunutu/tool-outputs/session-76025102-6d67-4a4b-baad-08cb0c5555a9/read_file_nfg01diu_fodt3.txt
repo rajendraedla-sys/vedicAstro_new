@@ -1,0 +1,3 @@
+{
+  "output": "#!/bin/bash\n# JyotishAI local development - starts backend + frontend\nset -e\n\nPROJECT_DIR=\"$(cd \"$(dirname \"$0\")\" && pwd)\"\n\n# Install frontend deps\ncd \"$PROJECT_DIR/frontend\" && npm install --silent\necho \"Frontend deps installed\"\n\n# Start backend\ncd \"$PROJECT_DIR/backend\"\npython -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload &\nBACKEND_PID=$!\necho \"Backend started on port 8000\"\n\n# Wait for backend to start\nsleep 3\n\n# Start frontend\ncd \"$PROJECT_DIR/frontend\"\nnpm run dev &\nFRONTEND_PID=$!\necho \"Frontend started on port 5000\"\n\nwait $FRONTEND_PID $BACKEND_PID\n"
+}

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ALMANAC | Vedic Modernism Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@400;500;700&amp;family=Inter:wght@400;600;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-tertiary": "#ffffff",
+              "on-secondary": "#ffffff",
+              "surface-container-high": "#ede7df",
+              "surface-dim": "#dfd9d1",
+              "tertiary-fixed": "#94f990",
+              "on-error": "#ffffff",
+              "on-tertiary-container": "#6ccf6c",
+              "on-primary-fixed-variant": "#872106",
+              "primary-fixed-dim": "#ffb4a2",
+              "surface-variant": "#e7e2d9",
+              "on-secondary-fixed-variant": "#604100",
+              "secondary-fixed": "#ffdeac",
+              "primary-container": "#8c250a",
+              "tertiary": "#003d0c",
+              "outline": "#8b716b",
+              "outline-variant": "#dfc0b8",
+              "on-primary": "#ffffff",
+              "tertiary-fixed-dim": "#78dc77",
+              "error": "#ba1a1a",
+              "error-container": "#ffdad6",
+              "on-primary-container": "#ffa38c",
+              "surface-bright": "#fff9ef",
+              "on-secondary-fixed": "#281900",
+              "surface": "#fff9ef",
+              "on-primary-fixed": "#3c0700",
+              "inverse-primary": "#ffb4a2",
+              "tertiary-container": "#005714",
+              "surface-container-highest": "#e7e2d9",
+              "surface-container-low": "#f9f3ea",
+              "inverse-surface": "#32302a",
+              "secondary-fixed-dim": "#ffba38",
+              "background": "#fff9ef",
+              "on-secondary-container": "#6a4800",
+              "on-background": "#1d1b16",
+              "surface-tint": "#a8391d",
+              "on-error-container": "#93000a",
+              "primary": "#681300",
+              "secondary": "#7e5700",
+              "on-tertiary-fixed": "#002204",
+              "surface-container-lowest": "#ffffff",
+              "on-surface-variant": "#58423c",
+              "inverse-on-surface": "#f6f0e7",
+              "secondary-container": "#feb300",
+              "primary-fixed": "#ffdad2",
+              "surface-container": "#f3ede4",
+              "on-tertiary-fixed-variant": "#005313",
+              "on-surface": "#1d1b16"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Manrope"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+    }
+.parchment-texture {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuC3_Vk8k07IpPXDeN-T1xz_bAoXnCfkIud9X3E7-1SBhRM6Z1DSM71bKVIHUDWt7m4fP_1jXQZPWCpFyJjPjQmrJFV4rh9rM2A73ziymCuNchRT7O1-0O6COIlJcxVUWYbnrxUnFPhkPReJ_VgDZsoilQO56sL1SebekvRlGRZk3WpWdPJim2z5e-t24xF_9JGH7a8W9uk1fVY_3OZHjh4G0i2eh5EDUi4cylW-cUlD9r3liJhnAxTzjFZXHg80Gf240gHkUyEsmBjY)
+    }
+.mandala-bg {
+    mask-image: radial-gradient(circle, black 40%, transparent 80%);
+    -webkit-mask-image: radial-gradient(circle, black 40%, transparent 80%)
+    }</style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-secondary-container/30">
+<!-- Top Navigation Anchor -->
+<header class="bg-[#F9F3EA] dark:bg-stone-900 sticky top-0 z-[100] border-none">
+<nav class="flex justify-between items-center w-full px-8 py-4 max-w-screen-2xl mx-auto">
+<div class="text-2xl font-headline italic tracking-tighter text-[#8C250A] dark:text-orange-600">ALMANAC</div>
+<div class="hidden md:flex items-center space-x-12">
+<a class="text-[#8C250A] dark:text-orange-500 font-bold border-b-2 border-[#FFB300] pb-1 font-serif tracking-tight" href="#">Transits</a>
+<a class="text-[#1D1B16]/70 dark:text-stone-400 font-medium hover:text-[#8C250A] dark:hover:text-orange-400 transition-colors duration-300 font-serif tracking-tight" href="#">Natal</a>
+<a class="text-[#1D1B16]/70 dark:text-stone-400 font-medium hover:text-[#8C250A] dark:hover:text-orange-400 transition-colors duration-300 font-serif tracking-tight" href="#">Charts</a>
+<a class="text-[#1D1B16]/70 dark:text-stone-400 font-medium hover:text-[#8C250A] dark:hover:text-orange-400 transition-colors duration-300 font-serif tracking-tight" href="#">Insights</a>
+</div>
+<div class="flex items-center space-x-6">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">search</button>
+<button class="bg-primary-container text-on-primary font-label text-sm px-6 py-2 rounded-md shadow-lg active:scale-[0.99] transition-all">Consultant</button>
+<span class="material-symbols-outlined text-3xl text-primary" data-icon="account_circle">account_circle</span>
+</div>
+</nav>
+</header>
+<main class="max-w-screen-2xl mx-auto px-8 py-12">
+<!-- Hero Section: The Celestial Current -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16 items-center">
+<div class="lg:col-span-7">
+<div class="inline-flex items-center space-x-2 text-secondary mb-4">
+<span class="w-12 h-[1px] bg-secondary"></span>
+<span class="font-label text-xs uppercase tracking-[0.2em] font-bold">Current Alignment</span>
+</div>
+<h1 class="font-headline text-6xl md:text-7xl text-on-background leading-tight tracking-tight mb-6">
+                    Jupiter enters <br/><span class="text-primary italic">Rohini Nakshatra</span>
+</h1>
+<p class="text-on-surface-variant text-lg max-w-xl mb-10 leading-relaxed">
+                    A rare celestial window opens for creative expansion and material prosperity. The archival energies suggest a focus on grounding your visionary projects.
+                </p>
+<div class="flex space-x-4">
+<button class="bg-gradient-to-r from-primary to-primary-container text-on-primary px-8 py-4 rounded-md font-bold shadow-xl flex items-center group">
+                        View Deep Insight
+                        <span class="material-symbols-outlined ml-2 group-hover:translate-x-1 transition-transform">arrow_right_alt</span>
+</button>
+</div>
+</div>
+<div class="lg:col-span-5 relative">
+<div class="aspect-square rounded-full bg-surface-container-high overflow-hidden relative group">
+<img class="w-full h-full object-cover opacity-90 transition-transform duration-1000 group-hover:scale-110" data-alt="Intricate circular gold mandala pattern with sacred geometry overlapping a dark midnight blue celestial star field, cinematic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgQJVeL6smzQnS7JaKsG0RAV5PLB1W19gZLapqnUm0Q4GulbovhT9qtAO5xzQmqURmh0Ay5gfWFpSC2pTRD730teekxofVg7bzIA8M-ja5ecXFPNTIgLTuZEiwtIH1yxzd5ppOsZMIRhw5EU-faD1WyMehYJSpRtJOxjfsZqcifrKBpqDeJ0O3FR-v6VSQIcRHmosrMqeaMH8QNNr8xSWrD1OQrTYV-lPT31aef_k9qSjqPlbHByXElxznmB1rNh7XHNPO9LJcW1SV"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-3/4 h-3/4 border border-secondary/30 rounded-full animate-pulse"></div>
+</div>
+</div>
+<!-- Float Card -->
+<div class="absolute -bottom-6 -left-6 bg-surface-container-lowest p-6 rounded-xl shadow-2xl max-w-[240px] border border-outline-variant/10">
+<div class="flex items-center space-x-3 mb-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label text-xs font-extrabold uppercase tracking-widest text-on-surface-variant">Vedic Precision</span>
+</div>
+<p class="font-headline text-xl text-primary italic">98.4% Transit Accuracy</p>
+</div>
+</div>
+</section>
+<!-- Bento Grid: The Modern Almanac -->
+<div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 mb-16">
+<!-- ML Trust Score Card -->
+<div class="md:col-span-2 lg:col-span-1 bg-surface-container-low p-8 rounded-xl relative overflow-hidden group">
+<div class="relative z-10">
+<h3 class="font-label text-xs uppercase tracking-widest font-extrabold text-on-surface-variant mb-8">ML Alignment Score</h3>
+<div class="flex items-end space-x-2 mb-4">
+<span class="font-headline text-6xl text-primary">82</span>
+<span class="font-headline text-2xl text-secondary mb-2">/100</span>
+</div>
+<p class="text-sm text-on-surface-variant leading-loose mb-6">
+                        Calculated across 42 nodal points and historical archival data. Today’s resonance is exceptionally high for strategic decisions.
+                    </p>
+<div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container w-[82%]"></div>
+</div>
+</div>
+<span class="material-symbols-outlined absolute -right-4 -bottom-4 text-9xl text-outline-variant/10 group-hover:rotate-12 transition-transform duration-500">grid_guides</span>
+</div>
+<!-- Dasha Timeline Card -->
+<div class="md:col-span-1 lg:col-span-2 bg-surface-container p-8 rounded-xl parchment-texture">
+<div class="flex justify-between items-center mb-10">
+<h3 class="font-headline text-2xl italic text-on-background">Vimshottari Dasha</h3>
+<span class="px-3 py-1 bg-tertiary/10 text-tertiary text-[10px] font-bold uppercase tracking-tighter rounded-full">Mercury Phase</span>
+</div>
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-4">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-sm">cycle</span>
+</div>
+<div>
+<div class="font-bold text-sm">Mercury-Venus</div>
+<div class="text-xs text-on-surface-variant">Intellectual creativity &amp; refinement</div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-label text-xs font-bold">Ends Oct 2024</div>
+<div class="w-24 h-1 bg-outline-variant/20 mt-1 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-2/3"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between opacity-50">
+<div class="flex items-center space-x-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">history</span>
+</div>
+<div>
+<div class="font-bold text-sm">Mercury-Ketu</div>
+<div class="text-xs text-on-surface-variant">Internalized analysis</div>
+</div>
+</div>
+<div class="text-xs font-label">Completed</div>
+</div>
+</div>
+</div>
+<!-- Data Art: Category Scores -->
+<div class="md:col-span-3 lg:col-span-1 bg-primary text-on-primary p-8 rounded-xl overflow-hidden relative">
+<h3 class="font-label text-xs uppercase tracking-widest font-extrabold mb-8 opacity-70">Resonance Matrix</h3>
+<div class="space-y-5">
+<div class="group">
+<div class="flex justify-between text-xs mb-1 uppercase tracking-widest">
+<span>Vitality</span>
+<span class="font-bold">92%</span>
+</div>
+<div class="h-[2px] w-full bg-white/10">
+<div class="h-full bg-secondary-container w-[92%]"></div>
+</div>
+</div>
+<div class="group">
+<div class="flex justify-between text-xs mb-1 uppercase tracking-widest">
+<span>Abundance</span>
+<span class="font-bold">78%</span>
+</div>
+<div class="h-[2px] w-full bg-white/10">
+<div class="h-full bg-secondary-container w-[78%]"></div>
+</div>
+</div>
+<div class="group">
+<div class="flex justify-between text-xs mb-1 uppercase tracking-widest">
+<span>Clarity</span>
+<span class="font-bold">64%</span>
+</div>
+<div class="h-[2px] w-full bg-white/10">
+<div class="h-full bg-secondary-container w-[64%]"></div>
+</div>
+</div>
+</div>
+<div class="mt-12 text-center">
+<span class="material-symbols-outlined text-4xl opacity-20 animate-spin" style="animation-duration: 20s">settings_motion_mode</span>
+</div>
+</div>
+</div>
+<!-- Kundali Grid Section -->
+<section class="mb-16">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+<div>
+<h2 class="font-headline text-4xl text-on-background mb-2">Transit Chart</h2>
+<p class="text-on-surface-variant font-body">Current planetary positions in the North Indian style.</p>
+</div>
+<div class="flex bg-surface-container-low p-1 rounded-lg">
+<button class="px-4 py-2 text-xs font-bold uppercase tracking-widest bg-surface-container-highest rounded shadow-sm text-on-surface-variant/50">North Indian</button>
+<button class="px-4 py-2 text-xs font-bold uppercase tracking-widest bg-surface-container-highest rounded shadow-sm text-on-surface">South Indian</button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- The Chart -->
+<div class="lg:col-span-8 bg-surface-container-lowest p-8 rounded-2xl border border-outline-variant/15 relative">
+<!-- South Indian Chart Grid -->
+<div class="max-w-lg mx-auto aspect-square grid grid-cols-4 grid-rows-4 border border-outline-variant/30">
+<!-- Row 1 -->
+<div class="border border-outline-variant/20 p-2 flex flex-col items-center justify-center">
+<div class="text-[10px] font-bold text-on-surface-variant">Su</div>
+<div class="font-headline text-lg italic">Pi</div>
+</div>
+<div class="border border-outline-variant/20 p-2 flex flex-col items-center justify-center">
+<div class="text-[10px] font-bold text-primary">Ma</div>
+<div class="font-headline text-lg italic">Ar</div>
+</div>
+<div class="border border-outline-variant/20 p-2 flex flex-col items-center justify-center">
+<div class="text-[10px] font-bold text-on-surface-variant">Ju</div>
+<div class="font-headline text-lg italic">Ta</div>
+</div>
+<div class="border border-outline-variant/20 p-2 flex flex-col items-center justify-center"></div>
+<!-- Row 2 -->
+<div class="border border-outline-variant/20 p-2 flex flex-col items-center justify-center"></div>
+<div class="col-span-2 row-span-2 flex items-center justify-center opacity-10">
+<span class="material-symbols-outlined text-8xl">brightness_7</span>
+</div>
+<div class="border border-outline-variant/20 p-2 flex flex-col items-center justify-center"></div>
+<!-- Row 3 -->
+<div class="border border-outline-variant/20 p-2 flex flex-col items-center justify-center"></div>
+<div class="border border-outline-variant/20 p-2 flex flex-col items-center justify-center"></div>
+<!-- Row 4 -->
+<div class="border border-outline-variant/20 p-2 flex flex-col items-center justify-center"></div>
+<div class="border border-outline-variant/20 p-2 flex flex-col items-center justify-center"></div>
+<div class="border border-outline-variant/20 p-2 flex flex-col items-center justify-center">
+<div class="text-[10px] font-bold text-secondary">Asc</div>
+<div class="font-headline text-lg italic">Le</div>
+</div>
+<div class="border border-outline-variant/20 p-2 flex flex-col items-center justify-center"></div>
+</div>
+</div>
+<!-- Side Info -->
+<div class="lg:col-span-4 space-y-6">
+<div class="bg-surface-container-low p-6 rounded-xl">
+<h4 class="font-label text-xs uppercase tracking-[0.2em] font-extrabold text-secondary mb-4">Auspicious Factors</h4>
+<ul class="space-y-4">
+<li class="flex items-start space-x-3">
+<span class="material-symbols-outlined text-tertiary text-lg">check_circle</span>
+<div class="text-sm">
+<span class="font-bold">Gaja Kesari Yoga</span> active. High wisdom and social standing indicated.
+                                </div>
+</li>
+<li class="flex items-start space-x-3">
+<span class="material-symbols-outlined text-primary text-lg">info</span>
+<div class="text-sm">
+<span class="font-bold">Sade Sati</span> phase 2. Discipline required in financial dealings.
+                                </div>
+</li>
+</ul>
+</div>
+<div class="relative rounded-xl overflow-hidden aspect-video group">
+<img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" data-alt="Dreamy artistic composite of a telescope lens and an ancient stone astronomical observatory under a vast purple and gold nebula" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuY34ehX5j_vas6V7H3N08-A7o4yWEyUnHeJy5pGYKb1SvOvxzIs0nTlgruXz3o1Wam2UmKSvKd8-r2hjs6uPYERK9WrUfv1YWvndEMstfTe87fKbDUQ5Fk2zbeu5NwOSzLGpp-sgVQabkDN9KKu-YNzkwKw1FdsQHzIQKqV8YrOXOOQerJJRG8b7EzZ0CySNYcw52Gx6bthiQZN4O4jKPlBnitOjW0mO1hailngUeesrBWqXCE042_nH6p0zggWg6qvO6vQqYNAYO"/>
+<div class="absolute inset-0 bg-primary/20 mix-blend-multiply"></div>
+<div class="absolute bottom-4 left-4 text-white">
+<div class="text-[10px] uppercase font-bold tracking-widest mb-1">Archival Feed</div>
+<div class="font-headline italic text-lg">The Records of Bhrigu</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Mobile -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-end px-6 pb-6 pt-2 bg-[#F9F3EA]/80 dark:bg-stone-900/80 backdrop-blur-xl border-t border-[#8C250A]/10 z-50 rounded-t-3xl shadow-[0_-4px_24px_rgba(29,27,22,0.06)]">
+<a class="flex flex-col items-center justify-center bg-[#8C250A] dark:bg-orange-800 text-[#F9F3EA] rounded-full w-14 h-14 mb-2 shadow-lg scale-100 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-sans text-[8px] uppercase tracking-widest font-bold mt-0.5">Heavens</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#1D1B16]/50 dark:text-stone-500 pb-2" href="#">
+<span class="material-symbols-outlined" data-icon="schedule">schedule</span>
+<span class="font-sans text-[8px] uppercase tracking-widest font-bold mt-1">Timeline</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#1D1B16]/50 dark:text-stone-500 pb-2" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-sans text-[8px] uppercase tracking-widest font-bold mt-1">Library</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#1D1B16]/50 dark:text-stone-500 pb-2" href="#">
+<span class="material-symbols-outlined" data-icon="person_2">person_2</span>
+<span class="font-sans text-[8px] uppercase tracking-widest font-bold mt-1">Profile</span>
+</a>
+</nav>
+<!-- FAB Suppression: Not rendered here as per focus rules -->
+</body></html>

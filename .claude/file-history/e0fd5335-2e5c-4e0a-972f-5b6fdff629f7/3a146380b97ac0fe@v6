@@ -1,0 +1,110 @@
+# Frontend UX Overhaul — 7 Fixes
+
+## Context
+Screenshot audit revealed: duplicate buttons, missing user name, no divisional chart tabs, no language support, plain loading animation, no Vedic visual theme, feedback screen unreachable. All verified against actual code.
+
+## Fix 1: Remove Duplicate Buttons from ChartScreen
+**File:** `frontend/src/screens/ChartScreen.jsx` lines 888-965
+**Action:** Remove the entire block containing "Show Full Dasha Table", "Export Chart Data", "Generate 20-Year Life Report" buttons + the dasha table display + life report display. These already exist in ReportsScreen.jsx. Keep only: the auto-generating AI analysis report section.
+**Also remove:** The `lifeReport`, `isLoadingLife`, `showDashaTable`, `dashaTable` state variables and related imports that are now only used in ReportsScreen.
+**Verify:** Chart page should show ONLY: natal chart + dasha period + yogas + AI analysis. No export/dasha/20year buttons.
+
+## Fix 2: Show User Name in Chart Header
+**File:** `frontend/src/screens/ChartScreen.jsx` line 683
+**Action:** Change "Your Natal Chart" to include name from store/chartDigest.
+**Also fix backend:** In `api/routes/chart.py` and `backend/main.py`, ensure `name` is included in chart_digest response so frontend can display it.
+**Also fix store:** In `frontend/src/store.js`, ensure `birthData.name` or `chartDigest.name` persists the name entered in BirthEntry.
+**Verify:** Header shows "Praveen's Natal Chart" or "Your Natal Chart — Praveen"
+
+## Fix 3: Add D9/D10 Chart Tabs
+**File:** `frontend/src/screens/ChartScreen.jsx` + `frontend/src/components/ChartVisualization.jsx`
+**Action:** Add tab bar above the chart: `[Rasi (D1)] [Navamsa (D9)] [Dashamsa (D10)]`
+- ChartVisualization already renders a South Indian grid with planets
+- For D9: pass `navamsa.positions` instead of `planets` — same grid, different sign placements
+- For D10: compute D10 positions from planet longitudes (already in `divisional_charts.py`)
+- Add `chartType` prop to ChartVisualization: 'D1' | 'D9' | 'D10'
+- Each planet in D9/D10 shows the divisional sign instead of rasi sign
+- Mark Vargottama planets with a special indicator (dot/star) in D9 view
+**Verify:** Clicking D9 tab shows navamsa chart with correct sign placements. Clicking D10 shows career chart.
+
+## Fix 4: Speed Optimization — Reduce Generation Time
+**Actions across multiple files:**
+- **Spectrum caching:** `chart_spectrum.py` already caches per chart — verify it works for returning users
+- **Parallel LLM calls:** In `horoscope_engine.py`, the 3 intelligent chapters are generated sequentially (3 × 3 LLM calls = 9 sequential calls). Use `asyncio.gather()` to parallelize the 3 chapter topics
+- **Pre-warm embedding model:** In backend startup (`main.py`), call `_get_embedder()` during app initialization so first report doesn't wait for model load
+- **Reduce extraction prompt size:** The extraction prompt includes the full JSON chart (~80K chars). Trim to only the fields the LLM actually needs (planets, dasha_table, special_lagnas, jaimini_karakas, ashtakavarga) — skip the spectrum_insights in the extraction JSON since they're in the prediction prompt
+**Verify:** First report generation time drops from ~3 min to ~1.5 min. Second report for same chart is faster (cached spectrum).
+
+## Fix 5: Vedic Visual Theme — Ganesha + Kalachakra
+**Files:** `frontend/src/index.css` or new CSS, `ChartScreen.jsx`, `ReportsScreen.jsx`
+**Action:**
+- Add a subtle Ganesha SVG watermark behind the chart visualization (opacity 0.03-0.05)
+- Add kalachakra-inspired border pattern around the chart grid (subtle gold/copper geometric)
+- Loading animation: Replace plain spinner with a rotating mandala/yantra SVG animation
+- Report header: Add a small Om/Ganesha icon before "Vedic Astrology Report"
+- Card borders: Use subtle sacred geometry corners instead of plain rounded corners
+**Approach:** Create a `VedicTheme.jsx` component with SVG assets inline. Apply as backgrounds/overlays.
+**Verify:** Chart page has visible Vedic aesthetic. Loading shows mandala spinner. Report has sacred symbols.
+
+## Fix 6: Multi-Language Support (Telugu, Hindi, Tamil)
+**Files:** New `frontend/src/lib/translations.js`, modify `ChartVisualization.jsx`, `ChartScreen.jsx`
+**Action:**
+- Create translations dict: rasi names in 4 languages (English, Hindi, Telugu, Tamil)
+- Create translations dict: nakshatra names in 4 languages
+- Create translations dict: planet names in 4 languages
+- Add language selector (small dropdown) in the chart header or settings
+- Store preference in localStorage
+- ChartVisualization renders rasi name in selected language
+- Planet tooltips show name in selected language
+**Data needed:**
+  - Aries = मेष (Mesha) = మేషం (Mesham) = மேஷம் (Mesham)
+  - Sun = सूर्य (Surya) = సూర్యుడు (Suryudu) = சூரியன் (Suriyan)
+  - etc. for all 12 signs, 9 planets, 27 nakshatras
+**Verify:** Switching to Telugu shows తుల (Tula) instead of Libra in the chart center.
+
+## Fix 7: Loading Animation — Cosmic Mandala Spinner
+**File:** New `frontend/src/components/VedicLoader.jsx`
+**Action:** Create an SVG-based loading component:
+- Rotating outer ring (kalachakra wheel with 12 segments for rasis)
+- Inner pulsing circle (representing consciousness)
+- Text underneath: "Analyzing your cosmic blueprint..." or "Consulting classical texts..."
+- Used in: ChartScreen (during AI analysis), ReportsScreen (during 20-year generation)
+- Replace all `<Loader2 className="animate-spin" />` in report sections with `<VedicLoader />`
+**Verify:** Loading state shows beautiful mandala spinner instead of plain circle.
+
+## Bonus: Add Feedback to Nav
+**File:** `frontend/src/components/Nav.jsx` line 5-11
+**Action:** Add feedback tab back to NAV_ITEMS:
+```js
+{ path: '/feedback', label: 'Feedback', icon: ClipboardCheck, requiresChart: true },
+```
+**Verify:** Feedback tab visible in bottom nav after chart is computed.
+
+## Implementation Order
+1. Fix 1 (remove duplicates) — cleans up ChartScreen, makes other fixes easier
+2. Fix 2 (user name) — quick backend+frontend fix
+3. Bonus (feedback in nav) — one line change
+4. Fix 3 (D9/D10 tabs) — most complex UI change
+5. Fix 7 (mandala loader) — visual component
+6. Fix 5 (Vedic theme) — visual overlays
+7. Fix 6 (languages) — data + UI
+8. Fix 4 (speed) — backend optimization
+
+## Verification (Playwright)
+After each fix, run: `cd frontend && npx playwright test e2e/ --reporter=line`
+Take screenshot after each fix to confirm visual change.
+
+## Files Modified
+| File | Fixes |
+|------|-------|
+| `ChartScreen.jsx` | 1, 2, 3, 5, 7 |
+| `ChartVisualization.jsx` | 3, 6 |
+| `Nav.jsx` | Bonus |
+| `ReportsScreen.jsx` | 5, 7 |
+| `store.js` | 2 |
+| `api/routes/chart.py` | 2 |
+| `main.py` | 4 |
+| `horoscope_engine.py` | 4 |
+| New: `VedicLoader.jsx` | 7 |
+| New: `VedicTheme.jsx` | 5 |
+| New: `translations.js` | 6 |

@@ -1,0 +1,211 @@
+# Comprehensive Life Profiling + Feedback Analysis Agent
+
+## Context
+
+The system currently has only 5 static research questions (Q1-Q5: foreign, career, direction, children, partner). But BTRarch.md envisions **age-cohorted probes across 8 vargas** (D3/D4/D6/D7/D9/D10/D12/D24) and the v2 framework has **7-layer per-dasha-period validation**. Combined, this is a **full life-history profiling engine** — not 5 questions but 15-20+ questions adapted by age, each validating a specific divisional chart or dasha period.
+
+**Two-part problem:**
+1. **Profiling engine** — expand from 5 to 15+ age-aware questions covering all life domains (health, education, parents, property, personality, marriage timing, financial milestones, spiritual crises)
+2. **Analysis agent** — analyze feedback on ALL these questions to learn which rules work when
+
+## Architecture: Profiling → Validation → Learning
+
+```
+PROFILING: chart → age-aware questions → user confirms/denies → observable_profile
+ANALYSIS:  profile_facts + chart_data → per-rule accuracy → hypothesis → rule weights
+BTR:       life_events → constraint_windows → intersect → rectified_time
+AGENT:    feedback → rule_validations → 7-layer_scoring → rule_weights + hypotheses
+```
+
+## Part 1: Comprehensive Life Profiling Engine
+
+### Expand `vedic_research_engine.py` — from 5 to 15+ age-aware questions
+
+Currently only Q1-Q5 (foreign, career, direction, children, partner). Missing from BTRarch.md + v2:
+
+| # | Domain | Varga | Question | Age Group | Source |
+|---|--------|-------|----------|-----------|--------|
+| Q6 | Health | D6 | "Major injury, surgery, or chronic illness? Year?" | ALL | BTRarch Cohort A |
+| Q7 | Education | D24 | "Highest degree? Field change? Academic break? Year?" | Youth + YP | BTRarch Cohort A |
+| Q8 | Parents | D12 | "Father/mother major career shift, illness, or loss? Year?" | ALL | BTRarch Cohort A |
+| Q9 | Property | D4 | "Purchased home or major property? Year?" | Mature | BTRarch Cohort C |
+| Q10 | Marriage Timing | D9 | "Legal marriage year?" (separate from partner profile Q5) | YP + Mature | BTRarch Cohort B/C |
+| Q11 | Relocation | D4 | "Moved city/country? Year? Which direction?" | YP + Mature | BTRarch Cohort B |
+| Q12 | Personality | D1 | "Analytical/emotional/leader/balanced?" (cusp resolution) | ALL | BTRarch Run 4 |
+| Q13 | Financial | D2/H11 | "Year of biggest financial gain or loss?" | YP + Mature | v2 H11 BAV |
+| Q14 | Spiritual/Crisis | D8/H12 | "Major life crisis, spiritual awakening, near-death? Year?" | Mature | v2 H8/H12 |
+| Q15 | Siblings Detail | D3 | "Older siblings? Gender? Relationship quality?" | ALL | BTRarch Cohort A |
+| Q16 | Second Child | D7 | "Second child gender + year?" (if applicable) | Mature | BTRarch Run 3 |
+| Q17 | Vehicle | D16 | "Major vehicle purchase? Year?" | YP + Mature | BTRarch Cohort C |
+
+### Each question maps to:
+- **Varga chart**: D1/D3/D4/D6/D7/D9/D10/D12/D16/D24
+- **Scoring algorithm**: specific BAV thresholds + house lords + dasha alignment
+- **Validation rule**: what chart pattern should be present for this answer to be "accurate"
+- **Feedback target**: per-rule accuracy tracking in the analysis agent
+
+### Dasha-Period Validation (from v2 7-Layer Method)
+For each AD period in the 20-year window, the system generates a testable prediction:
+- "During Mercury-Venus AD (Jun 2025 – Feb 2028): career advancement expected (★★★★☆)"
+- User confirms: "Yes, got promoted in 2026" or "No, nothing happened"
+- This feeds per-dasha-combination accuracy back to the analysis agent
+
+### Files to modify:
+- `vedic_research_engine.py` — add Q6-Q17 scoring functions
+- `ResearchValidation.jsx` — add new question types (health, education, property, etc.)
+- `btr_engine.py` — already has some probes, unify with research engine
+- `life_context_engine.py` — use age weights to filter Q6-Q17 by relevance
+
+## Part 2: Feedback Analysis Agent — "Astro Data Scientist"
+
+(The agent analyzes feedback from ALL 17 questions, not just Q1-Q5)
+
+## New File: `backend/feedback_analysis_agent.py`
+
+### Data Structures
+- `RuleConditionKey` — composite key: (rule_key, domain, lagna, dasha_md, dasha_ad)
+- `ConditionalAccuracy` — per-rule-per-condition stats: total, accurate, partial, wrong, accuracy_rate + Wilson CI
+- `RuleReliabilityScore` — 7-layer score (mirrors `rate_dasha_period_7layer`)
+- `RuleConflict` — pair of contradicting rules + resolution
+- `Hypothesis` — LLM-generated explanation of why a rule failed + proposed condition
+- `RuleImprovement` — concrete proposal (add_condition, adjust_threshold, restrict_domain, deprecate)
+- `AnalysisResult` — complete output of one analysis run
+
+### FeedbackAnalysisAgent class — 7 phases
+
+**Phase 1: Load feedback + chart data**
+- Join `prediction_feedback` with `birth_data` via session_id to get chart_digest per feedback record
+- Parse `user_note` JSON for research validation answers + profile facts
+
+**Phase 2: Per-rule-per-condition accuracy**
+- Group by (rule_key, lagna, dasha_combo, domain)
+- Compute accuracy with **Wilson confidence interval** (safe for small samples)
+- Output: "Jupiter-MD_Saturn-AD works 91% for Cancer lagna, 38% for Aries"
+
+**Phase 3: 7-layer rule reliability scoring**
+| Layer | What | Score |
+|-------|------|-------|
+| 1 | Sample size (3/10/30+) | 0-2 |
+| 2 | Raw accuracy rate | 0-3 |
+| 3 | Condition specificity (does accuracy vary by lagna/dasha?) | 0-2 |
+| 4 | Conflict rate with other rules | 0-1 |
+| 5 | Dasha context correlation | 0-2 |
+| 6 | Planet strength correlation (via `compute_planet_effective_power`) | 0-2 |
+| 7 | Cross-domain consistency | 0-1 |
+
+Raw 0-13 → 1-5 stars (same convention as `rate_dasha_period_7layer`)
+
+**Phase 4: Conflict detection + resolution**
+- Reuse `horoscope_engine._rules_conflict()` pattern — find rules predicting opposite outcomes for same chart conditions
+- Resolve via hierarchy: match_rate > sample_size > recency > context-dependent
+- Uses `chart_reasoning.compute_planet_effective_power()` for yogakaraka > shadbala resolution
+
+**Phase 5: LLM hypothesis generation**
+- For rules with accuracy < 50%: batch chart comparisons (success vs failure cases)
+- LLM prompt shows chart conditions for both groups, asks for hypothesis
+- Output: "Rule X fails when Saturn shadbala < 1.0 rupas AND Rahu is in H10"
+- Uses `openai_client.get_openai_client()` with `FAST_MODEL`
+
+**Phase 6: Rule improvement proposals**
+- `ADD_CONDITION`: "Rule works for Cancer/Leo lagna only, add lagna filter"
+- `ADJUST_THRESHOLD`: "BAV threshold should be 28 not 24"
+- `RESTRICT_DOMAIN`: "Only accurate for foreign_settlement, not career"
+- `DEPRECATE`: "Accuracy < 25% across all conditions"
+
+**Phase 7: Persistence**
+- Write `rule_accuracy_weights.json` (extended format with per-rule weights)
+- Insert into `rule_analysis` DB table
+- VedicResearchEngine reads on next prediction
+
+### Trigger Mechanism
+- Background check every 6 hours (existing `_periodic_feedback_check`)
+- Auto-triggers when: 50+ new feedback samples, or 30+ days since last run, or accuracy drift > 10%
+- Manual trigger via `POST /api/ml/rule-analysis/run`
+
+## New DB Table: `rule_analysis`
+```sql
+CREATE TABLE IF NOT EXISTS rule_analysis (
+    id SERIAL PRIMARY KEY,
+    run_id TEXT NOT NULL,
+    started_at TIMESTAMP NOT NULL,
+    completed_at TIMESTAMP,
+    status TEXT DEFAULT 'pending',
+    feedback_count INT DEFAULT 0,
+    rules_analyzed INT DEFAULT 0,
+    conflicts_found INT DEFAULT 0,
+    hypotheses_generated INT DEFAULT 0,
+    improvements_proposed INT DEFAULT 0,
+    conditional_accuracies JSONB,
+    reliability_scores JSONB,
+    conflicts JSONB,
+    hypotheses JSONB,
+    improvements JSONB,
+    rule_weights JSONB,
+    created_at TIMESTAMP DEFAULT NOW()
+);
+```
+
+## Modifications to Existing Files
+
+### `backend/deep_matrix/feedback_bridge.py`
+- Add `compute_rule_accuracy_by_condition()` — groups by (rule, lagna, dasha, domain)
+- Add `load_feedback_with_chart_data()` — joins feedback with chart_digest
+
+### `backend/vedic_research_engine.py`
+- `_load_accuracy_weights()` (line 1242): read extended format with per-rule `rule_weights`
+- `_adjust_confidence_from_feedback()` (line 1295): apply per-rule lagna-specific adjustments, not just domain-level
+- Store `_rule_weights` dict on self, use in confidence adjustment
+
+### `backend/main.py`
+- `POST /api/ml/rule-analysis/run` — trigger full analysis (background task)
+- `GET /api/ml/rule-analysis` — get latest analysis results
+- `GET /api/ml/rule-analysis/{rule_key}` — get detail for specific rule
+- Wire into existing `_periodic_feedback_check()` background task
+
+### `backend/database.py`
+- Add `rule_analysis` table creation in `get_pool()`
+
+## Existing Code to Reuse
+
+| Component | File:Line | Reuse For |
+|-----------|-----------|-----------|
+| `calculate_dasha_match_score()` | `retrospective_scoring.py` | Phase 2: match prediction → outcome |
+| `calculate_confidence_adjustment()` | `retrospective_scoring.py` | Phase 3: compute confidence deltas |
+| `EVENT_VALIDATION_WEIGHTS` | `retrospective_scoring.py` | Phase 2: weight events by type |
+| `rate_dasha_period_7layer()` | `vedic_research_engine.py:470` | Phase 3: template for 7-layer scoring |
+| `_rules_conflict()` | `horoscope_engine.py:1311` | Phase 4: detect contradicting rules |
+| `_resolve_conflict()` | `horoscope_engine.py:1330` | Phase 4: resolve via astrological hierarchy |
+| `compute_planet_effective_power()` | `chart_reasoning.py:273` | Phase 4+6: planet strength for resolution |
+| `ComprehensiveFeatureInterpreter` | `deep_matrix/feature_interpreter.py` | Phase 5: explain features in human terms |
+| `FeedbackBridge.load_feedback_from_db()` | `deep_matrix/feedback_bridge.py:61` | Phase 1: base data loading |
+
+## Implementation Order
+
+### Phase A: Comprehensive Profiling (Part 1)
+1. Add Q6-Q17 scoring functions to `vedic_research_engine.py` (health, education, parents, property, marriage timing, relocation, personality, financial, spiritual, siblings detail, second child, vehicle)
+2. Add dasha-period validation generator — for each AD in 20yr window, create a testable prediction with star rating
+3. Update `ResearchValidation.jsx` — render new question types with domain-specific icons + answer types
+4. Update `/api/research/analyze` to return Q6-Q17 results
+5. Update `/api/research/validate` to accept Q6-Q17 answers
+6. Unify BTR probes with research profiling — both systems share the same question pool, BTR uses varga constraints while profiling uses accuracy tracking
+
+### Phase B: Analysis Agent (Part 2) — DONE
+1. ~~DB table + `feedback_bridge.py` extensions~~ ✓
+2. ~~`feedback_analysis_agent.py` 7-phase pipeline~~ ✓
+3. ~~`vedic_research_engine.py` per-rule weights~~ ✓
+4. ~~`main.py` API endpoints + background trigger~~ ✓
+
+### Phase C: Integration
+1. Wire profiling answers → observable_profile for all 17 questions (not just Q1-Q5)
+2. Wire analysis results → LLM prompt injection (rule-level accuracy notes per prediction)
+3. Add dasha-period feedback UI in ReportsScreen — after viewing each period, user can confirm/deny
+4. Dashboard view: `/api/ml/rule-analysis` results shown in Feedback screen
+
+## Verification
+1. Create a chart → Reports screen shows 10+ profiling questions (age-appropriate)
+2. Answer all → profile built with health, education, parents, property, etc.
+3. Trigger analysis: `POST /api/ml/rule-analysis/run?force=true`
+4. Check results: `GET /api/ml/rule-analysis` — per-question accuracy across all 17 domains
+5. Submit same chart with different answers → re-analyze → weights update
+6. Generate report → verify LLM prompt includes "Q7 education: 82% accuracy" notes
+7. Test with different age groups → verify youth gets D24/D6 questions, mature gets D7/D4/D16

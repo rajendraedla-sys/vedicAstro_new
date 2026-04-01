@@ -1,0 +1,683 @@
+"""
+Chart Spectrum Analyzer — Deep Matrix Analysis Against RAG.
+
+Like passing sunlight through a prism to reveal true colors, this module
+decomposes a chart into ~150 atomic patterns and queries the ENTIRE
+knowledge base for each one. The result is a complete "spectrum" of
+everything the 186 classical texts say about THIS specific chart.
+
+Architecture:
+  1. DECOMPOSE: Extract every meaningful pattern from the chart
+     - Planet-in-sign (9), planet-in-house (9), planet-in-nakshatra (9)
+     - Vedic aspects (Mars 4/8, Jupiter 5/9, Saturn 3/10, all 7th)
+     - Conjunctions (planets in same house)
+     - House lord placements (12 lords × actual house)
+     - Yogakaraka interactions
+     - Rahu/Ketu axis patterns
+     - Combustion pairs, retrograde effects
+     - D9 navamsa positions, D10 dashamsa positions
+     - Dasha lord interactions with houses
+  2. QUERY: Batch-search Qdrant for ALL patterns (~150 queries)
+  3. COLLECT: Merge all results into a single scored knowledge pool
+  4. FILTER: Any topic pulls from this pre-computed spectrum
+
+Usage:
+    spectrum = ChartSpectrum(chart_digest)
+    spectrum.compute()  # ~3-5 seconds, runs once per chart
+    career_knowledge = spectrum.filter_by_topic("career", top_k=10)
+    marriage_knowledge = spectrum.filter_by_topic("marriage", top_k=10)
+"""
+
+import logging
+from typing import Dict, List, Tuple, Optional, Set
+from dataclasses import dataclass, field
+from collections import defaultdict
+
+logger = logging.getLogger(__name__)
+
+SIGN_LORDS = {
+    "Aries": "Mars", "Taurus": "Venus", "Gemini": "Mercury", "Cancer": "Moon",
+    "Leo": "Sun", "Virgo": "Mercury", "Libra": "Venus", "Scorpio": "Mars",
+    "Sagittarius": "Jupiter", "Capricorn": "Saturn", "Aquarius": "Saturn", "Pisces": "Jupiter"
+}
+SIGN_ORDER = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo",
+              "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"]
+
+HOUSE_TOPICS = {
+    1: ["personality", "health", "self"], 2: ["wealth", "family", "speech"],
+    3: ["courage", "siblings", "communication"], 4: ["education", "mother", "property", "happiness"],
+    5: ["children", "intelligence", "creativity", "education"], 6: ["enemies", "health", "service", "competition"],
+    7: ["marriage", "partnership", "spouse", "business"], 8: ["longevity", "transformation", "occult", "inheritance"],
+    9: ["fortune", "father", "dharma", "travel", "higher_education"], 10: ["career", "profession", "authority", "fame"],
+    11: ["gains", "income", "friends", "ambitions"], 12: ["losses", "foreign", "spirituality", "isolation", "expenses"]
+}
+
+# Vedic aspect rules: every planet aspects 7th; Mars also 4th/8th; Jupiter 5th/9th; Saturn 3rd/10th
+SPECIAL_ASPECTS = {
+    "Mars": [4, 7, 8], "Jupiter": [5, 7, 9], "Saturn": [3, 7, 10],
+    "Rahu": [5, 7, 9], "Ketu": [5, 7, 9],
+}
+
+YOGAKARAKA = {
+    "Aries": None, "Taurus": "Saturn", "Gemini": None, "Cancer": "Mars",
+    "Leo": "Mars", "Virgo": None, "Libra": "Saturn", "Scorpio": None,
+    "Sagittarius": None, "Capricorn": "Venus", "Aquarius": "Venus", "Pisces": None
+}
+
+EXALTATION = {"Sun": "Aries", "Moon": "Taurus", "Mars": "Capricorn", "Mercury": "Virgo",
+              "Jupiter": "Cancer", "Venus": "Pisces", "Saturn": "Libra"}
+DEBILITATION = {"Sun": "Libra", "Moon": "Scorpio", "Mars": "Cancer", "Mercury": "Pisces",
+                "Jupiter": "Capricorn", "Venus": "Virgo", "Saturn": "Aries"}
+
+COMBUSTION_ORBS = {"Moon": 12, "Mars": 17, "Mercury": 14, "Jupiter": 11, "Venus": 10, "Saturn": 15}
+
+
+@dataclass
+class SpectrumEntry:
+    """One piece of knowledge matched to a chart pattern."""
+    text: str
+    score: float
+    pattern: str          # The chart pattern that triggered this match
+    pattern_type: str     # planet_sign, aspect, conjunction, lord_placement, yoga, etc.
+    source: str
+    houses_involved: List[int] = field(default_factory=list)
+    planets_involved: List[str] = field(default_factory=list)
+    topics: List[str] = field(default_factory=list)  # Derived from houses_involved
+
+
+@dataclass
+class ChartPattern:
+    """An atomic chart pattern to query against knowledge base."""
+    query: str
+    pattern_type: str
+    houses: List[int] = field(default_factory=list)
+    planets: List[str] = field(default_factory=list)
+    priority: float = 1.0  # Higher = more important pattern
+
+
+class ChartSpectrum:
+    """Decomposes a chart into patterns and queries entire knowledge base."""
+
+    def __init__(self, chart: dict):
+        self.chart = chart
+        self.lagna = chart.get("lagna", chart.get("ascendant", ""))
+        self.planets = chart.get("planets", {})
+        self.active_dasha = chart.get("active_dasha", {})
+        self.md_lord = self.active_dasha.get("maha_dasha", "")
+        self.ad_lord = self.active_dasha.get("antar_dasha", "")
+
+        self._patterns: List[ChartPattern] = []
+        self._spectrum: List[SpectrumEntry] = []
+        self._computed = False
+
+    def _house_sign(self, house: int) -> str:
+        if self.lagna in SIGN_ORDER:
+            return SIGN_ORDER[(SIGN_ORDER.index(self.lagna) + house - 1) % 12]
+        return ""
+
+    def _house_lord(self, house: int) -> str:
+        return SIGN_LORDS.get(self._house_sign(house), "")
+
+    def _planet_houses_ruled(self, planet: str) -> List[int]:
+        if planet in ("Rahu", "Ketu"):
+            return []
+        if self.lagna not in SIGN_ORDER:
+            return []
+        lagna_idx = SIGN_ORDER.index(self.lagna)
+        houses = []
+        for sign, lord in SIGN_LORDS.items():
+            if lord == planet:
+                h = ((SIGN_ORDER.index(sign) - lagna_idx) % 12) + 1
+                houses.append(h)
+        return sorted(houses)
+
+    # ── PHASE 1: DECOMPOSE ────────────────────────────────────────────────
+
+    def decompose(self):
+        """Extract ALL meaningful patterns from the chart."""
+        self._patterns = []
+        self._add_planet_placements()
+        self._add_aspects()
+        self._add_conjunctions()
+        self._add_lord_placements()
+        self._add_yogakaraka_patterns()
+        self._add_rahu_ketu_patterns()
+        self._add_combustion_patterns()
+        self._add_retrograde_patterns()
+        self._add_dasha_patterns()
+        self._add_divisional_patterns()
+        self._add_stellium_patterns()
+        logger.info(f"Decomposed chart into {len(self._patterns)} atomic patterns")
+
+    def _add_planet_placements(self):
+        """9 planets × (sign + house + nakshatra) = ~27 patterns."""
+        for pname, pdata in self.planets.items():
+            if pname == "Lagna" or not isinstance(pdata, dict):
+                continue
+            sign = pdata.get("sign", "")
+            house = pdata.get("house", 0)
+            nak = pdata.get("nakshatra", "")
+            dignity = ""
+            if sign == EXALTATION.get(pname, ""):
+                dignity = "exalted"
+            elif sign == DEBILITATION.get(pname, ""):
+                dignity = "debilitated"
+
+            # Planet in sign
+            if sign:
+                q = f"{pname} in {sign}"
+                if dignity:
+                    q += f" {dignity}"
+                self._patterns.append(ChartPattern(
+                    query=q, pattern_type="planet_sign",
+                    houses=[house], planets=[pname], priority=1.0
+                ))
+
+            # Planet in house
+            if house:
+                topics = HOUSE_TOPICS.get(house, [])
+                self._patterns.append(ChartPattern(
+                    query=f"{pname} in {house}th house {' '.join(topics[:2])}",
+                    pattern_type="planet_house",
+                    houses=[house], planets=[pname], priority=1.2
+                ))
+
+            # Planet in nakshatra
+            if nak:
+                self._patterns.append(ChartPattern(
+                    query=f"{pname} in {nak} nakshatra characteristics",
+                    pattern_type="planet_nakshatra",
+                    houses=[house], planets=[pname], priority=0.8
+                ))
+
+    def _add_aspects(self):
+        """Vedic aspects: every planet 7th, Mars 4/8, Jupiter 5/9, Saturn 3/10."""
+        for pname, pdata in self.planets.items():
+            if pname == "Lagna" or not isinstance(pdata, dict):
+                continue
+            house = pdata.get("house", 0)
+            if not house:
+                continue
+
+            aspect_houses = SPECIAL_ASPECTS.get(pname, [7])
+            if 7 not in aspect_houses:
+                aspect_houses = [7] + aspect_houses
+
+            for asp in aspect_houses:
+                target_house = ((house - 1 + asp) % 12) + 1
+                target_topics = HOUSE_TOPICS.get(target_house, [])
+
+                # Check if any planet is in the aspected house
+                aspected_planets = [p for p, d in self.planets.items()
+                                    if isinstance(d, dict) and d.get("house") == target_house and p != "Lagna"]
+
+                if aspected_planets:
+                    for ap in aspected_planets:
+                        self._patterns.append(ChartPattern(
+                            query=f"{pname} aspects {ap} in {target_house}th house {target_topics[0] if target_topics else ''}",
+                            pattern_type="aspect",
+                            houses=[house, target_house], planets=[pname, ap],
+                            priority=1.3 if asp != 7 else 1.0
+                        ))
+                else:
+                    self._patterns.append(ChartPattern(
+                        query=f"{pname} aspects {target_house}th house {target_topics[0] if target_topics else ''}",
+                        pattern_type="aspect_house",
+                        houses=[house, target_house], planets=[pname],
+                        priority=0.7
+                    ))
+
+    def _add_conjunctions(self):
+        """Planets in same house."""
+        house_planets = defaultdict(list)
+        for pname, pdata in self.planets.items():
+            if pname == "Lagna" or not isinstance(pdata, dict):
+                continue
+            h = pdata.get("house", 0)
+            if h:
+                house_planets[h].append(pname)
+
+        for house, plist in house_planets.items():
+            if len(plist) >= 2:
+                for i in range(len(plist)):
+                    for j in range(i + 1, len(plist)):
+                        topics = HOUSE_TOPICS.get(house, [])
+                        self._patterns.append(ChartPattern(
+                            query=f"{plist[i]} conjunct {plist[j]} in {house}th house {topics[0] if topics else ''}",
+                            pattern_type="conjunction",
+                            houses=[house], planets=[plist[i], plist[j]],
+                            priority=1.5  # Conjunctions are very important
+                        ))
+
+    def _add_lord_placements(self):
+        """12 house lords × actual placement house."""
+        for house in range(1, 13):
+            lord = self._house_lord(house)
+            if not lord or lord not in self.planets:
+                continue
+            pdata = self.planets[lord]
+            if not isinstance(pdata, dict):
+                continue
+            placed_house = pdata.get("house", 0)
+            placed_sign = pdata.get("sign", "")
+            if placed_house:
+                topics = HOUSE_TOPICS.get(house, [])
+                placed_topics = HOUSE_TOPICS.get(placed_house, [])
+                self._patterns.append(ChartPattern(
+                    query=f"{house}th lord {lord} in {placed_house}th house {placed_sign} {topics[0] if topics else ''} {placed_topics[0] if placed_topics else ''}",
+                    pattern_type="lord_placement",
+                    houses=[house, placed_house], planets=[lord],
+                    priority=1.4  # Lord placements are very important
+                ))
+
+    def _add_yogakaraka_patterns(self):
+        """Yogakaraka planet's placement and aspects."""
+        yk = YOGAKARAKA.get(self.lagna)
+        if not yk or yk not in self.planets:
+            return
+        pdata = self.planets[yk]
+        if not isinstance(pdata, dict):
+            return
+        house = pdata.get("house", 0)
+        sign = pdata.get("sign", "")
+        houses_ruled = self._planet_houses_ruled(yk)
+
+        self._patterns.append(ChartPattern(
+            query=f"yogakaraka {yk} in {sign} {house}th house {self.lagna} lagna effects",
+            pattern_type="yogakaraka",
+            houses=[house] + houses_ruled, planets=[yk],
+            priority=2.0  # Highest priority
+        ))
+
+    def _add_rahu_ketu_patterns(self):
+        """Rahu and Ketu house-specific patterns."""
+        for node in ["Rahu", "Ketu"]:
+            pdata = self.planets.get(node, {})
+            if not isinstance(pdata, dict):
+                continue
+            house = pdata.get("house", 0)
+            sign = pdata.get("sign", "")
+            if house:
+                topics = HOUSE_TOPICS.get(house, [])
+                self._patterns.append(ChartPattern(
+                    query=f"{node} in {house}th house {sign} {' '.join(topics[:3])}",
+                    pattern_type="rahu_ketu",
+                    houses=[house], planets=[node],
+                    priority=1.6  # Nodes are very important
+                ))
+
+        # Axis pattern
+        rahu_h = self.planets.get("Rahu", {}).get("house", 0)
+        ketu_h = self.planets.get("Ketu", {}).get("house", 0)
+        if rahu_h and ketu_h:
+            self._patterns.append(ChartPattern(
+                query=f"Rahu Ketu axis {rahu_h}th {ketu_h}th house karmic pattern",
+                pattern_type="nodal_axis",
+                houses=[rahu_h, ketu_h], planets=["Rahu", "Ketu"],
+                priority=1.5
+            ))
+
+    def _add_combustion_patterns(self):
+        """Planets combust (close to Sun)."""
+        sun = self.planets.get("Sun", {})
+        sun_long = sun.get("longitude", 0) if isinstance(sun, dict) else 0
+        if not sun_long:
+            return
+        for pname, orb in COMBUSTION_ORBS.items():
+            pdata = self.planets.get(pname, {})
+            if not isinstance(pdata, dict):
+                continue
+            plong = pdata.get("longitude", 0)
+            if not plong:
+                continue
+            dist = abs(plong - sun_long)
+            if dist > 180:
+                dist = 360 - dist
+            if dist < orb:
+                house = pdata.get("house", 0)
+                self._patterns.append(ChartPattern(
+                    query=f"{pname} combust Sun {dist:.0f} degrees effects weakened",
+                    pattern_type="combustion",
+                    houses=[house], planets=[pname, "Sun"],
+                    priority=1.3
+                ))
+
+    def _add_retrograde_patterns(self):
+        """Retrograde planets."""
+        for pname, pdata in self.planets.items():
+            if not isinstance(pdata, dict) or pname == "Lagna":
+                continue
+            if pdata.get("retrograde"):
+                house = pdata.get("house", 0)
+                sign = pdata.get("sign", "")
+                self._patterns.append(ChartPattern(
+                    query=f"{pname} retrograde in {house}th house {sign} effects delayed",
+                    pattern_type="retrograde",
+                    houses=[house], planets=[pname],
+                    priority=1.1
+                ))
+
+    def _add_dasha_patterns(self):
+        """Current dasha lords' interactions with chart."""
+        for level, lord in [("Mahadasha", self.md_lord), ("Antardasha", self.ad_lord)]:
+            if not lord:
+                continue
+            houses_ruled = self._planet_houses_ruled(lord)
+            pdata = self.planets.get(lord, {})
+            house = pdata.get("house", 0) if isinstance(pdata, dict) else 0
+
+            self._patterns.append(ChartPattern(
+                query=f"{lord} {level} lord in {house}th house ruling {houses_ruled} effects results timing",
+                pattern_type="dasha",
+                houses=houses_ruled + ([house] if house else []),
+                planets=[lord],
+                priority=1.8  # Dasha is very important
+            ))
+
+            # Dasha lord combination
+            if self.md_lord and self.ad_lord and level == "Antardasha":
+                self._patterns.append(ChartPattern(
+                    query=f"{self.md_lord} Mahadasha {self.ad_lord} Antardasha effects events timing",
+                    pattern_type="dasha_combination",
+                    houses=houses_ruled, planets=[self.md_lord, self.ad_lord],
+                    priority=1.9
+                ))
+
+    def _add_divisional_patterns(self):
+        """D9 navamsa and D10 dashamsa positions for key planets."""
+        d9 = self.chart.get("d9_positions", self.chart.get("navamsa", {}))
+        if d9:
+            for pname in ["Venus", "Jupiter", "Moon", "Sun"]:
+                d9p = d9.get(pname, {})
+                if isinstance(d9p, dict) and d9p.get("d9_sign"):
+                    varg = "Vargottama" if d9p.get("is_vargottama") else ""
+                    self._patterns.append(ChartPattern(
+                        query=f"{pname} in navamsa D9 {d9p['d9_sign']} {varg} marriage spouse quality",
+                        pattern_type="navamsa",
+                        houses=[7, 5], planets=[pname],
+                        priority=1.2
+                    ))
+
+    def _add_stellium_patterns(self):
+        """3+ planets in one house."""
+        house_planets = defaultdict(list)
+        for pname, pdata in self.planets.items():
+            if pname == "Lagna" or not isinstance(pdata, dict):
+                continue
+            h = pdata.get("house", 0)
+            if h:
+                house_planets[h].append(pname)
+
+        for house, plist in house_planets.items():
+            if len(plist) >= 3:
+                topics = HOUSE_TOPICS.get(house, [])
+                self._patterns.append(ChartPattern(
+                    query=f"stellium {len(plist)} planets {' '.join(plist)} in {house}th house {self._house_sign(house)} {' '.join(topics[:2])}",
+                    pattern_type="stellium",
+                    houses=[house], planets=plist,
+                    priority=1.7
+                ))
+
+    # ── PHASE 2: QUERY ────────────────────────────────────────────────────
+
+    def compute(self):
+        """Decompose chart and batch-query knowledge base in ONE pass.
+
+        Architecture:
+        1. Decompose → 70+ patterns (query strings)
+        2. Batch encode ALL queries in ONE model.encode() call (~1s for 70 vectors)
+        3. Batch query Qdrant with ALL vectors at once (2 calls: rules + chunks)
+        4. Map results back to patterns
+        """
+        import time
+        start = time.time()
+        self.decompose()
+
+        try:
+            from qdrant_rag import _get_embedder, _get_qdrant
+            from qdrant_client.models import QueryRequest
+
+            embedder = _get_embedder()
+            client = _get_qdrant()
+
+            if not embedder or not client:
+                logger.warning("ChartSpectrum: embedder or Qdrant not available")
+                self._computed = True
+                return
+        except Exception as e:
+            logger.warning(f"ChartSpectrum: setup failed: {e}")
+            self._computed = True
+            return
+
+        total = len(self._patterns)
+        queries = [p.query for p in self._patterns]
+
+        # STEP 1: Batch encode ALL queries at once (~1 second)
+        t1 = time.time()
+        vectors = embedder.encode(queries, show_progress_bar=False, batch_size=64)
+        t2 = time.time()
+        logger.info(f"ChartSpectrum: encoded {total} queries in {t2-t1:.1f}s")
+
+        # STEP 2: Batch query Qdrant — rules collection
+        try:
+            batch_requests = [
+                QueryRequest(query=vec.tolist(), limit=3, score_threshold=0.3, with_payload=True)
+                for vec in vectors
+            ]
+            rules_results = client.query_batch_points(
+                collection_name="jyotish_rules",
+                requests=batch_requests,
+            )
+            t3 = time.time()
+            logger.info(f"ChartSpectrum: rules batch query in {t3-t2:.1f}s")
+
+            for i, (pattern, result) in enumerate(zip(self._patterns, rules_results)):
+                for point in result.points:
+                    p = point.payload
+                    if not p:
+                        continue
+                    self._spectrum.append(SpectrumEntry(
+                        text=p.get("text", ""),
+                        score=point.score * pattern.priority,
+                        pattern=pattern.query,
+                        pattern_type=pattern.pattern_type,
+                        source=p.get("source", ""),
+                        houses_involved=pattern.houses,
+                        planets_involved=pattern.planets,
+                        topics=self._houses_to_topics(pattern.houses),
+                    ))
+        except Exception as e:
+            logger.warning(f"ChartSpectrum: rules batch failed: {e}")
+
+        # STEP 3: Batch query Qdrant — chunks collection
+        try:
+            chunk_requests = [
+                QueryRequest(query=vec.tolist(), limit=2, score_threshold=0.35, with_payload=True)
+                for vec in vectors
+            ]
+            chunks_results = client.query_batch_points(
+                collection_name="jyotish_chunks",
+                requests=chunk_requests,
+            )
+            t4 = time.time()
+            logger.info(f"ChartSpectrum: chunks batch query in {t4-t3:.1f}s")
+
+            for i, (pattern, result) in enumerate(zip(self._patterns, chunks_results)):
+                for point in result.points:
+                    p = point.payload
+                    if not p:
+                        continue
+                    self._spectrum.append(SpectrumEntry(
+                        text=p.get("text", ""),
+                        score=point.score * pattern.priority,
+                        pattern=pattern.query,
+                        pattern_type=pattern.pattern_type,
+                        source=p.get("doc_id", p.get("source", "")),
+                        houses_involved=pattern.houses,
+                        planets_involved=pattern.planets,
+                        topics=self._houses_to_topics(pattern.houses),
+                    ))
+        except Exception as e:
+            logger.warning(f"ChartSpectrum: chunks batch failed: {e}")
+
+        # STEP 4: Deduplicate
+        self._deduplicate()
+        self._computed = True
+        elapsed = time.time() - start
+        logger.info(f"ChartSpectrum: {total} patterns → {len(self._spectrum)} entries in {elapsed:.1f}s")
+        logger.info(f"ChartSpectrum: collected {len(self._spectrum)} unique knowledge entries")
+
+    def _houses_to_topics(self, houses: List[int]) -> List[str]:
+        topics = set()
+        for h in houses:
+            topics.update(HOUSE_TOPICS.get(h, []))
+        return list(topics)
+
+    def _deduplicate(self):
+        """Remove duplicate texts, keeping highest score."""
+        seen: Dict[str, SpectrumEntry] = {}
+        for entry in self._spectrum:
+            key = entry.text[:100].lower().strip()
+            if key not in seen or entry.score > seen[key].score:
+                seen[key] = entry
+        self._spectrum = sorted(seen.values(), key=lambda e: -e.score)
+
+    # ── PHASE 3: FILTER ───────────────────────────────────────────────────
+
+    def filter_by_topic(self, topic: str, top_k: int = 10) -> List[SpectrumEntry]:
+        """Filter spectrum for a specific topic."""
+        if not self._computed:
+            self.compute()
+
+        topic_lower = topic.lower().replace("_", " ").split()[0]
+
+        # Match by: topic in entry.topics OR topic keyword in text
+        matches = []
+        for entry in self._spectrum:
+            relevance = 0.0
+
+            # Direct topic match
+            if any(topic_lower in t.lower() for t in entry.topics):
+                relevance += 0.3
+
+            # Topic keyword in text
+            if topic_lower in entry.text.lower():
+                relevance += 0.2
+
+            # Dasha lord boost
+            if self.md_lord and self.md_lord.lower() in entry.text.lower():
+                relevance += 0.15
+            if self.ad_lord and self.ad_lord.lower() in entry.text.lower():
+                relevance += 0.10
+
+            # Pattern priority
+            relevance += entry.score * 0.3
+
+            if relevance > 0.15:
+                matches.append((entry, relevance))
+
+        matches.sort(key=lambda x: -x[1])
+        return [m[0] for m in matches[:top_k]]
+
+    def filter_by_house(self, house: int, top_k: int = 10) -> List[SpectrumEntry]:
+        """Filter spectrum for a specific house."""
+        if not self._computed:
+            self.compute()
+        matches = [e for e in self._spectrum if house in e.houses_involved]
+        return sorted(matches, key=lambda e: -e.score)[:top_k]
+
+    def filter_by_planet(self, planet: str, top_k: int = 10) -> List[SpectrumEntry]:
+        """Filter spectrum for a specific planet."""
+        if not self._computed:
+            self.compute()
+        matches = [e for e in self._spectrum if planet in e.planets_involved]
+        return sorted(matches, key=lambda e: -e.score)[:top_k]
+
+    def get_pattern_summary(self) -> Dict:
+        """Summary of what patterns were analyzed."""
+        if not self._computed:
+            return {"status": "not computed"}
+        by_type = defaultdict(int)
+        for p in self._patterns:
+            by_type[p.pattern_type] += 1
+        return {
+            "total_patterns": len(self._patterns),
+            "total_knowledge_entries": len(self._spectrum),
+            "patterns_by_type": dict(by_type),
+        }
+
+    def format_for_llm(self, topic: str, max_tokens: int = 2000) -> str:
+        """Format filtered spectrum as a knowledge block for LLM prompt."""
+        entries = self.filter_by_topic(topic, top_k=15)
+        if not entries:
+            return ""
+
+        lines = [f"=== DEEP CHART ANALYSIS: {len(entries)} findings from 186 classical texts ==="]
+
+        # Group by pattern type for readability
+        by_type = defaultdict(list)
+        for e in entries:
+            by_type[e.pattern_type].append(e)
+
+        type_labels = {
+            "yogakaraka": "YOGAKARAKA",
+            "dasha": "DASHA ACTIVATION",
+            "dasha_combination": "DASHA COMBINATION",
+            "conjunction": "CONJUNCTIONS",
+            "aspect": "ASPECTS",
+            "lord_placement": "HOUSE LORD PLACEMENTS",
+            "planet_house": "PLANET IN HOUSE",
+            "planet_sign": "PLANET IN SIGN",
+            "rahu_ketu": "RAHU/KETU INFLUENCE",
+            "nodal_axis": "KARMIC AXIS",
+            "combustion": "COMBUSTION",
+            "retrograde": "RETROGRADE EFFECTS",
+            "stellium": "STELLIUM",
+            "navamsa": "NAVAMSA (D9)",
+        }
+
+        # Priority ordering: yogakaraka > dasha > conjunction > aspect > lord > rest
+        type_order = ["yogakaraka", "dasha", "dasha_combination", "conjunction",
+                      "stellium", "rahu_ketu", "nodal_axis", "aspect", "lord_placement",
+                      "combustion", "retrograde", "planet_house", "planet_sign",
+                      "navamsa", "aspect_house", "planet_nakshatra"]
+
+        for ptype in type_order:
+            type_entries = by_type.get(ptype, [])
+            if not type_entries:
+                continue
+            label = type_labels.get(ptype, ptype.upper())
+            lines.append(f"\n[{label}]")
+            for e in type_entries[:3]:
+                lines.append(f"  Pattern: {e.pattern}")
+                lines.append(f"  Finding: {e.text[:300]}")
+                if e.source:
+                    lines.append(f"  Source: {e.source}")
+
+        result = "\n".join(lines)
+        # Token budget
+        if len(result) > max_tokens * 4:
+            result = result[:max_tokens * 4] + "\n... (spectrum truncated)"
+        return result
+
+
+# ── Singleton cache (per chart) ───────────────────────────────────────────
+
+_cache: Dict[str, ChartSpectrum] = {}
+
+def get_chart_spectrum(chart: dict) -> ChartSpectrum:
+    """Get or compute spectrum for a chart. Cached by lagna + planet positions."""
+    # Simple cache key from lagna + planet positions
+    planets = chart.get("planets", {})
+    key_parts = [chart.get("lagna", "")]
+    for p in sorted(planets.keys()):
+        d = planets[p]
+        if isinstance(d, dict):
+            key_parts.append(f"{p}{d.get('house', 0)}")
+    cache_key = "_".join(key_parts)
+
+    if cache_key not in _cache:
+        spectrum = ChartSpectrum(chart)
+        spectrum.compute()
+        _cache[cache_key] = spectrum
+    return _cache[cache_key]

@@ -1,0 +1,115 @@
+# JyotishAI: Reference Report Quality Gap Fix
+
+## Context
+
+The reference report (`vedic_report_aquarius_2001.html`) demonstrates premium Vedic astrology analysis with 7-layer depth. Our system computes most of the data but fails to deliver it to the LLM. 13 specific gaps identified across 3 layers: Data, Reasoning, and Presentation.
+
+## The 13 Gaps (grouped by layer)
+
+### DATA LAYER (Gaps 1-3) — Data exists but isn't exported to LLM
+
+**Gap 1: D9 Flags Per Planet** — `is_vargottama`, `is_pushkara`, `is_mrityu_bhaga`, `d9_dignity`
+- Reference: "Sun VARGOTTAMA + PUSHKARA in D9" cited in every period
+- Our system: `divisional_charts.py` computes these but `chart_service.py` exports only `vargottama_planets` list, not per-planet flags
+- Fix: In `chart_service.py::compute_enhanced_chart()`, expand navamsa export so each planet has `{is_vargottama, is_pushkara, is_mrityu_bhaga, d9_sign, d9_dignity}`
+
+**Gap 2: BAV Per Planet Per House** — Bhinnashtakavarga individual scores
+- Reference: "Saturn BAV in H4 = 7 (excellent — single highest score in chart)" — BAV is the key decision-maker
+- Our system: `ashtakavarga.py` computes BAV but `chart_service.py` exports simplified scores. The BAV per planet per house never reaches LLM
+- Fix: In `chart_service.py`, compute and export full BAV matrix `{planet: {house: score}}`. In `chart_spectrum.py::format_for_llm()`, include BAV scores for topic-relevant houses
+
+**Gap 3: Pratyantardasha Dates in Dasha Table** — PD within each AD
+- Reference: "Venus PD (Nov 2023–Jan 2024) was the brightest career sub-window" — PD-level is where timing precision lives
+- Our system: `dasha_life_mapper.py::get_full_dasha_table()` exports MD→AD but NOT PD within each AD
+- Fix: Add `_compute_pratyantardashas_for(ad)` method (same math as AD within MD), nest PD array inside each AD entry
+
+### REASONING LAYER (Gaps 4-8) — Logic/synthesis missing
+
+**Gap 4: Nakshatra Meanings** — deity, keyword, personality woven into predictions
+- Reference: "Punarvasu = return of light", "Vishakha = forked branch, ambition that does not give up"
+- Our system: Nakshatra name stored per planet but meanings never passed to LLM
+- Fix: Create `NAKSHATRA_MEANINGS` dict (27 entries with deity, ruler, keyword, signification). Include in planet metadata when passing to LLM
+
+**Gap 5: Cross-Period Causality** — "skills built in era X became foundation for era Y"
+- Reference: "The digital, research, and remote skills built here became foundation of Venus MD career mode"
+- Our system: Each period analyzed in isolation, no causal chains
+- Fix: Add to LLM prompt: "When transitioning between Mahadashas, explicitly state what skills/lessons from prior era enable the current era"
+
+**Gap 6: Domain-Specific Chart Fingerprints** — 5-6 line synthesis per domain BEFORE periods
+- Reference: "Mars is your Amatyakaraka ruling H3+H10, sitting in H12. Primary career channel is foreign, overseas, depth-based. H10 has 23 SAV bindus (average). Budha-Aditya yoga in H10 provides communication brilliance..."
+- Our system: Spectrum gives scattered findings, no coherent per-domain synthesis
+- Fix: For each domain, pre-compute a structured fingerprint: relevant karaka + its placement + relevant house strength (SAV bindus) + key yoga + primary channel identification. Pass as `chart_fingerprints.{domain}` to LLM
+
+**Gap 7: Era Banners** — Mahadasha-level summary headers
+- Reference: "Ketu Mahadasha · Aug 2018 – Aug 2025 · The formation and searching years" with 1-line subtitle
+- Our system: No era concept, periods listed sequentially
+- Fix: Add to LLM prompt format: Before each MD's antardashas, generate era header with title + 1-line character summary
+
+**Gap 8: Soul Banner** — The single most important chart fact
+- Reference: "The most important fact: Venus just became Mahadasha lord. It is your yogakaraka AND Atmakaraka. A 20-year era governed by your most important planet has opened."
+- Our system: Executive summary exists but no "single most important fact" extraction
+- Fix: Add `compute_soul_banner(chart, dasha)` in `chart_reasoning.py`. Logic: identify if current MD lord is yogakaraka OR atmakaraka OR both. If yogakaraka+atmakaraka combo, that IS the soul banner. Otherwise: strongest yoga activation, or most significant dasha transition
+
+### PRESENTATION LAYER (Gaps 9-13) — Output structure and format
+
+**Gap 9: Five Domains** — Career, Marriage, Children, Finance, Health
+- Reference: 5 interactive tabs with full period-by-period analysis each
+- Our system: Only Career, Children, Finance in `/api/horoscope/report/life`
+- Fix: Add Marriage + Health to spectrum queries and LLM prompt domains
+
+**Gap 10: Vulnerability Chains** — Multiple factors combining
+- Reference: "career pressure (Mars H12) + young children demands + Rahu H5 mental overstim = chronic fatigue"
+- Our system: Single-factor analysis only
+- Fix: Add to LLM prompt: "For Health domain, identify 2-3 factor vulnerability chains where multiple planetary factors combine"
+
+**Gap 11: HTML Report Generator** — Interactive, not markdown
+- Reference: Self-contained HTML with dark mode, tabs, collapsible cards, star ratings, badges, color-coded highlights
+- Our system: Markdown rendered via ReactMarkdown
+- Fix: Create `generate_html_report()` in new `report_renderer.py` that produces self-contained HTML matching reference styling
+
+**Gap 12: BAV in Spectrum Output** — Spectrum doesn't include BAV scores
+- Reference: BAV cited in nearly every period analysis
+- Our system: `chart_spectrum.py::format_for_llm()` returns classical text findings but zero BAV data
+- Fix: In `format_for_llm()`, add BAV scores section for topic-relevant houses
+
+**Gap 13: LLM Prompt Expansion** — Missing explicit guidance
+- Reference prompt (mysample.md) has: Extraction Instructions, Dasha Timeline Logic, Rating Scale, Critical Rules (12 rules), Output Format
+- Our system: BASE_NARRATIVE_SYSTEM_PROMPT has basic rules, `/api/horoscope/report/life` has prompt but missing: era banners, nakshatra weaving, causality chains, vulnerability chains, BAV citation, PD-level sub-window highlighting
+- Fix: Expand the life report prompt with all missing guidance from the reference prompt template
+
+## Implementation Phases
+
+### Phase 1: Data Layer (Gaps 1-3)
+Files: `chart_service.py`, `dasha_life_mapper.py`
+- Expand navamsa export: per-planet D9 flags
+- Add BAV computation and export
+- Add pratyantardasha computation in dasha table
+
+### Phase 2: Reasoning Layer (Gaps 4-8)
+Files: `chart_reasoning.py`, `contextual_rag.py`, new `nakshatra_data.py`
+- Create NAKSHATRA_MEANINGS (27 entries)
+- Add `compute_soul_banner(chart, dasha)`
+- Add `compute_chart_fingerprints(chart, domains)`
+- Add vulnerability chain computation
+
+### Phase 3: Prompt + Output (Gaps 9-13)
+Files: `main.py`, `chart_spectrum.py`, new `report_renderer.py`
+- Expand life report to 5 domains
+- Add BAV to spectrum output
+- Expand LLM prompt with all reference template elements
+- Create HTML report generator with interactive tabs/cards/badges
+
+## Verification
+
+1. Generate life report for Libra lagna (Praveen) chart
+2. Check: report_text has 5 domains (Career, Marriage, Children, Finance, Health)
+3. Check: BAV scores cited per period ("Saturn BAV in H4 = 7")
+4. Check: D9 dignity flags cited ("Sun VARGOTTAMA + PUSHKARA")
+5. Check: PD sub-windows cited ("Venus PD Nov 2023-Jan 2024")
+6. Check: Nakshatra meanings woven in ("Punarvasu = return of light")
+7. Check: Era banners before each MD's periods
+8. Check: Soul banner at report top
+9. Check: Chart fingerprints per domain (5-6 lines)
+10. Check: Cross-period causality chains
+11. Check: Vulnerability chains in Health domain
+12. Generate HTML report with tabs, collapsible cards, star ratings, badges

@@ -1,0 +1,80 @@
+# JyotishAI Environment Configuration
+# Copy this file to .env and update the values
+
+# ============================================
+# Application Environment
+# ============================================
+JYOTISH_ENV=development  # development, testing, staging, production
+
+# ============================================
+# API Configuration
+# ============================================
+API_HOST=0.0.0.0
+API_PORT=8100
+API_DEBUG=false
+API_RELOAD=false
+
+# ============================================
+# Database Configuration
+# ============================================
+POSTGRES_PASSWORD=jyotishai_secret_change_me
+DATABASE_URL=postgresql://jyotishai:${POSTGRES_PASSWORD}@postgres:5432/jyotishai
+
+# ============================================
+# Redis Configuration
+# ============================================
+REDIS_URL=redis://redis:6379/0
+CACHE_ENABLED=true
+CACHE_TTL=3600
+CACHE_BACKEND=redis
+
+# ============================================
+# Vector Database (Qdrant)
+# ============================================
+QDRANT_HOST=qdrant
+QDRANT_PORT=6333
+QDRANT_URL=http://qdrant:6333
+
+# ============================================
+# LLM Configuration
+# ============================================
+# Provider: openai, anthropic, or mock
+LLM_PROVIDER=mock
+
+# OpenAI Configuration
+OPENAI_API_KEY=sk-your-openai-key-here
+LLM_MODEL=gpt-4
+
+# Anthropic Configuration (alternative)
+ANTHROPIC_API_KEY=sk-ant-your-anthropic-key-here
+
+# LLM Parameters
+LLM_TEMPERATURE=0.7
+LLM_MAX_TOKENS=2000
+
+# ============================================
+# Research/RAG Configuration
+# ============================================
+TAVILY_API_KEY=tvly-your-tavily-key-here
+
+# ============================================
+# Logging
+# ============================================
+LOG_LEVEL=INFO
+LOG_REQUESTS=true
+
+# ============================================
+# CORS Configuration
+# ============================================
+CORS_ORIGINS=http://localhost:5050,http://localhost:3000
+
+# ============================================
+# Feature Flags
+# ============================================
+FEATURE_STREAMING=true
+FEATURE_WEB_SEARCH=false
+FEATURE_CHART_COMPARISON=true
+FEATURE_DASHA=true
+FEATURE_YOGA=true
+FEATURE_DIVISIONAL=true
+FEATURE_ASHTAKAVARGA=true

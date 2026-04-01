@@ -1,0 +1,12 @@
+[Unit]
+Description=Qdrant Vector Database
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/home/ubunutu/.local/bin/qdrant --storage-path /home/ubunutu/.local/share/qdrant/storage
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

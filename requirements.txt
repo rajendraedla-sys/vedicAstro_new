@@ -1,0 +1,64 @@
+# JyotishAI Backend Requirements
+
+# Web Framework
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+python-multipart>=0.0.6
+
+# Database
+asyncpg>=0.29.0
+psycopg2-binary>=2.9.9
+sqlalchemy>=2.0.25
+
+# HTTP Client
+httpx>=0.26.0
+aiohttp>=3.9.0
+
+# Data Validation
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+
+# LLM Providers
+openai>=1.10.0
+anthropic>=0.18.0
+
+# Vector Database & Embeddings
+qdrant-client>=1.7.0
+sentence-transformers>=2.3.0
+
+# RAG & Search
+llama-index>=0.10.0
+tavily-python>=0.3.0
+
+# Swiss Ephemeris for calculations
+pyswisseph>=2.10.0
+
+# Caching
+redis>=5.0.0
+
+# Utilities
+python-dotenv>=1.0.0
+numpy>=1.26.0
+pandas>=2.2.0
+
+# Deep Matrix ML Pipeline
+scikit-learn>=1.4.0
+xgboost>=2.0.0
+shap>=0.44.0
+joblib>=1.3.0
+
+# HuggingFace Datasets (VedAstro integration)
+datasets>=2.16.0
+huggingface-hub>=0.20.0
+
+# Date/Time handling
+python-dateutil>=2.8.2
+pytz>=2024.1
+
+# Testing (dev)
+pytest>=8.0.0
+pytest-asyncio>=0.23.0
+pytest-cov>=4.1.0
+
+# Logging
+structlog>=24.1.0

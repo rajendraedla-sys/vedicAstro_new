@@ -1,0 +1,974 @@
+{
+  "lagna": "Leo",
+  "lagna_degree": 25.88,
+  "nakshatra": "Uttara Phalguni",
+  "nakshatra_pada": 1,
+  "planets": {
+    "Sun": {
+      "sign": "Gemini",
+      "sign_num": 3,
+      "degree": 7.64,
+      "nakshatra": "Ardra",
+      "pada": 4,
+      "longitude": 67.64,
+      "house": 11
+    },
+    "Moon": {
+      "sign": "Virgo",
+      "sign_num": 6,
+      "degree": 5.08,
+      "nakshatra": "Uttara Phalguni",
+      "pada": 1,
+      "longitude": 155.08,
+      "house": 2
+    },
+    "Mars": {
+      "sign": "Capricorn",
+      "sign_num": 10,
+      "degree": 21.92,
+      "nakshatra": "Shravana",
+      "pada": 3,
+      "longitude": 291.92,
+      "house": 6
+    },
+    "Mercury": {
+      "sign": "Aries",
+      "sign_num": 1,
+      "degree": 1.54,
+      "nakshatra": "Ashwini",
+      "pada": 4,
+      "longitude": 1.54,
+      "house": 9
+    },
+    "Jupiter": {
+      "sign": "Pisces",
+      "sign_num": 12,
+      "degree": 15.46,
+      "nakshatra": "Uttara Bhadrapada",
+      "pada": 1,
+      "longitude": 345.46,
+      "house": 8
+    },
+    "Venus": {
+      "sign": "Pisces",
+      "sign_num": 12,
+      "degree": 15.2,
+      "nakshatra": "Uttara Bhadrapada",
+      "pada": 4,
+      "longitude": 345.2,
+      "house": 8
+    },
+    "Saturn": {
+      "sign": "Scorpio",
+      "sign_num": 8,
+      "degree": 12.42,
+      "nakshatra": "Anuradha",
+      "pada": 3,
+      "longitude": 222.42,
+      "house": 4
+    },
+    "Rahu": {
+      "sign": "Virgo",
+      "sign_num": 6,
+      "degree": 10.63,
+      "nakshatra": "Hasta",
+      "pada": 1,
+      "longitude": 160.63,
+      "house": 2
+    },
+    "Ketu": {
+      "sign": "Gemini",
+      "sign_num": 3,
+      "degree": 8.52,
+      "nakshatra": "Ardra",
+      "pada": 2,
+      "longitude": 68.52,
+      "house": 11
+    },
+    "Lagna": {
+      "sign": "Leo",
+      "sign_num": 5,
+      "degree": 25.88,
+      "longitude": 136.8263,
+      "house": 1
+    }
+  },
+  "houses": {
+    "1": {
+      "sign": "Leo",
+      "planets": []
+    },
+    "2": {
+      "sign": "Virgo",
+      "planets": [
+        "Moon",
+        "Rahu"
+      ]
+    },
+    "3": {
+      "sign": "Libra",
+      "planets": []
+    },
+    "4": {
+      "sign": "Scorpio",
+      "planets": [
+        "Saturn"
+      ]
+    },
+    "5": {
+      "sign": "Sagittarius",
+      "planets": []
+    },
+    "6": {
+      "sign": "Capricorn",
+      "planets": [
+        "Mars"
+      ]
+    },
+    "7": {
+      "sign": "Aquarius",
+      "planets": []
+    },
+    "8": {
+      "sign": "Pisces",
+      "planets": [
+        "Jupiter",
+        "Venus"
+      ]
+    },
+    "9": {
+      "sign": "Aries",
+      "planets": [
+        "Mercury"
+      ]
+    },
+    "10": {
+      "sign": "Taurus",
+      "planets": []
+    },
+    "11": {
+      "sign": "Gemini",
+      "planets": [
+        "Sun",
+        "Ketu"
+      ]
+    },
+    "12": {
+      "sign": "Cancer",
+      "planets": []
+    }
+  },
+  "active_dasha": {
+    "maha_dasha": "Jupiter",
+    "start": "2015-10",
+    "end": "2031-10",
+    "antar_dasha": "Venus",
+    "antar_start": "2023-08",
+    "antar_end": "2026-04"
+  },
+  "yogas": [
+    {
+      "name": "Gaja-Kesari",
+      "strength": "strong",
+      "houses": [
+        6,
+        12
+      ]
+    }
+  ],
+  "ashtakavarga": {
+    "Sun": {
+      "house_1": 4,
+      "house_2": 4,
+      "house_3": 4,
+      "house_4": 4,
+      "house_5": 4,
+      "house_6": 4,
+      "house_7": 4,
+      "house_8": 4,
+      "house_9": 4,
+      "house_10": 4,
+      "house_11": 6,
+      "house_12": 4
+    },
+    "Moon": {
+      "house_1": 4,
+      "house_2": 6,
+      "house_3": 4,
+      "house_4": 4,
+      "house_5": 4,
+      "house_6": 4,
+      "house_7": 4,
+      "house_8": 4,
+      "house_9": 4,
+      "house_10": 4,
+      "house_11": 4,
+      "house_12": 4
+    },
+    "Mars": {
+      "house_1": 4,
+      "house_2": 4,
+      "house_3": 4,
+      "house_4": 4,
+      "house_5": 4,
+      "house_6": 6,
+      "house_7": 4,
+      "house_8": 4,
+      "house_9": 4,
+      "house_10": 4,
+      "house_11": 4,
+      "house_12": 4
+    },
+    "Mercury": {
+      "house_1": 4,
+      "house_2": 4,
+      "house_3": 4,
+      "house_4": 4,
+      "house_5": 4,
+      "house_6": 4,
+      "house_7": 4,
+      "house_8": 4,
+      "house_9": 6,
+      "house_10": 4,
+      "house_11": 4,
+      "house_12": 4
+    },
+    "Jupiter": {
+      "house_1": 4,
+      "house_2": 4,
+      "house_3": 4,
+      "house_4": 4,
+      "house_5": 4,
+      "house_6": 4,
+      "house_7": 4,
+      "house_8": 6,
+      "house_9": 4,
+      "house_10": 4,
+      "house_11": 4,
+      "house_12": 4
+    },
+    "Venus": {
+      "house_1": 4,
+      "house_2": 4,
+      "house_3": 4,
+      "house_4": 4,
+      "house_5": 4,
+      "house_6": 4,
+      "house_7": 4,
+      "house_8": 6,
+      "house_9": 4,
+      "house_10": 4,
+      "house_11": 4,
+      "house_12": 4
+    },
+    "Saturn": {
+      "house_1": 4,
+      "house_2": 4,
+      "house_3": 4,
+      "house_4": 6,
+      "house_5": 4,
+      "house_6": 4,
+      "house_7": 4,
+      "house_8": 4,
+      "house_9": 4,
+      "house_10": 4,
+      "house_11": 4,
+      "house_12": 4
+    }
+  },
+  "shadbala": {
+    "Sun": 100.0,
+    "Moon": 100.0,
+    "Mars": 160.0,
+    "Mercury": 100.0,
+    "Jupiter": 100.0,
+    "Venus": 160.0,
+    "Saturn": 100.0,
+    "Rahu": 100.0,
+    "Ketu": 100.0
+  },
+  "reliability_score": 0.5,
+  "phase1_status": "active",
+  "navamsa": {
+    "positions": {
+      "Sun": {
+        "d9_sign": "Aquarius",
+        "d9_sign_num": 11,
+        "navamsa_num": 3,
+        "d1_sign": "Gemini",
+        "d1_sign_num": 3,
+        "is_vargottama": false,
+        "is_pushkara": false,
+        "d9_lord": "Saturn",
+        "d1_dignity": "",
+        "d9_dignity": "",
+        "is_mrityu_bhaga": false
+      },
+      "Moon": {
+        "d9_sign": "Capricorn",
+        "d9_sign_num": 10,
+        "navamsa_num": 2,
+        "d1_sign": "Virgo",
+        "d1_sign_num": 6,
+        "is_vargottama": false,
+        "is_pushkara": false,
+        "d9_lord": "Saturn",
+        "d1_dignity": "",
+        "d9_dignity": "",
+        "is_mrityu_bhaga": false
+      },
+      "Mars": {
+        "d9_sign": "Libra",
+        "d9_sign_num": 7,
+        "navamsa_num": 7,
+        "d1_sign": "Capricorn",
+        "d1_sign_num": 10,
+        "is_vargottama": false,
+        "is_pushkara": false,
+        "d9_lord": "Venus",
+        "d1_dignity": "",
+        "d9_dignity": "",
+        "is_mrityu_bhaga": false
+      },
+      "Mercury": {
+        "d9_sign": "Aries",
+        "d9_sign_num": 1,
+        "navamsa_num": 1,
+        "d1_sign": "Aries",
+        "d1_sign_num": 1,
+        "is_vargottama": true,
+        "is_pushkara": false,
+        "d9_lord": "Mars",
+        "d1_dignity": "",
+        "d9_dignity": "",
+        "is_mrityu_bhaga": false
+      },
+      "Jupiter": {
+        "d9_sign": "Aries",
+        "d9_sign_num": 1,
+        "navamsa_num": 5,
+        "d1_sign": "Pisces",
+        "d1_sign_num": 12,
+        "is_vargottama": false,
+        "is_pushkara": false,
+        "d9_lord": "Mars",
+        "d1_dignity": "",
+        "d9_dignity": "",
+        "is_mrityu_bhaga": true
+      },
+      "Venus": {
+        "d9_sign": "Aries",
+        "d9_sign_num": 1,
+        "navamsa_num": 5,
+        "d1_sign": "Pisces",
+        "d1_sign_num": 12,
+        "is_vargottama": false,
+        "is_pushkara": false,
+        "d9_lord": "Mars",
+        "d1_dignity": "",
+        "d9_dignity": "",
+        "is_mrityu_bhaga": false
+      },
+      "Saturn": {
+        "d9_sign": "Scorpio",
+        "d9_sign_num": 8,
+        "navamsa_num": 4,
+        "d1_sign": "Scorpio",
+        "d1_sign_num": 8,
+        "is_vargottama": true,
+        "is_pushkara": true,
+        "d9_lord": "Mars",
+        "d1_dignity": "",
+        "d9_dignity": "",
+        "is_mrityu_bhaga": false
+      },
+      "Rahu": {
+        "d9_sign": "Pisces",
+        "d9_sign_num": 12,
+        "navamsa_num": 4,
+        "d1_sign": "Virgo",
+        "d1_sign_num": 6,
+        "is_vargottama": false,
+        "is_pushkara": false,
+        "d9_lord": "Jupiter",
+        "d1_dignity": "",
+        "d9_dignity": "",
+        "is_mrityu_bhaga": false
+      },
+      "Ketu": {
+        "d9_sign": "Aquarius",
+        "d9_sign_num": 11,
+        "navamsa_num": 3,
+        "d1_sign": "Gemini",
+        "d1_sign_num": 3,
+        "is_vargottama": false,
+        "is_pushkara": false,
+        "d9_lord": "Saturn",
+        "d1_dignity": "",
+        "d9_dignity": "",
+        "is_mrityu_bhaga": false
+      },
+      "Lagna": {
+        "d9_sign": "Capricorn",
+        "d9_sign_num": 10,
+        "navamsa_num": 6,
+        "d1_sign": "Leo",
+        "d1_sign_num": 5,
+        "is_vargottama": false,
+        "is_pushkara": false,
+        "d9_lord": "Saturn",
+        "d9_dignity": ""
+      }
+    },
+    "vargottama_planets": [
+      "Mercury",
+      "Saturn"
+    ],
+    "pushkara_planets": [
+      "Saturn"
+    ],
+    "marriage_indicators": {
+      "d9_lagna": "Capricorn",
+      "d9_7th_lord": null,
+      "venus_d9": {
+        "sign": "Aries",
+        "dignity": "",
+        "is_vargottama": false
+      },
+      "jupiter_d9": {
+        "sign": "Aries",
+        "dignity": "",
+        "is_vargottama": false
+      },
+      "marriage_strength": "moderate"
+    }
+  },
+  "special_lagnas": {
+    "arudha_lagna": {
+      "house": 9,
+      "sign": "Aries",
+      "sign_num": 1,
+      "lord": "Mars",
+      "lagna_lord": "Sun",
+      "lagna_lord_house": 11,
+      "interpretation": "Known for wisdom, teaching, philosophy (through Aries qualities)"
+    },
+    "upapada_lagna": {
+      "house": 4,
+      "sign": "Scorpio",
+      "sign_num": 8,
+      "lord": "Mars",
+      "twelfth_lord": "Moon",
+      "twelfth_lord_house": 2,
+      "interpretation": "Marriage/spouse qualities shown by Scorpio. Spouse brings Scorpio energy into the partnership.",
+      "spouse_qualities": {
+        "nature": "Intense, transformative, secretive",
+        "appearance": "Magnetic, penetrating eyes",
+        "profession_hint": "Research, psychology, investigation"
+      }
+    },
+    "hora_lagna": {
+      "sign": "Virgo",
+      "sign_num": 6,
+      "lord": "Mercury",
+      "hours_from_sunrise": 1.25,
+      "interpretation": "Earnings through service, analysis, healthcare"
+    },
+    "ghati_lagna": {
+      "sign": "Scorpio",
+      "sign_num": 8,
+      "lord": "Mars",
+      "ghatis_from_sunrise": 3.12,
+      "interpretation": "Power through transformation, research, hidden knowledge"
+    }
+  },
+  "special_lagnas_summary": "Arudha Lagna in Aries (9th house); Upapada (spouse) in Scorpio; Hora Lagna (wealth) in Virgo; Ghati Lagna (power) in Scorpio",
+  "jaimini_karakas": {
+    "atmakaraka": {
+      "planet": "Mars",
+      "degree": 21.92,
+      "abbreviation": "AK",
+      "meaning": "Soul, self, life purpose",
+      "signifies": "The soul's primary karmic lesson in this life",
+      "sign": "Capricorn",
+      "house": 6,
+      "nakshatra": "Shravana",
+      "life_lesson": {
+        "lesson": "Controlling aggression, courage without violence, discipline",
+        "theme": "The soul learns through conflict, competition, and physical challenges",
+        "challenge": "Channeling energy constructively, avoiding destructive anger",
+        "growth": "Becoming a warrior for dharma, protecting the weak"
+      }
+    },
+    "amatyakaraka": {
+      "planet": "Rahu",
+      "degree": 19.37,
+      "abbreviation": "AmK",
+      "meaning": "Career, advisor, profession quality",
+      "signifies": "The nature of one's career and professional guidance",
+      "sign": "Virgo",
+      "house": 2,
+      "nakshatra": "Hasta",
+      "career_indications": "Technology, foreign trade, unconventional fields, politics"
+    },
+    "bhratrikaraka": {
+      "planet": "Jupiter",
+      "degree": 15.46,
+      "abbreviation": "BK",
+      "meaning": "Siblings, courage, initiatives",
+      "signifies": "Relationship with siblings and one's courage",
+      "sign": "Pisces",
+      "house": 8,
+      "nakshatra": "Uttara Bhadrapada"
+    },
+    "matrikaraka": {
+      "planet": "Venus",
+      "degree": 15.2,
+      "abbreviation": "MK",
+      "meaning": "Mother, nurturing, emotions",
+      "signifies": "Relationship with mother and emotional nature",
+      "sign": "Pisces",
+      "house": 8,
+      "nakshatra": "Uttara Bhadrapada"
+    },
+    "pitrikaraka": {
+      "planet": "Saturn",
+      "degree": 12.42,
+      "abbreviation": "PiK",
+      "meaning": "Father, authority, dharma",
+      "signifies": "Relationship with father and sense of duty",
+      "sign": "Scorpio",
+      "house": 4,
+      "nakshatra": "Anuradha"
+    },
+    "putrakaraka": {
+      "planet": "Sun",
+      "degree": 7.64,
+      "abbreviation": "PuK",
+      "meaning": "Children, creativity, intelligence",
+      "signifies": "Relationship with children and creative expression",
+      "sign": "Gemini",
+      "house": 11,
+      "nakshatra": "Ardra"
+    },
+    "gnatikaraka": {
+      "planet": "Moon",
+      "degree": 5.08,
+      "abbreviation": "GK",
+      "meaning": "Competitors, diseases, obstacles",
+      "signifies": "Nature of competition and health challenges",
+      "sign": "Virgo",
+      "house": 2,
+      "nakshatra": "Uttara Phalguni"
+    },
+    "darakaraka": {
+      "planet": "Mercury",
+      "degree": 1.54,
+      "abbreviation": "DK",
+      "meaning": "Spouse, partnerships, desires",
+      "signifies": "Nature of spouse and partnership dynamics",
+      "sign": "Aries",
+      "house": 9,
+      "nakshatra": "Ashwini",
+      "spouse_qualities": {
+        "nature": "Intellectual, communicative, youthful, skilled with hands or words",
+        "appearance": "Youthful look, expressive, medium build",
+        "relationship": "Mental connection important, partner is friend, good communication"
+      }
+    }
+  },
+  "karaka_summary": "Atmakaraka (soul): Mars in Capricorn; Darakaraka (spouse): Mercury; Amatyakaraka (career): Rahu",
+  "atmakaraka_analysis": {
+    "planet": "Mars",
+    "d1_sign": "Capricorn",
+    "d1_house": 6,
+    "life_lesson": {
+      "lesson": "Controlling aggression, courage without violence, discipline",
+      "theme": "The soul learns through conflict, competition, and physical challenges",
+      "challenge": "Channeling energy constructively, avoiding destructive anger",
+      "growth": "Becoming a warrior for dharma, protecting the weak"
+    },
+    "karakamsa": {
+      "sign": "Libra",
+      "is_vargottama": false,
+      "interpretation": "Soul seeks balance, partnerships, and aesthetic harmony"
+    }
+  },
+  "gochara": {
+    "natal_moon_sign": "Virgo",
+    "forecast_period_months": 12,
+    "current_gochara": {
+      "Sun": {
+        "transit_sign": "Gemini",
+        "house_from_moon": 10,
+        "is_favorable": true,
+        "is_unfavorable": false,
+        "result": "favorable",
+        "effect": "Career success, recognition, professional gains",
+        "transit_degree": 7.64,
+        "is_retrograde": false,
+        "vedha_from_house": 4,
+        "vedha_note": "Benefits reduced if a planet transits house 4"
+      },
+      "Moon": {
+        "transit_sign": "Virgo",
+        "house_from_moon": 1,
+        "is_favorable": true,
+        "is_unfavorable": false,
+        "result": "favorable",
+        "effect": "Good food, comforts, pleasant experiences",
+        "transit_degree": 5.08,
+        "is_retrograde": false,
+        "vedha_from_house": 5,
+        "vedha_note": "Benefits reduced if a planet transits house 5"
+      },
+      "Mars": {
+        "transit_sign": "Capricorn",
+        "house_from_moon": 5,
+        "is_favorable": false,
+        "is_unfavorable": true,
+        "result": "unfavorable",
+        "effect": "Children issues, stomach problems, enemies",
+        "transit_degree": 21.92,
+        "is_retrograde": false
+      },
+      "Mercury": {
+        "transit_sign": "Aries",
+        "house_from_moon": 8,
+        "is_favorable": true,
+        "is_unfavorable": false,
+        "result": "favorable",
+        "effect": "",
+        "transit_degree": 1.54,
+        "is_retrograde": false,
+        "vedha_from_house": 1,
+        "vedha_note": "Benefits reduced if a planet transits house 1"
+      },
+      "Jupiter": {
+        "transit_sign": "Pisces",
+        "house_from_moon": 7,
+        "is_favorable": true,
+        "is_unfavorable": false,
+        "result": "favorable",
+        "effect": "Good fortune, marriage, travel, gains",
+        "transit_degree": 15.46,
+        "is_retrograde": false,
+        "vedha_from_house": 3,
+        "vedha_note": "Benefits reduced if a planet transits house 3"
+      },
+      "Venus": {
+        "transit_sign": "Pisces",
+        "house_from_moon": 7,
+        "is_favorable": false,
+        "is_unfavorable": true,
+        "result": "unfavorable",
+        "effect": "Relationship stress, but eventual gains",
+        "transit_degree": 15.2,
+        "is_retrograde": false
+      },
+      "Saturn": {
+        "transit_sign": "Scorpio",
+        "house_from_moon": 3,
+        "is_favorable": true,
+        "is_unfavorable": false,
+        "result": "favorable",
+        "effect": "Victory, gains, courage, success",
+        "transit_degree": 12.42,
+        "is_retrograde": false,
+        "vedha_from_house": 12,
+        "vedha_note": "Benefits reduced if a planet transits house 12"
+      },
+      "Rahu": {
+        "transit_sign": "Virgo",
+        "house_from_moon": 1,
+        "is_favorable": false,
+        "is_unfavorable": true,
+        "result": "unfavorable",
+        "effect": "Health issues, fear, accidents",
+        "transit_degree": 10.63,
+        "is_retrograde": false
+      },
+      "Ketu": {
+        "transit_sign": "Gemini",
+        "house_from_moon": 10,
+        "is_favorable": false,
+        "is_unfavorable": true,
+        "result": "unfavorable",
+        "effect": "Career changes, unconventional path",
+        "transit_degree": 8.52,
+        "is_retrograde": false
+      }
+    },
+    "sade_sati": {
+      "is_active": false,
+      "saturn_sign": "Scorpio",
+      "saturn_house_from_moon": 3,
+      "phase": null,
+      "description": "Sade-Sati not active",
+      "effects": null,
+      "remedies": []
+    },
+    "small_panoti": {
+      "is_active": false,
+      "saturn_house_from_moon": 3,
+      "type": null,
+      "effects": null
+    },
+    "jupiter_transit": {
+      "jupiter_sign": "Pisces",
+      "house_from_moon": 7,
+      "is_favorable": true,
+      "effect": "Good fortune, marriage, travel, gains",
+      "special_note": "Favorable for marriage, partnerships, and travel",
+      "duration": "Approximately 1 year in this sign"
+    },
+    "rahu_ketu_transit": {
+      "rahu": {
+        "sign": "Virgo",
+        "house_from_moon": 1,
+        "is_favorable": false,
+        "effect": "Health issues, fear, accidents"
+      },
+      "ketu": {
+        "sign": "Gemini",
+        "house_from_moon": 10,
+        "is_favorable": false,
+        "effect": "Career changes, unconventional path"
+      },
+      "duration": "Approximately 18 months in this axis",
+      "special_alert": "Nodal transit over Moon - significant karmic period, eclipses especially impactful"
+    },
+    "summary": {
+      "overall_assessment": "mixed",
+      "description": "Mixed transit influences - balanced approach recommended",
+      "favorable_transits": 5,
+      "unfavorable_transits": 4
+    }
+  },
+  "gochara_summary": "Saturn in 3th from Moon (favorable); Jupiter in 7th from Moon (favorable); Rahu in 1th from Moon (unfavorable); Ketu in 10th from Moon (unfavorable)",
+  "sade_sati": {
+    "is_active": false,
+    "saturn_sign": "Scorpio",
+    "saturn_house_from_moon": 3,
+    "phase": null,
+    "description": "Sade-Sati not active",
+    "effects": null,
+    "remedies": []
+  },
+  "small_panoti": {
+    "is_active": false,
+    "saturn_house_from_moon": 3,
+    "type": null,
+    "effects": null
+  },
+  "varshaphala": {
+    "year": 2026,
+    "running_year_age": 48,
+    "muntha": {
+      "muntha_sign": "Cancer",
+      "muntha_sign_num": 4,
+      "muntha_house": 4,
+      "interpretation": "Domestic matters, property, mother, emotional security",
+      "note": "Muntha position is a key indicator of the year's theme"
+    },
+    "year_lord": {
+      "year_lord": "Venus",
+      "position": {
+        "sign": "Pisces",
+        "sign_num": 12,
+        "degree": 15.2,
+        "nakshatra": "Uttara Bhadrapada",
+        "pada": 4,
+        "longitude": 345.2,
+        "house": 8
+      },
+      "strength_indicators": [
+        "Succedent - moderate position",
+        "In dusthana - challenges indicated"
+      ],
+      "interpretation": "Year ruled by Venus - themes of relationships, arts, luxury, happiness"
+    },
+    "varsha_lagna": {
+      "degree": 136.83,
+      "sign": "Leo"
+    },
+    "sahams": {
+      "punya": {
+        "name": "Punya Saham (Fortune)",
+        "degree": 224.27,
+        "sign": "Scorpio",
+        "degree_in_sign": 14.27,
+        "signification": "General fortune and luck during the year",
+        "formula": "Ascendant + Moon - Sun"
+      },
+      "vidya": {
+        "name": "Vidya Saham (Education)",
+        "degree": 72.9,
+        "sign": "Gemini",
+        "degree_in_sign": 12.9,
+        "signification": "Education, learning, and intellectual pursuits",
+        "formula": "Jupiter + Moon - Sun (day) / Jupiter + Sun - Moon (night)"
+      },
+      "yashas": {
+        "name": "Yashas Saham (Fame)",
+        "degree": 54.65,
+        "sign": "Taurus",
+        "degree_in_sign": 24.65,
+        "signification": "Fame, reputation, and public recognition",
+        "formula": "Ascendant + Jupiter - Sun"
+      },
+      "mitra": {
+        "name": "Mitra Saham (Friends)",
+        "degree": 290.37,
+        "sign": "Capricorn",
+        "degree_in_sign": 20.37,
+        "signification": "Friendships and beneficial associations",
+        "formula": "Ascendant + Moon - Mercury"
+      },
+      "gaurava": {
+        "name": "Gaurava Saham (Honor)",
+        "degree": 327.21,
+        "sign": "Aquarius",
+        "degree_in_sign": 27.21,
+        "signification": "Honor, respect, and dignified position",
+        "formula": "Ascendant + Jupiter - Moon"
+      },
+      "pitri": {
+        "name": "Pitri Saham (Father)",
+        "degree": 291.61,
+        "sign": "Capricorn",
+        "degree_in_sign": 21.61,
+        "signification": "Father's wellbeing and relationship",
+        "formula": "Ascendant + Saturn - Sun"
+      },
+      "matri": {
+        "name": "Matri Saham (Mother)",
+        "degree": 69.49,
+        "sign": "Gemini",
+        "degree_in_sign": 9.49,
+        "signification": "Mother's wellbeing and relationship",
+        "formula": "Ascendant + Moon - Saturn (day) / Ascendant + Saturn - Moon (night)"
+      },
+      "bandhu": {
+        "name": "Bandhu Saham (Relatives)",
+        "degree": 206.33,
+        "sign": "Libra",
+        "degree_in_sign": 26.33,
+        "signification": "Relationships with relatives",
+        "formula": "Ascendant + Mars - Saturn"
+      },
+      "karma": {
+        "name": "Karma Saham (Profession)",
+        "degree": 1.11,
+        "sign": "Aries",
+        "degree_in_sign": 1.11,
+        "signification": "Career and professional success",
+        "formula": "Ascendant + Mars - Sun"
+      },
+      "roga": {
+        "name": "Roga Saham (Disease)",
+        "degree": 206.33,
+        "sign": "Libra",
+        "degree_in_sign": 26.33,
+        "signification": "Health and disease indicators",
+        "formula": "Ascendant + Mars - Saturn"
+      },
+      "kali": {
+        "name": "Kali Saham (Strife)",
+        "degree": 83.29,
+        "sign": "Gemini",
+        "degree_in_sign": 23.29,
+        "signification": "Conflicts and discord during the year",
+        "formula": "Ascendant + Mars - Jupiter"
+      },
+      "vivaha": {
+        "name": "Vivaha Saham (Marriage)",
+        "degree": 259.61,
+        "sign": "Sagittarius",
+        "degree_in_sign": 19.61,
+        "signification": "Marriage prospects during the year",
+        "formula": "Ascendant + Venus - Saturn"
+      },
+      "santana": {
+        "name": "Santana Saham (Children)",
+        "degree": 259.87,
+        "sign": "Sagittarius",
+        "degree_in_sign": 19.87,
+        "signification": "Children and progeny matters",
+        "formula": "Ascendant + Jupiter - Saturn (Male) / Ascendant + Jupiter - Moon (Female)"
+      },
+      "ayu": {
+        "name": "Ayu Saham (Longevity)",
+        "degree": 259.87,
+        "sign": "Sagittarius",
+        "degree_in_sign": 19.87,
+        "signification": "Life force and vitality during the year",
+        "formula": "Ascendant + Jupiter - Saturn"
+      },
+      "paradesh": {
+        "name": "Paradesh Saham (Foreign Travel)",
+        "degree": 206.33,
+        "sign": "Libra",
+        "degree_in_sign": 26.33,
+        "signification": "Foreign travel and journeys",
+        "formula": "Ascendant + Mars - Saturn"
+      }
+    },
+    "tajaka_yogas": [
+      {
+        "yoga": "Ikkabal Yoga",
+        "planets": [
+          "Jupiter",
+          "Venus",
+          "Moon"
+        ],
+        "description": "Benefics ['Jupiter', 'Venus', 'Moon'] in angles from Year Lord",
+        "effect": "Success, recognition, and fulfillment in the year",
+        "strength": "strong"
+      },
+      {
+        "yoga": "Induvara Yoga",
+        "planets": [
+          "Mercury"
+        ],
+        "description": "Benefics ['Mercury'] in 2/5/8/11 from Year Lord",
+        "effect": "Good fortune, wealth, and overall prosperity",
+        "strength": "strong"
+      }
+    ],
+    "ithasala_combinations": [
+      {
+        "yoga": "ithasala",
+        "planets": [
+          "Venus",
+          "Jupiter"
+        ],
+        "faster_planet": "Venus",
+        "slower_planet": "Jupiter",
+        "separation": 0.26,
+        "is_applying": true,
+        "is_within_orb": true,
+        "effect": "Matter will materialize, success indicated"
+      }
+    ],
+    "summary": {
+      "overall_assessment": "favorable",
+      "description": "Strong Tajaka yogas indicate a positive year",
+      "strong_yogas_count": 2,
+      "weak_yogas_count": 0,
+      "key_focus": "Domestic matters, property, mother, emotional security"
+    }
+  },
+  "varshaphala_summary": "Year Lord: Venus; Muntha in Cancer (house 4); Overall: favorable; 2 strong yogas active",
+  "d9_strength_modifiers": {
+    "Sun": 1.0,
+    "Moon": 1.0,
+    "Mars": 1.0,
+    "Mercury": 1.2,
+    "Jupiter": 0.7,
+    "Venus": 1.0,
+    "Saturn": 1.2,
+    "Rahu": 1.0,
+    "Ketu": 1.0
+  }
+}

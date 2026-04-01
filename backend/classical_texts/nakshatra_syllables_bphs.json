@@ -1,0 +1,462 @@
+{
+  "meta": {
+    "source": "Brihat Parashara Hora Shastra (BPHS)",
+    "chapter": 84,
+    "title": "Janma Nakshatra Phala (Birth Star Results)",
+    "description": "Authoritative nakshatra syllable mapping for Vedic naming tradition",
+    "last_verified": "2026-03-27",
+    "verification_method": "Cross-referenced with Jataka Parijata Ch.2 and traditional sources"
+  },
+  "nakshatras": [
+    {
+      "number": 1,
+      "name": "Ashwini",
+      "sanskrit": "अश्विनी",
+      "deity": "Ashwini Kumaras",
+      "ruler": "Ketu",
+      "syllables": {
+        "pada_1": {"sanskrit": "चु", "iast": "Chu", "common": ["Chu", "Choo"]},
+        "pada_2": {"sanskrit": "चे", "iast": "Che", "common": ["Che", "Chay"]},
+        "pada_3": {"sanskrit": "चो", "iast": "Cho", "common": ["Cho"]},
+        "pada_4": {"sanskrit": "ला", "iast": "La", "common": ["La", "Laa"]}
+      },
+      "standard_syllables": ["Chu", "Che", "Cho", "La"]
+    },
+    {
+      "number": 2,
+      "name": "Bharani",
+      "sanskrit": "भरणी",
+      "deity": "Yama",
+      "ruler": "Venus",
+      "syllables": {
+        "pada_1": {"sanskrit": "ली", "iast": "Li", "common": ["Li", "Lee"]},
+        "pada_2": {"sanskrit": "लू", "iast": "Lu", "common": ["Lu", "Loo"]},
+        "pada_3": {"sanskrit": "ले", "iast": "Le", "common": ["Le", "Lay"]},
+        "pada_4": {"sanskrit": "लो", "iast": "Lo", "common": ["Lo"]}
+      },
+      "standard_syllables": ["Li", "Lu", "Le", "Lo"]
+    },
+    {
+      "number": 3,
+      "name": "Krittika",
+      "sanskrit": "कृत्तिका",
+      "deity": "Agni",
+      "ruler": "Sun",
+      "syllables": {
+        "pada_1": {"sanskrit": "अ", "iast": "A", "common": ["A", "Aa"]},
+        "pada_2": {"sanskrit": "ई", "iast": "I", "common": ["I", "Ee", "E"]},
+        "pada_3": {"sanskrit": "उ", "iast": "U", "common": ["U", "Oo"]},
+        "pada_4": {"sanskrit": "ए", "iast": "E", "common": ["E", "Ea", "Ay"]}
+      },
+      "standard_syllables": ["A", "I", "U", "E"]
+    },
+    {
+      "number": 4,
+      "name": "Rohini",
+      "sanskrit": "रोहिणी",
+      "deity": "Brahma",
+      "ruler": "Moon",
+      "syllables": {
+        "pada_1": {"sanskrit": "ओ", "iast": "O", "common": ["O"]},
+        "pada_2": {"sanskrit": "वा", "iast": "Va", "common": ["Va", "Wa"]},
+        "pada_3": {"sanskrit": "वी", "iast": "Vi", "common": ["Vi", "Vee"]},
+        "pada_4": {"sanskrit": "वु", "iast": "Vu", "common": ["Vu", "Wu"]}
+      },
+      "standard_syllables": ["O", "Va", "Vi", "Vu"]
+    },
+    {
+      "number": 5,
+      "name": "Mrigashira",
+      "sanskrit": "मृगशिरा",
+      "deity": "Soma",
+      "ruler": "Mars",
+      "syllables": {
+        "pada_1": {"sanskrit": "वे", "iast": "Ve", "common": ["Ve", "Way"]},
+        "pada_2": {"sanskrit": "वो", "iast": "Vo", "common": ["Vo", "Wo"]},
+        "pada_3": {"sanskrit": "क", "iast": "Ka", "common": ["Ka"]},
+        "pada_4": {"sanskrit": "की", "iast": "Ki", "common": ["Ki", "Kee"]}
+      },
+      "standard_syllables": ["Ve", "Vo", "Ka", "Ki"],
+      "note": "Some texts show 'Ke' for pada 4, but BPHS specifies 'Ki' (की)"
+    },
+    {
+      "number": 6,
+      "name": "Ardra",
+      "sanskrit": "आर्द्रा",
+      "deity": "Rudra",
+      "ruler": "Rahu",
+      "syllables": {
+        "pada_1": {"sanskrit": "कु", "iast": "Ku", "common": ["Ku", "Koo"]},
+        "pada_2": {"sanskrit": "घ", "iast": "Gha", "common": ["Gha", "Ga"]},
+        "pada_3": {"sanskrit": "ङ", "iast": "Na", "common": ["Ng", "Gna"]},
+        "pada_4": {"sanskrit": "छ", "iast": "Chha", "common": ["Chha", "Cha"]}
+      },
+      "standard_syllables": ["Ku", "Gha", "Ng", "Chha"]
+    },
+    {
+      "number": 7,
+      "name": "Punarvasu",
+      "sanskrit": "पुनर्वसु",
+      "deity": "Aditi",
+      "ruler": "Jupiter",
+      "syllables": {
+        "pada_1": {"sanskrit": "के", "iast": "Ke", "common": ["Ke", "Kay"]},
+        "pada_2": {"sanskrit": "को", "iast": "Ko", "common": ["Ko"]},
+        "pada_3": {"sanskrit": "ह", "iast": "Ha", "common": ["Ha"]},
+        "pada_4": {"sanskrit": "ही", "iast": "Hi", "common": ["Hi", "Hee"]}
+      },
+      "standard_syllables": ["Ke", "Ko", "Ha", "Hi"]
+    },
+    {
+      "number": 8,
+      "name": "Pushya",
+      "sanskrit": "पुष्य",
+      "deity": "Brihaspati",
+      "ruler": "Saturn",
+      "syllables": {
+        "pada_1": {"sanskrit": "हू", "iast": "Hu", "common": ["Hu", "Hoo"]},
+        "pada_2": {"sanskrit": "हे", "iast": "He", "common": ["He", "Hay"]},
+        "pada_3": {"sanskrit": "हो", "iast": "Ho", "common": ["Ho"]},
+        "pada_4": {"sanskrit": "ड", "iast": "Da", "common": ["Da", "Daa"]}
+      },
+      "standard_syllables": ["Hu", "He", "Ho", "Da"]
+    },
+    {
+      "number": 9,
+      "name": "Ashlesha",
+      "sanskrit": "आश्लेषा",
+      "deity": "Nagas",
+      "ruler": "Mercury",
+      "syllables": {
+        "pada_1": {"sanskrit": "डी", "iast": "Di", "common": ["Di", "Dee"]},
+        "pada_2": {"sanskrit": "डू", "iast": "Du", "common": ["Du", "Doo"]},
+        "pada_3": {"sanskrit": "डे", "iast": "De", "common": ["De", "Day"]},
+        "pada_4": {"sanskrit": "डो", "iast": "Do", "common": ["Do"]}
+      },
+      "standard_syllables": ["Di", "Du", "De", "Do"]
+    },
+    {
+      "number": 10,
+      "name": "Magha",
+      "sanskrit": "मघा",
+      "deity": "Pitris",
+      "ruler": "Ketu",
+      "syllables": {
+        "pada_1": {"sanskrit": "मा", "iast": "Ma", "common": ["Ma", "Maa"]},
+        "pada_2": {"sanskrit": "मी", "iast": "Mi", "common": ["Mi", "Mee"]},
+        "pada_3": {"sanskrit": "मू", "iast": "Mu", "common": ["Mu", "Moo"]},
+        "pada_4": {"sanskrit": "मे", "iast": "Me", "common": ["Me", "May"]}
+      },
+      "standard_syllables": ["Ma", "Mi", "Mu", "Me"]
+    },
+    {
+      "number": 11,
+      "name": "Purva Phalguni",
+      "sanskrit": "पूर्वाफाल्गुनी",
+      "deity": "Bhaga",
+      "ruler": "Venus",
+      "syllables": {
+        "pada_1": {"sanskrit": "मो", "iast": "Mo", "common": ["Mo"]},
+        "pada_2": {"sanskrit": "टा", "iast": "Ta", "common": ["Ta", "Taa"]},
+        "pada_3": {"sanskrit": "टी", "iast": "Ti", "common": ["Ti", "Tee"]},
+        "pada_4": {"sanskrit": "टू", "iast": "Tu", "common": ["Tu", "Too"]}
+      },
+      "standard_syllables": ["Mo", "Ta", "Ti", "Tu"]
+    },
+    {
+      "number": 12,
+      "name": "Uttara Phalguni",
+      "sanskrit": "उत्तराफाल्गुनी",
+      "deity": "Aryaman",
+      "ruler": "Sun",
+      "syllables": {
+        "pada_1": {"sanskrit": "टे", "iast": "Te", "common": ["Te", "Tay"]},
+        "pada_2": {"sanskrit": "टो", "iast": "To", "common": ["To"]},
+        "pada_3": {"sanskrit": "पा", "iast": "Pa", "common": ["Pa", "Paa"]},
+        "pada_4": {"sanskrit": "पी", "iast": "Pi", "common": ["Pi", "Pee"]}
+      },
+      "standard_syllables": ["Te", "To", "Pa", "Pi"]
+    },
+    {
+      "number": 13,
+      "name": "Hasta",
+      "sanskrit": "हस्त",
+      "deity": "Savitar",
+      "ruler": "Moon",
+      "syllables": {
+        "pada_1": {"sanskrit": "पू", "iast": "Pu", "common": ["Pu", "Poo"]},
+        "pada_2": {"sanskrit": "ष", "iast": "Sha", "common": ["Sha", "Sh"]},
+        "pada_3": {"sanskrit": "ण", "iast": "Na", "common": ["Na", "Naa"]},
+        "pada_4": {"sanskrit": "ठ", "iast": "Tha", "common": ["Tha"]}
+      },
+      "standard_syllables": ["Pu", "Sha", "Na", "Tha"]
+    },
+    {
+      "number": 14,
+      "name": "Chitra",
+      "sanskrit": "चित्रा",
+      "deity": "Tvashtar",
+      "ruler": "Mars",
+      "syllables": {
+        "pada_1": {"sanskrit": "पे", "iast": "Pe", "common": ["Pe", "Pay"]},
+        "pada_2": {"sanskrit": "पो", "iast": "Po", "common": ["Po"]},
+        "pada_3": {"sanskrit": "रा", "iast": "Ra", "common": ["Ra", "Raa"]},
+        "pada_4": {"sanskrit": "री", "iast": "Ri", "common": ["Ri", "Ree"]}
+      },
+      "standard_syllables": ["Pe", "Po", "Ra", "Ri"]
+    },
+    {
+      "number": 15,
+      "name": "Swati",
+      "sanskrit": "स्वाति",
+      "deity": "Vayu",
+      "ruler": "Rahu",
+      "syllables": {
+        "pada_1": {"sanskrit": "रू", "iast": "Ru", "common": ["Ru", "Roo"]},
+        "pada_2": {"sanskrit": "रे", "iast": "Re", "common": ["Re", "Ray"]},
+        "pada_3": {"sanskrit": "रो", "iast": "Ro", "common": ["Ro"]},
+        "pada_4": {"sanskrit": "ता", "iast": "Ta", "common": ["Ta", "Taa"]}
+      },
+      "standard_syllables": ["Ru", "Re", "Ro", "Ta"],
+      "note": "Some sources use 'Taa' for pada 4 but standard IAST is 'Ta'"
+    },
+    {
+      "number": 16,
+      "name": "Vishakha",
+      "sanskrit": "विशाखा",
+      "deity": "Indra-Agni",
+      "ruler": "Jupiter",
+      "syllables": {
+        "pada_1": {"sanskrit": "ती", "iast": "Ti", "common": ["Ti", "Tee"]},
+        "pada_2": {"sanskrit": "तू", "iast": "Tu", "common": ["Tu", "Too"]},
+        "pada_3": {"sanskrit": "ते", "iast": "Te", "common": ["Te", "Tay"]},
+        "pada_4": {"sanskrit": "तो", "iast": "To", "common": ["To"]}
+      },
+      "standard_syllables": ["Ti", "Tu", "Te", "To"]
+    },
+    {
+      "number": 17,
+      "name": "Anuradha",
+      "sanskrit": "अनुराधा",
+      "deity": "Mitra",
+      "ruler": "Saturn",
+      "syllables": {
+        "pada_1": {"sanskrit": "ना", "iast": "Na", "common": ["Na", "Naa"]},
+        "pada_2": {"sanskrit": "नी", "iast": "Ni", "common": ["Ni", "Nee"]},
+        "pada_3": {"sanskrit": "नू", "iast": "Nu", "common": ["Nu", "Noo"]},
+        "pada_4": {"sanskrit": "ने", "iast": "Ne", "common": ["Ne", "Nay"]}
+      },
+      "standard_syllables": ["Na", "Ni", "Nu", "Ne"]
+    },
+    {
+      "number": 18,
+      "name": "Jyeshtha",
+      "sanskrit": "ज्येष्ठा",
+      "deity": "Indra",
+      "ruler": "Mercury",
+      "syllables": {
+        "pada_1": {"sanskrit": "नो", "iast": "No", "common": ["No"]},
+        "pada_2": {"sanskrit": "या", "iast": "Ya", "common": ["Ya", "Yaa"]},
+        "pada_3": {"sanskrit": "यी", "iast": "Yi", "common": ["Yi", "Yee"]},
+        "pada_4": {"sanskrit": "यू", "iast": "Yu", "common": ["Yu", "Yoo"]}
+      },
+      "standard_syllables": ["No", "Ya", "Yi", "Yu"]
+    },
+    {
+      "number": 19,
+      "name": "Mula",
+      "sanskrit": "मूला",
+      "deity": "Nirrti",
+      "ruler": "Ketu",
+      "syllables": {
+        "pada_1": {"sanskrit": "ये", "iast": "Ye", "common": ["Ye", "Yay"]},
+        "pada_2": {"sanskrit": "यो", "iast": "Yo", "common": ["Yo"]},
+        "pada_3": {"sanskrit": "भा", "iast": "Bha", "common": ["Bha"]},
+        "pada_4": {"sanskrit": "भी", "iast": "Bhi", "common": ["Bhi", "Bhee"]}
+      },
+      "standard_syllables": ["Ye", "Yo", "Bha", "Bhi"],
+      "note": "IMPORTANT: Pada 3-4 use aspirated 'Bha/Bhi' (भा/भी), NOT 'Ba/Bi'"
+    },
+    {
+      "number": 20,
+      "name": "Purva Ashadha",
+      "sanskrit": "पूर्वाषाढा",
+      "deity": "Apas",
+      "ruler": "Venus",
+      "syllables": {
+        "pada_1": {"sanskrit": "भू", "iast": "Bhu", "common": ["Bhu", "Bhoo"]},
+        "pada_2": {"sanskrit": "ध", "iast": "Dha", "common": ["Dha", "Dhaa"]},
+        "pada_3": {"sanskrit": "फ", "iast": "Pha", "common": ["Pha", "Fa"]},
+        "pada_4": {"sanskrit": "ढ", "iast": "Dha", "common": ["Da", "Dha"]}
+      },
+      "standard_syllables": ["Bhu", "Dha", "Pha", "Da"],
+      "note": "Pada 4 is ढ (retroflex Dha), often transliterated as 'Da' to distinguish from pada 2"
+    },
+    {
+      "number": 21,
+      "name": "Uttara Ashadha",
+      "sanskrit": "उत्तराषाढा",
+      "deity": "Vishvadevas",
+      "ruler": "Sun",
+      "syllables": {
+        "pada_1": {"sanskrit": "भे", "iast": "Bhe", "common": ["Bhe", "Bhay"]},
+        "pada_2": {"sanskrit": "भो", "iast": "Bho", "common": ["Bho"]},
+        "pada_3": {"sanskrit": "जा", "iast": "Ja", "common": ["Ja", "Jaa"]},
+        "pada_4": {"sanskrit": "जी", "iast": "Ji", "common": ["Ji", "Jee"]}
+      },
+      "standard_syllables": ["Bhe", "Bho", "Ja", "Ji"],
+      "note": "Pada 1-2 use aspirated 'Bhe/Bho' (भे/भो), NOT 'Be/Bo'"
+    },
+    {
+      "number": 22,
+      "name": "Shravana",
+      "sanskrit": "श्रवण",
+      "deity": "Vishnu",
+      "ruler": "Moon",
+      "syllables": {
+        "pada_1": {"sanskrit": "खी", "iast": "Khi", "common": ["Khi", "Khee"]},
+        "pada_2": {"sanskrit": "खू", "iast": "Khu", "common": ["Khu", "Khoo"]},
+        "pada_3": {"sanskrit": "खे", "iast": "Khe", "common": ["Khe", "Khay"]},
+        "pada_4": {"sanskrit": "खो", "iast": "Kho", "common": ["Kho"]}
+      },
+      "standard_syllables": ["Khi", "Khu", "Khe", "Kho"],
+      "note": "IMPORTANT: All padas use aspirated 'Kh' (ख), NOT 'J' as sometimes incorrectly cited"
+    },
+    {
+      "number": 23,
+      "name": "Dhanishta",
+      "sanskrit": "धनिष्ठा",
+      "deity": "Vasus",
+      "ruler": "Mars",
+      "syllables": {
+        "pada_1": {"sanskrit": "ग", "iast": "Ga", "common": ["Ga", "Gaa"]},
+        "pada_2": {"sanskrit": "गी", "iast": "Gi", "common": ["Gi", "Gee"]},
+        "pada_3": {"sanskrit": "गू", "iast": "Gu", "common": ["Gu", "Goo"]},
+        "pada_4": {"sanskrit": "गे", "iast": "Ge", "common": ["Ge", "Gay"]}
+      },
+      "standard_syllables": ["Ga", "Gi", "Gu", "Ge"]
+    },
+    {
+      "number": 24,
+      "name": "Shatabhisha",
+      "sanskrit": "शतभिषा",
+      "deity": "Varuna",
+      "ruler": "Rahu",
+      "syllables": {
+        "pada_1": {"sanskrit": "गो", "iast": "Go", "common": ["Go"]},
+        "pada_2": {"sanskrit": "सा", "iast": "Sa", "common": ["Sa", "Saa"]},
+        "pada_3": {"sanskrit": "सी", "iast": "Si", "common": ["Si", "See"]},
+        "pada_4": {"sanskrit": "सू", "iast": "Su", "common": ["Su", "Soo"]}
+      },
+      "standard_syllables": ["Go", "Sa", "Si", "Su"]
+    },
+    {
+      "number": 25,
+      "name": "Purva Bhadrapada",
+      "sanskrit": "पूर्वभाद्रपदा",
+      "deity": "Aja Ekapada",
+      "ruler": "Jupiter",
+      "syllables": {
+        "pada_1": {"sanskrit": "से", "iast": "Se", "common": ["Se", "Say"]},
+        "pada_2": {"sanskrit": "सो", "iast": "So", "common": ["So"]},
+        "pada_3": {"sanskrit": "दा", "iast": "Da", "common": ["Da", "Daa"]},
+        "pada_4": {"sanskrit": "दी", "iast": "Di", "common": ["Di", "Dee"]}
+      },
+      "standard_syllables": ["Se", "So", "Da", "Di"]
+    },
+    {
+      "number": 26,
+      "name": "Uttara Bhadrapada",
+      "sanskrit": "उत्तरभाद्रपदा",
+      "deity": "Ahir Budhnya",
+      "ruler": "Saturn",
+      "syllables": {
+        "pada_1": {"sanskrit": "दू", "iast": "Du", "common": ["Du", "Doo"]},
+        "pada_2": {"sanskrit": "थ", "iast": "Tha", "common": ["Tha"]},
+        "pada_3": {"sanskrit": "झ", "iast": "Jha", "common": ["Jha"]},
+        "pada_4": {"sanskrit": "ञ", "iast": "Da", "common": ["Da", "Gna"]}
+      },
+      "standard_syllables": ["Du", "Tha", "Jha", "Da"]
+    },
+    {
+      "number": 27,
+      "name": "Revati",
+      "sanskrit": "रेवती",
+      "deity": "Pushan",
+      "ruler": "Mercury",
+      "syllables": {
+        "pada_1": {"sanskrit": "दे", "iast": "De", "common": ["De", "Day"]},
+        "pada_2": {"sanskrit": "दो", "iast": "Do", "common": ["Do"]},
+        "pada_3": {"sanskrit": "च", "iast": "Cha", "common": ["Cha"]},
+        "pada_4": {"sanskrit": "ची", "iast": "Chi", "common": ["Chi", "Chee"]}
+      },
+      "standard_syllables": ["De", "Do", "Cha", "Chi"]
+    }
+  ],
+  "quick_reference": {
+    "Ashwini": ["Chu", "Che", "Cho", "La"],
+    "Bharani": ["Li", "Lu", "Le", "Lo"],
+    "Krittika": ["A", "I", "U", "E"],
+    "Rohini": ["O", "Va", "Vi", "Vu"],
+    "Mrigashira": ["Ve", "Vo", "Ka", "Ki"],
+    "Ardra": ["Ku", "Gha", "Ng", "Chha"],
+    "Punarvasu": ["Ke", "Ko", "Ha", "Hi"],
+    "Pushya": ["Hu", "He", "Ho", "Da"],
+    "Ashlesha": ["Di", "Du", "De", "Do"],
+    "Magha": ["Ma", "Mi", "Mu", "Me"],
+    "Purva Phalguni": ["Mo", "Ta", "Ti", "Tu"],
+    "Uttara Phalguni": ["Te", "To", "Pa", "Pi"],
+    "Hasta": ["Pu", "Sha", "Na", "Tha"],
+    "Chitra": ["Pe", "Po", "Ra", "Ri"],
+    "Swati": ["Ru", "Re", "Ro", "Ta"],
+    "Vishakha": ["Ti", "Tu", "Te", "To"],
+    "Anuradha": ["Na", "Ni", "Nu", "Ne"],
+    "Jyeshtha": ["No", "Ya", "Yi", "Yu"],
+    "Mula": ["Ye", "Yo", "Bha", "Bhi"],
+    "Purva Ashadha": ["Bhu", "Dha", "Pha", "Da"],
+    "Uttara Ashadha": ["Bhe", "Bho", "Ja", "Ji"],
+    "Shravana": ["Khi", "Khu", "Khe", "Kho"],
+    "Dhanishta": ["Ga", "Gi", "Gu", "Ge"],
+    "Shatabhisha": ["Go", "Sa", "Si", "Su"],
+    "Purva Bhadrapada": ["Se", "So", "Da", "Di"],
+    "Uttara Bhadrapada": ["Du", "Tha", "Jha", "Da"],
+    "Revati": ["De", "Do", "Cha", "Chi"]
+  },
+  "corrections_log": [
+    {
+      "nakshatra": "Mula",
+      "old_value": ["Ye", "Yo", "Ba", "Bi"],
+      "new_value": ["Ye", "Yo", "Bha", "Bhi"],
+      "reason": "Changed to aspirated Bha/Bhi per BPHS Sanskrit original (भा/भी)",
+      "date": "2026-03-27"
+    },
+    {
+      "nakshatra": "Purva Ashadha",
+      "old_value": ["Bu", "Dha", "Bha", "Dha"],
+      "new_value": ["Bhu", "Dha", "Pha", "Da"],
+      "reason": "Fixed duplicate Dha, corrected to Bhu (भू), Pha (फ), Da (ढ) per BPHS",
+      "date": "2026-03-27"
+    },
+    {
+      "nakshatra": "Uttara Ashadha",
+      "old_value": ["Be", "Bo", "Ja", "Ji"],
+      "new_value": ["Bhe", "Bho", "Ja", "Ji"],
+      "reason": "Changed to aspirated Bhe/Bho per BPHS Sanskrit original (भे/भो)",
+      "date": "2026-03-27"
+    },
+    {
+      "nakshatra": "Shravana",
+      "old_value": ["Ju", "Je", "Jo", "Gha"],
+      "new_value": ["Khi", "Khu", "Khe", "Kho"],
+      "reason": "Major correction: Shravana uses ख (Kha) sounds, not ज (Ja) - likely previous transcription error",
+      "date": "2026-03-27"
+    },
+    {
+      "nakshatra": "Krittika",
+      "old_value": ["A", "E", "U", "Ea"],
+      "new_value": ["A", "I", "U", "E"],
+      "reason": "Standardized vowel transliteration - E vs Ea consistency",
+      "date": "2026-03-27"
+    }
+  ]
+}

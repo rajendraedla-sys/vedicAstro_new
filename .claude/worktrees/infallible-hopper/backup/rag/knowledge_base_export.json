@@ -1,0 +1,1915 @@
+{
+  "metadata": {
+    "source": "P.V.R. Narasimha Rao",
+    "books": [
+      "Vedic Astrology: An Integrated Approach (3rd ed.)",
+      "Lessons in Vedic Astrology Vol. I",
+      "Lessons in Vedic Astrology Vol. II"
+    ],
+    "exported_at": "2026-03-22T12:33:19.316756",
+    "description": "JyotishAI RAG knowledge base compiled from PVR Narasimha Rao textbooks",
+    "tables": [
+      "ASHTAKAVARGA",
+      "AVASTHA_AGE",
+      "AVASTHA_ALERTNESS",
+      "CHANDRA_YOGAS",
+      "CHARA_KARAKA_ORDER",
+      "DASHA_RESULTS_OVERVIEW",
+      "DIVISIONAL_CHARTS",
+      "HOUSE_REFERENCES",
+      "HOUSE_SIGNIFICATIONS",
+      "MOOD_AVASTHAS",
+      "NAISARGIKA_KARAKAS",
+      "NAKSHATRAS",
+      "NAKSHATRA_LORDS_SEQUENCE",
+      "NATURAL_RELATIONSHIPS",
+      "PANCHA_MAHAPURUSHA_YOGAS",
+      "PLANET_DIGNITIES",
+      "PLANET_SIGNIFICATIONS",
+      "RAJA_YOGAS",
+      "RASI_ATTRIBUTES",
+      "RASI_ORDER",
+      "RAVI_YOGAS",
+      "SPECIAL_LAGNAS",
+      "VIMSHOTTARI_PERIODS",
+      "VIMSHOTTARI_SEQUENCE"
+    ],
+    "case_study_count": 15
+  },
+  "ASHTAKAVARGA": {
+    "Sun": {
+      "from_Sun": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "from_Moon": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "from_Mars": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "from_Merc": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "from_Jup": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "from_Ven": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "from_Sat": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "from_Lag": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    "Moon": {
+      "from_Sun": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "from_Moon": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "from_Mars": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "from_Merc": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "from_Jup": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "from_Ven": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "from_Sat": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "from_Lag": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ]
+    }
+  },
+  "AVASTHA_AGE": {
+    "odd_rasi": {
+      "(0, 6)": "Saisava (Child — 25% results)",
+      "(6, 12)": "Kumara (Adolescent — 50%)",
+      "(12, 18)": "Yuva (Youth — 100%)",
+      "(18, 24)": "Vriddha (Old — some)",
+      "(24, 30)": "Mrita (Dead — none)"
+    },
+    "even_rasi": {
+      "(0, 6)": "Mrita (Dead — none)",
+      "(6, 12)": "Vriddha (Old — some)",
+      "(12, 18)": "Yuva (Youth — 100%)",
+      "(18, 24)": "Kumara (Adolescent — 50%)",
+      "(24, 30)": "Saisava (Child — 25%)"
+    }
+  },
+  "AVASTHA_ALERTNESS": {
+    "Jaagrita (Awake — full results)": "Planet in own sign or exaltation",
+    "Swapna (Dreaming — medium results)": "Planet in neutral or friendly sign",
+    "Sushupta (Asleep — negligible results)": "Planet in debilitation or enemy sign"
+  },
+  "CHANDRA_YOGAS": {
+    "Sunafa Yoga": "Planet(s) in 2nd from Moon → Wealth, intelligence, king-like status",
+    "Anafa Yoga": "Planet(s) in 12th from Moon → Virtuous, respected, comfortable life",
+    "Durudhura Yoga": "Planets in both 2nd and 12th from Moon → Wealthy, generous, popular",
+    "Kemadruma Yoga": "No planets in 2nd or 12th from Moon, Moon not in kendra → Poverty, mental struggles (can be cancelled)",
+    "Gaja Kesari Yoga": "Jupiter in kendra from Moon → Prosperous, wise, respected like an elephant-lion"
+  },
+  "CHARA_KARAKA_ORDER": [
+    [
+      "Atma Karaka (AK)",
+      "Self — highest advancement in degrees"
+    ],
+    [
+      "Amatya Karaka (AmK)",
+      "Ministers/advisors — 2nd highest"
+    ],
+    [
+      "Bhratri Karaka (BK)",
+      "Siblings — 3rd highest"
+    ],
+    [
+      "Matri Karaka (MK)",
+      "Mother — 4th highest"
+    ],
+    [
+      "Pitri Karaka (PiK)",
+      "Father — 5th highest"
+    ],
+    [
+      "Putra Karaka (PK)",
+      "Children — 6th highest"
+    ],
+    [
+      "Jnaati Karaka (GK)",
+      "Rivals/relatives — 7th highest"
+    ],
+    [
+      "Dara Karaka (DK)",
+      "Spouse — lowest advancement"
+    ]
+  ],
+  "DASHA_RESULTS_OVERVIEW": {
+    "Sun": "Dasha of Sun highlights career, authority, government dealings, father matters. Good for Leos and Aries lagnas. Health of bones and eyes may be tested.",
+    "Moon": "Dasha of Moon brings emotional sensitivity, mind-related matters, mother's wellbeing, travel near water, public life changes.",
+    "Mars": "Dasha of Mars energizes courage, property dealings, siblings, surgery risks, accidents. Good for athletic or military pursuits.",
+    "Mercury": "Dasha of Mercury favors trade, education, writing, communication. Legal matters and business partnerships highlighted.",
+    "Jupiter": "Dasha of Jupiter is often a period of prosperity, spiritual growth, children, teachers. One of the most benefic dasas overall.",
+    "Venus": "Dasha of Venus brings relationships, arts, luxury, vehicles, pleasure. Marriage often happens in Venus dasha.",
+    "Saturn": "Dasha of Saturn tests endurance, brings delays, karmic lessons, hard work. Results come slowly but are lasting.",
+    "Rahu": "Dasha of Rahu brings unconventional events, foreign connections, obsessions, sudden changes. Amplifies the sign's qualities.",
+    "Ketu": "Dasha of Ketu brings spiritual awakening, past-life karma, losses, isolation, liberation themes."
+  },
+  "DIVISIONAL_CHARTS": {
+    "D-1 (Rasi)": "Overall life, physical existence",
+    "D-2 (Hora)": "Wealth and money",
+    "D-3 (Drekkana)": "Siblings, brothers, sisters",
+    "D-4": "Residence, property, fortune",
+    "D-7 (Saptamsa)": "Children and grandchildren",
+    "D-9 (Navamsa)": "Marriage, spouse, dharma, inner self, basic skills",
+    "D-10 (Dasamsa)": "Career, professional achievements, karma in society",
+    "D-12 (Dwadasamsa)": "Parents, ancestors, grandparents",
+    "D-16 (Shodasamsa)": "Vehicles, pleasures, comforts",
+    "D-20 (Vimsamsa)": "Religious activities, spiritual matters",
+    "D-24 (Chaturvimsamsa)": "Education, learning, knowledge",
+    "D-27 (Nakshatramsa)": "Strengths and weaknesses, inherent nature",
+    "D-30 (Trimsamsa)": "Evils, punishment, diseases",
+    "D-60 (Shashtyamsa)": "Past life karma, all matters"
+  },
+  "HOUSE_REFERENCES": {
+    "Lagna": "True self — one's personality, intentions, persistence, knowledge",
+    "Chandra Lagna": "Mind's perspective — ambitions, happiness, how one mentally views life",
+    "Ravi Lagna": "Soul's perspective — physical vitality, dharma, higher self",
+    "Arudha Lagna (AL)": "How one is perceived in the world — status, public image",
+    "Paaka Lagna": "Physical self — the lagna lord's position as reference for bodily matters",
+    "Karakamsa": "Soul's seat in navamsa — inner self, moksha potential, past-life karma",
+    "Ghati Lagna (GL)": "Power, authority and fame perspective",
+    "Hora Lagna (HL)": "Wealth and prosperity perspective"
+  },
+  "HOUSE_SIGNIFICATIONS": {
+    "1": {
+      "name": "Lagna / Ascendant",
+      "matters": "Physical body, complexion, appearance, head, intelligence, strength, energy, fame, success, nature of birth",
+      "trikona": "Dharma (1st)",
+      "category": "Kendra",
+      "dusthana": false,
+      "upachaya": false
+    },
+    "2": {
+      "name": "Dhana Bhava",
+      "matters": "Wealth, assets, family, speech, eyes, mouth, face, voice, food, accumulated resources",
+      "trikona": "Artha (2nd)",
+      "category": "Panaphara",
+      "dusthana": false,
+      "upachaya": false
+    },
+    "3": {
+      "name": "Sahaja Bhava",
+      "matters": "Younger siblings, confidants, courage, mental strength, communication, creativity, throat, ears, arms, short travels",
+      "trikona": "Kama (3rd)",
+      "category": "Apoklima",
+      "dusthana": false,
+      "upachaya": true
+    },
+    "4": {
+      "name": "Sukha Bhava",
+      "matters": "Mother, vehicles, house, lands, immovable property, motherland, childhood, education, relatives, happiness, comforts, heart",
+      "trikona": "Moksha (4th)",
+      "category": "Kendra",
+      "dusthana": false,
+      "upachaya": false
+    },
+    "5": {
+      "name": "Putra Bhava",
+      "matters": "Children, poorvapunya, intelligence, knowledge, devotion, mantras, stomach, authority, fame, love, emotions, speculation",
+      "trikona": "Dharma (5th)",
+      "category": "Panaphara",
+      "dusthana": false,
+      "upachaya": false
+    },
+    "6": {
+      "name": "Ari Bhava",
+      "matters": "Enemies, service, servants, relatives, mental tension, injuries, health, diseases, agriculture, accidents, hips",
+      "trikona": "Artha (6th)",
+      "category": "Apoklima",
+      "dusthana": true,
+      "upachaya": true
+    },
+    "7": {
+      "name": "Yuvati Bhava",
+      "matters": "Marriage, marital life, life partner, sex, passion, long journeys, partners, business, death",
+      "trikona": "Kama (7th)",
+      "category": "Kendra",
+      "dusthana": false,
+      "upachaya": false
+    },
+    "8": {
+      "name": "Randhra Bhava",
+      "matters": "Longevity, debts, disease, ill-fame, inheritance, loss of friends, occult studies, gifts, unearned wealth, disgrace, secrets",
+      "trikona": "Moksha (8th)",
+      "category": "Panaphara",
+      "dusthana": true,
+      "upachaya": false
+    },
+    "9": {
+      "name": "Dharma Bhava",
+      "matters": "Father, teacher, boss, fortune, religiousness, spirituality, higher studies, fortune abroad, charity, principles, intuition",
+      "trikona": "Dharma (9th)",
+      "category": "Apoklima",
+      "dusthana": false,
+      "upachaya": false
+    },
+    "10": {
+      "name": "Karma Bhava",
+      "matters": "Career, profession, karma, conduct in society, fame, honors, awards, self-respect, dignity, knees",
+      "trikona": "Artha (10th)",
+      "category": "Kendra",
+      "dusthana": false,
+      "upachaya": true
+    },
+    "11": {
+      "name": "Labha Bhava",
+      "matters": "Elder siblings, income, gains, realization of hopes, friends, ankles, fulfillment of desires",
+      "trikona": "Kama (11th)",
+      "category": "Panaphara",
+      "dusthana": false,
+      "upachaya": true
+    },
+    "12": {
+      "name": "Vyaya Bhava",
+      "matters": "Losses, expenditure, punishment, imprisonment, pleasures in bed, misfortune, meditation, donation, foreign residence, moksha",
+      "trikona": "Moksha (12th)",
+      "category": "Apoklima",
+      "dusthana": true,
+      "upachaya": false
+    }
+  },
+  "MOOD_AVASTHAS": {
+    "Deepta": "Exaltation sign — bright, giving excellent results",
+    "Swastha": "Own sign — comfortable, natural, full results",
+    "Mudita": "Best friend's sign — delighted, good results",
+    "Saanta": "Friend's sign — peaceful, moderate results",
+    "Deena": "Neutral sign — sad/depressed, reduced results",
+    "Duhkhita": "Enemy's sign — distressed, poor results",
+    "Vikala": "Joined by malefics — crippled/confused results",
+    "Khala": "Malefic sign — mischievous, erratic results",
+    "Kopita": "Closely joined by Sun (combust) — angry, suppressed"
+  },
+  "NAISARGIKA_KARAKAS": {
+    "Sun": [
+      "Soul",
+      "Father",
+      "Government",
+      "Bones",
+      "Authority",
+      "9th/10th/11th house matters"
+    ],
+    "Moon": [
+      "Mind",
+      "Mother",
+      "Emotions",
+      "Public",
+      "Liquids",
+      "1st/4th/11th house matters"
+    ],
+    "Mars": [
+      "Courage",
+      "Younger siblings",
+      "Property",
+      "Accidents",
+      "3rd house matters"
+    ],
+    "Mercury": [
+      "Intelligence",
+      "Communication",
+      "Business",
+      "Discrimination",
+      "6th house matters"
+    ],
+    "Jupiter": [
+      "Wisdom",
+      "Children",
+      "Dharma",
+      "Teachers",
+      "Wealth",
+      "5th house matters"
+    ],
+    "Venus": [
+      "Spouse",
+      "Relationships",
+      "Arts",
+      "Luxury",
+      "7th house matters"
+    ],
+    "Saturn": [
+      "Grief",
+      "Servants",
+      "Longevity",
+      "Karma",
+      "Masses",
+      "8th/12th house matters"
+    ],
+    "Rahu": [
+      "Foreigners",
+      "Technology",
+      "Obsession",
+      "Paternal grandmother"
+    ],
+    "Ketu": [
+      "Spirituality",
+      "Past karma",
+      "Maternal grandfather",
+      "Liberation"
+    ]
+  },
+  "NAKSHATRAS": [
+    {
+      "index": 1,
+      "name": "Ashwini",
+      "lord": "Ketu",
+      "span": "Ar 00°00'–13°20'",
+      "deity": "Ashwins (divine physicians)",
+      "keywords": "Speed, initiation, healing, adventure"
+    },
+    {
+      "index": 2,
+      "name": "Bharani",
+      "lord": "Venus",
+      "span": "Ar 13°20'–26°40'",
+      "deity": "Yama (god of death)",
+      "keywords": "Restraint, sacrifice, creativity, sensuality"
+    },
+    {
+      "index": 3,
+      "name": "Krittika",
+      "lord": "Sun",
+      "span": "Ar 26°40'–Ta 10°",
+      "deity": "Agni (fire god)",
+      "keywords": "Purification, determination, nourishment, fire"
+    },
+    {
+      "index": 4,
+      "name": "Rohini",
+      "lord": "Moon",
+      "span": "Ta 10°–23°20'",
+      "deity": "Brahma (creator)",
+      "keywords": "Growth, beauty, fertility, desires, prosperity"
+    },
+    {
+      "index": 5,
+      "name": "Mrigashira",
+      "lord": "Mars",
+      "span": "Ta 23°20'–Ge 06°40'",
+      "deity": "Soma (Moon god)",
+      "keywords": "Searching, curiosity, tenderness, gentle"
+    },
+    {
+      "index": 6,
+      "name": "Ardra",
+      "lord": "Rahu",
+      "span": "Ge 06°40'–20°",
+      "deity": "Rudra (storm god)",
+      "keywords": "Storm, transformation, effort, destruction"
+    },
+    {
+      "index": 7,
+      "name": "Punarvasu",
+      "lord": "Jupiter",
+      "span": "Ge 20°–Cn 03°20'",
+      "deity": "Aditi (mother of gods)",
+      "keywords": "Return, renewal, virtue, abundance"
+    },
+    {
+      "index": 8,
+      "name": "Pushya",
+      "lord": "Saturn",
+      "span": "Cn 03°20'–16°40'",
+      "deity": "Brihaspati (Jupiter, teacher)",
+      "keywords": "Nourishment, dharma, prosperity, spiritual growth"
+    },
+    {
+      "index": 9,
+      "name": "Ashlesha",
+      "lord": "Mercury",
+      "span": "Cn 16°40'–30°",
+      "deity": "Sarpa (serpent)",
+      "keywords": "Cunning, hypnotic, mystical, secretive"
+    },
+    {
+      "index": 10,
+      "name": "Magha",
+      "lord": "Ketu",
+      "span": "Le 00°–13°20'",
+      "deity": "Pitri (ancestors)",
+      "keywords": "Royal, ancestral pride, authority, tradition"
+    },
+    {
+      "index": 11,
+      "name": "Purva Phalguni",
+      "lord": "Venus",
+      "span": "Le 13°20'–26°40'",
+      "deity": "Bhaga (god of wealth/delight)",
+      "keywords": "Enjoyment, pleasure, luxury, rest, creativity"
+    },
+    {
+      "index": 12,
+      "name": "Uttara Phalguni",
+      "lord": "Sun",
+      "span": "Le 26°40'–Vi 10°",
+      "deity": "Aryaman (friend/companion)",
+      "keywords": "Contracts, partnerships, benevolence, leadership"
+    },
+    {
+      "index": 13,
+      "name": "Hasta",
+      "lord": "Moon",
+      "span": "Vi 10°–23°20'",
+      "deity": "Savitri (sun god/inspiration)",
+      "keywords": "Skill, craftsmanship, healing, cunning"
+    },
+    {
+      "index": 14,
+      "name": "Chitra",
+      "lord": "Mars",
+      "span": "Vi 23°20'–Li 06°40'",
+      "deity": "Tvashtr (divine craftsman)",
+      "keywords": "Brilliance, beauty, craftsmanship, creativity"
+    },
+    {
+      "index": 15,
+      "name": "Swati",
+      "lord": "Rahu",
+      "span": "Li 06°40'–20°",
+      "deity": "Vayu (wind god)",
+      "keywords": "Independence, trade, flexibility, scattered"
+    },
+    {
+      "index": 16,
+      "name": "Vishakha",
+      "lord": "Jupiter",
+      "span": "Li 20°–Sc 03°20'",
+      "deity": "Indra-Agni (fire and power)",
+      "keywords": "Goal-oriented, determined, competitive, intense ambition"
+    },
+    {
+      "index": 17,
+      "name": "Anuradha",
+      "lord": "Saturn",
+      "span": "Sc 03°20'–16°40'",
+      "deity": "Mitra (friend, cosmic order)",
+      "keywords": "Devotion, friendship, balance, occult, success"
+    },
+    {
+      "index": 18,
+      "name": "Jyeshtha",
+      "lord": "Mercury",
+      "span": "Sc 16°40'–30°",
+      "deity": "Indra (king of gods)",
+      "keywords": "Seniority, power, protection, chief, oldest"
+    },
+    {
+      "index": 19,
+      "name": "Mula",
+      "lord": "Ketu",
+      "span": "Sg 00°–13°20'",
+      "deity": "Nirriti (goddess of dissolution)",
+      "keywords": "Roots, dissolution, investigation, extremes"
+    },
+    {
+      "index": 20,
+      "name": "Purva Ashadha",
+      "lord": "Venus",
+      "span": "Sg 13°20'–26°40'",
+      "deity": "Apas (water god)",
+      "keywords": "Invincibility, pride, early victory, purification"
+    },
+    {
+      "index": 21,
+      "name": "Uttara Ashadha",
+      "lord": "Sun",
+      "span": "Sg 26°40'–Cp 10°",
+      "deity": "Vishwa Devas (universal gods)",
+      "keywords": "Lasting victory, leadership, universal, final achievement"
+    },
+    {
+      "index": 22,
+      "name": "Shravana",
+      "lord": "Moon",
+      "span": "Cp 10°–23°20'",
+      "deity": "Vishnu (preserver)",
+      "keywords": "Listening, learning, connection, media, preservation"
+    },
+    {
+      "index": 23,
+      "name": "Dhanishtha",
+      "lord": "Mars",
+      "span": "Cp 23°20'–Aq 06°40'",
+      "deity": "Ashta Vasus (elemental gods)",
+      "keywords": "Wealth, fame, music, ambition, abundance"
+    },
+    {
+      "index": 24,
+      "name": "Shatabhisha",
+      "lord": "Rahu",
+      "span": "Aq 06°40'–20°",
+      "deity": "Varuna (cosmic ocean god)",
+      "keywords": "Healing, secrets, illusion, research, reclusive"
+    },
+    {
+      "index": 25,
+      "name": "Purva Bhadrapada",
+      "lord": "Jupiter",
+      "span": "Aq 20°–Pi 03°20'",
+      "deity": "Aja Ekapad (one-footed goat)",
+      "keywords": "Fierce, passionate, transformation, two-faced"
+    },
+    {
+      "index": 26,
+      "name": "Uttara Bhadrapada",
+      "lord": "Saturn",
+      "span": "Pi 03°20'–16°40'",
+      "deity": "Ahir Budhnya (serpent of deep)",
+      "keywords": "Depth, patience, wisdom, fertility, abundance"
+    },
+    {
+      "index": 27,
+      "name": "Revati",
+      "lord": "Mercury",
+      "span": "Pi 16°40'–30°",
+      "deity": "Pushan (god of nourishment)",
+      "keywords": "Completion, nourishment, protection, journey's end"
+    }
+  ],
+  "NAKSHATRA_LORDS_SEQUENCE": [
+    "Ketu",
+    "Venus",
+    "Sun",
+    "Moon",
+    "Mars",
+    "Rahu",
+    "Jupiter",
+    "Saturn",
+    "Mercury"
+  ],
+  "NATURAL_RELATIONSHIPS": {
+    "Sun": {
+      "friends": [
+        "Moon",
+        "Mars",
+        "Jupiter"
+      ],
+      "neutral": [
+        "Mercury"
+      ],
+      "enemies": [
+        "Venus",
+        "Saturn"
+      ]
+    },
+    "Moon": {
+      "friends": [
+        "Sun",
+        "Mercury"
+      ],
+      "neutral": [
+        "Mars",
+        "Jupiter",
+        "Venus",
+        "Saturn"
+      ],
+      "enemies": []
+    },
+    "Mars": {
+      "friends": [
+        "Sun",
+        "Moon",
+        "Jupiter"
+      ],
+      "neutral": [
+        "Venus",
+        "Saturn"
+      ],
+      "enemies": [
+        "Mercury"
+      ]
+    },
+    "Mercury": {
+      "friends": [
+        "Sun",
+        "Venus"
+      ],
+      "neutral": [
+        "Mars",
+        "Jupiter",
+        "Saturn"
+      ],
+      "enemies": [
+        "Moon"
+      ]
+    },
+    "Jupiter": {
+      "friends": [
+        "Sun",
+        "Moon",
+        "Mars"
+      ],
+      "neutral": [
+        "Saturn"
+      ],
+      "enemies": [
+        "Mercury",
+        "Venus"
+      ]
+    },
+    "Venus": {
+      "friends": [
+        "Mercury",
+        "Saturn"
+      ],
+      "neutral": [
+        "Mars",
+        "Jupiter"
+      ],
+      "enemies": [
+        "Sun",
+        "Moon"
+      ]
+    },
+    "Saturn": {
+      "friends": [
+        "Mercury",
+        "Venus"
+      ],
+      "neutral": [
+        "Jupiter"
+      ],
+      "enemies": [
+        "Sun",
+        "Moon",
+        "Mars"
+      ]
+    }
+  },
+  "PANCHA_MAHAPURUSHA_YOGAS": {
+    "Ruchaka Yoga": {
+      "planet": "Mars",
+      "condition": "Mars in own sign (Aries/Scorpio) or exaltation (Capricorn) in a kendra (1st/4th/7th/10th)",
+      "result": "Strong physique, commander-like nature, courageous, energetic, military/police success"
+    },
+    "Bhadra Yoga": {
+      "planet": "Mercury",
+      "condition": "Mercury in own sign (Gemini/Virgo) or exaltation (Virgo) in a kendra",
+      "result": "Intelligence, eloquence, sharp discrimination, successful in communication and business"
+    },
+    "Hamsa Yoga": {
+      "planet": "Jupiter",
+      "condition": "Jupiter in own sign (Sagittarius/Pisces) or exaltation (Cancer) in a kendra",
+      "result": "Wisdom, virtue, spiritual attainment, prosperity, philosophical nature"
+    },
+    "Malavya Yoga": {
+      "planet": "Venus",
+      "condition": "Venus in own sign (Taurus/Libra) or exaltation (Pisces) in a kendra",
+      "result": "Artistic, attractive, wealthy, pleasures from fine arts, successful marriage"
+    },
+    "Sasa Yoga": {
+      "planet": "Saturn",
+      "condition": "Saturn in own sign (Capricorn/Aquarius) or exaltation (Libra) in a kendra",
+      "result": "Leadership of masses, political power, longevity, karma yoga, mastery of organization"
+    }
+  },
+  "PLANET_DIGNITIES": {
+    "Sun": {
+      "own": [
+        "Leo"
+      ],
+      "exalt": "Aries",
+      "exalt_deg": 10,
+      "debil": "Libra",
+      "debil_deg": 10,
+      "moolatrikona": "Leo"
+    },
+    "Moon": {
+      "own": [
+        "Cancer"
+      ],
+      "exalt": "Taurus",
+      "exalt_deg": 3,
+      "debil": "Scorpio",
+      "debil_deg": 3,
+      "moolatrikona": "Taurus"
+    },
+    "Mars": {
+      "own": [
+        "Aries",
+        "Scorpio"
+      ],
+      "exalt": "Capricorn",
+      "exalt_deg": 28,
+      "debil": "Cancer",
+      "debil_deg": 28,
+      "moolatrikona": "Aries"
+    },
+    "Mercury": {
+      "own": [
+        "Gemini",
+        "Virgo"
+      ],
+      "exalt": "Virgo",
+      "exalt_deg": 15,
+      "debil": "Pisces",
+      "debil_deg": 15,
+      "moolatrikona": "Virgo"
+    },
+    "Jupiter": {
+      "own": [
+        "Sagittarius",
+        "Pisces"
+      ],
+      "exalt": "Cancer",
+      "exalt_deg": 5,
+      "debil": "Capricorn",
+      "debil_deg": 5,
+      "moolatrikona": "Sagittarius"
+    },
+    "Venus": {
+      "own": [
+        "Taurus",
+        "Libra"
+      ],
+      "exalt": "Pisces",
+      "exalt_deg": 27,
+      "debil": "Virgo",
+      "debil_deg": 27,
+      "moolatrikona": "Libra"
+    },
+    "Saturn": {
+      "own": [
+        "Capricorn",
+        "Aquarius"
+      ],
+      "exalt": "Libra",
+      "exalt_deg": 20,
+      "debil": "Aries",
+      "debil_deg": 20,
+      "moolatrikona": "Aquarius"
+    },
+    "Rahu": {
+      "own": [
+        "Aquarius"
+      ],
+      "exalt": "Gemini",
+      "exalt_deg": 0,
+      "debil": "Sagittarius",
+      "debil_deg": 0,
+      "moolatrikona": "Virgo"
+    },
+    "Ketu": {
+      "own": [
+        "Scorpio"
+      ],
+      "exalt": "Sagittarius",
+      "exalt_deg": 0,
+      "debil": "Gemini",
+      "debil_deg": 0,
+      "moolatrikona": "Pisces"
+    }
+  },
+  "PLANET_SIGNIFICATIONS": {
+    "Sun": {
+      "governs": "Soul, authority, father, government, vitality, self-respect, bones",
+      "body_part": "Bones, right eye, heart",
+      "taste": "Pungent",
+      "color": "Blood-red",
+      "element": "Fire",
+      "guna": "Sattva",
+      "varna": "Kshatriya",
+      "deity": "Agni (fire god)",
+      "cabinet": "King",
+      "avatar": "Rama",
+      "dhaatu": "Bones",
+      "house_significator": "9th, 10th, 11th",
+      "keywords": "Leadership, ego, authority, health, father, government career, confidence",
+      "digbala": "10th house (South)",
+      "strengths": "Daytime, Uttara ayana"
+    },
+    "Moon": {
+      "governs": "Mind, mother, emotions, public life, nourishment, blood, public",
+      "body_part": "Blood, left eye, lungs",
+      "taste": "Saline",
+      "color": "Tawny",
+      "element": "Water",
+      "guna": "Sattva",
+      "varna": "Vaisya",
+      "deity": "Varuna (rain god)",
+      "cabinet": "Queen/King",
+      "avatar": "Krishna",
+      "dhaatu": "Blood",
+      "house_significator": "4th, 1st, 2nd, 11th, 9th",
+      "keywords": "Emotions, mother, mind, public reputation, imagination, nourishment",
+      "digbala": "4th house (North)",
+      "strengths": "Night-time, Krishna paksha"
+    },
+    "Mars": {
+      "governs": "Strength, energy, younger siblings, property, accidents, surgery, courage",
+      "body_part": "Marrow, muscles, blood",
+      "taste": "Bitter",
+      "color": "Blood-red",
+      "element": "Fire",
+      "guna": "Tamas",
+      "varna": "Kshatriya",
+      "deity": "Subrahmanya (army chief of gods)",
+      "cabinet": "Army chief",
+      "avatar": "Narasimha",
+      "dhaatu": "Marrow",
+      "house_significator": "3rd",
+      "keywords": "Action, courage, combat, property, brothers, surgery, accidents, real estate",
+      "digbala": "10th house (South)",
+      "strengths": "Night-time, Krishna paksha, Dakshina ayana"
+    },
+    "Mercury": {
+      "governs": "Speech, intellect, communication, business, education, analytics, skin",
+      "body_part": "Skin, nervous system",
+      "taste": "Mixed",
+      "color": "Grass green",
+      "element": "Earth",
+      "guna": "Rajas",
+      "varna": "Vaisya",
+      "deity": "Maha Vishnu",
+      "cabinet": "Prince",
+      "avatar": "Buddha",
+      "dhaatu": "Skin",
+      "house_significator": "6th",
+      "keywords": "Intelligence, communication, trade, writing, analysis, humor, adaptability",
+      "digbala": "1st house (East)",
+      "strengths": "Always strong"
+    },
+    "Jupiter": {
+      "governs": "Wisdom, knowledge, dharma, children, teachers, fat, expansion",
+      "body_part": "Fat, liver",
+      "taste": "Sweet",
+      "color": "Tawny",
+      "element": "Ether",
+      "guna": "Sattva",
+      "varna": "Brahmin",
+      "deity": "Indra (ruler of gods)",
+      "cabinet": "Minister",
+      "avatar": "Vamana",
+      "dhaatu": "Fat",
+      "house_significator": "5th",
+      "keywords": "Wisdom, guru, children, dharma, prosperity, higher education, blessings",
+      "digbala": "1st house (East)",
+      "strengths": "Daytime, Uttara ayana, Sukla paksha"
+    },
+    "Venus": {
+      "governs": "Relationships, arts, luxury, spouse, pleasures, beauty, semen/reproductive",
+      "body_part": "Reproductive system, eyes",
+      "taste": "Sour",
+      "color": "Variegated",
+      "element": "Water",
+      "guna": "Rajas",
+      "varna": "Brahmin",
+      "deity": "Sachi Devi (Indra's wife)",
+      "cabinet": "Minister",
+      "avatar": "Parashurama",
+      "dhaatu": "Reproductive material",
+      "house_significator": "7th",
+      "keywords": "Love, beauty, arts, luxury, marriage, creativity, pleasures, vehicles",
+      "digbala": "4th house (North)",
+      "strengths": "Daytime, Uttara ayana, Sukla paksha"
+    },
+    "Saturn": {
+      "governs": "Discipline, karma, delays, hard work, grief, servants, muscles, longevity",
+      "body_part": "Muscles, tendons",
+      "taste": "Astringent",
+      "color": "Black",
+      "element": "Air",
+      "guna": "Tamas",
+      "varna": "Sudra",
+      "deity": "Brahma (Creator)",
+      "cabinet": "Servant",
+      "avatar": "Kurma (tortoise)",
+      "dhaatu": "Muscles",
+      "house_significator": "8th, 12th",
+      "keywords": "Discipline, delays, karma, obstacles, longevity, service, masses, patience",
+      "digbala": "7th house (West)",
+      "strengths": "Night-time, Krishna paksha, Dakshina ayana"
+    },
+    "Rahu": {
+      "governs": "Obsession, foreign, technology, unconventional gains, illusion, foreigners",
+      "body_part": "None (shadow planet)",
+      "taste": "None",
+      "color": "Smoky",
+      "element": "Air",
+      "guna": "Tamas",
+      "varna": "Outcaste",
+      "deity": "None",
+      "cabinet": "Army",
+      "avatar": "Varaha (boar)",
+      "dhaatu": "Materials",
+      "house_significator": null,
+      "keywords": "Foreign, obsession, material desires, innovation, disruption, sudden events, amplification",
+      "digbala": null,
+      "strengths": "Krishna paksha, Dakshina ayana"
+    },
+    "Ketu": {
+      "governs": "Spirituality, past-life karma, liberation, isolation, occult, moksha",
+      "body_part": "None (shadow planet)",
+      "taste": "None",
+      "color": "Smoke/spotted",
+      "element": "Fire",
+      "guna": "Tamas",
+      "varna": "Outcaste",
+      "deity": "None",
+      "cabinet": "Army",
+      "avatar": "Matsya (fish)",
+      "dhaatu": "Materials",
+      "house_significator": null,
+      "keywords": "Liberation, past karma, spirituality, losses, isolation, occult, surrender",
+      "digbala": null,
+      "strengths": "Dakshina ayana"
+    }
+  },
+  "RAJA_YOGAS": {
+    "Kendra-Trikona Raja Yoga": {
+      "rule": "Lords of kendras (1st/4th/7th/10th) and trikonas (1st/5th/9th) conjoin, exchange, or aspect each other",
+      "result": "Power, success, recognition, rise in career and society"
+    },
+    "Dhana Raja Yoga": {
+      "rule": "9th and 10th lords strongly connected — conjunct or in mutual aspect",
+      "result": "Wealth through career; fortunate, prosperous karma"
+    },
+    "Viparita Raja Yoga": {
+      "rule": "Lords of dusthanas (6th/8th/12th) occupy other dusthanas without afflicting benefic houses",
+      "result": "Success after suffering; unexpected reversals in one's favor; rise after fall"
+    },
+    "Neecha Bhanga Raja Yoga": {
+      "rule": "Debilitated planet gets cancellation through: lord of debilitation sign in kendra, or exaltation lord in kendra, or the planet itself is in kendra",
+      "result": "Massive success after early struggles; the weakness becomes strength"
+    }
+  },
+  "RASI_ATTRIBUTES": {
+    "Aries": {
+      "symbol": "Ram",
+      "lord": "Mars",
+      "element": "Fire",
+      "modality": "Movable",
+      "guna": "Rajas",
+      "varna": "Kshatriya",
+      "direction": "East",
+      "body_part": "Head",
+      "color": "Blood-red",
+      "nature": "Pitta",
+      "seershodaya": false,
+      "keywords": "Dynamic, enterprising, valiant, leadership, impulsive, restless, hasty",
+      "significations": "Forests, large forehead, thick eyebrows, dry, lean, tall"
+    },
+    "Taurus": {
+      "symbol": "Bull",
+      "lord": "Venus",
+      "element": "Earth",
+      "modality": "Fixed",
+      "guna": "Rajas",
+      "varna": "Vaisya",
+      "direction": "South",
+      "body_part": "Face",
+      "color": "White",
+      "nature": "Vata",
+      "seershodaya": false,
+      "keywords": "Beautiful, stable, sluggish, loyal, luxurious, faithful, stout",
+      "significations": "Meadows, plains, luxury halls, dining halls, fine teeth, large eyes"
+    },
+    "Gemini": {
+      "symbol": "Twins",
+      "lord": "Mercury",
+      "element": "Air",
+      "modality": "Dual",
+      "guna": "Tamas",
+      "varna": "Sudra",
+      "direction": "West",
+      "body_part": "Chest, arms",
+      "color": "Grass green",
+      "nature": "Mixed",
+      "seershodaya": true,
+      "keywords": "Communication, journalism, curious, learned, jovial, tall, well-built",
+      "significations": "Gardens, schools, colleges, cables, telephone, newspapers"
+    },
+    "Cancer": {
+      "symbol": "Crab",
+      "lord": "Moon",
+      "element": "Water",
+      "modality": "Movable",
+      "guna": "Sattva",
+      "varna": "Brahmin",
+      "direction": "North",
+      "body_part": "Heart, breast",
+      "color": "Pale red",
+      "nature": "Kapha",
+      "seershodaya": false,
+      "keywords": "Emotional, deeply attached, mother-like, sensitive, attractive, small build",
+      "significations": "Watery fields, rivers, canals, kitchen, food"
+    },
+    "Leo": {
+      "symbol": "Lion",
+      "lord": "Sun",
+      "element": "Fire",
+      "modality": "Fixed",
+      "guna": "Sattva",
+      "varna": "Kshatriya",
+      "direction": "East",
+      "body_part": "Stomach, digestion, navel",
+      "color": "White",
+      "nature": "Pitta",
+      "seershodaya": true,
+      "keywords": "Royal, self-pride, insolent, domineering, thin, dry, hot",
+      "significations": "Mountains, forests, caves, deserts, palaces, parks, forts, boilers"
+    },
+    "Virgo": {
+      "symbol": "Virgin",
+      "lord": "Mercury",
+      "element": "Earth",
+      "modality": "Dual",
+      "guna": "Tamas",
+      "varna": "Vaisya",
+      "direction": "South",
+      "body_part": "Hip, appendix",
+      "color": "Variegated",
+      "nature": "Vata",
+      "seershodaya": true,
+      "keywords": "Intelligent, sharp, orator, nervous, physically weak, discretion, tactfulness",
+      "significations": "Lush gardens, fields, orchards, libraries, bookstores, farms"
+    },
+    "Libra": {
+      "symbol": "Scales",
+      "lord": "Venus",
+      "element": "Air",
+      "modality": "Movable",
+      "guna": "Rajas",
+      "varna": "Sudra",
+      "direction": "West",
+      "body_part": "Groins",
+      "color": "Black",
+      "nature": "Mixed",
+      "seershodaya": true,
+      "keywords": "Balanced, wise, good talker, businessmen",
+      "significations": "Markets, trade centers, banks, hotels, amusement parks, entertainment, toilets, cosmetics"
+    },
+    "Scorpio": {
+      "symbol": "Scorpion",
+      "lord": "Mars/Ketu",
+      "element": "Water",
+      "modality": "Fixed",
+      "guna": "Rajas",
+      "varna": "Brahmin",
+      "direction": "North",
+      "body_part": "Private parts",
+      "color": "Reddish brown",
+      "nature": "Kapha",
+      "seershodaya": true,
+      "keywords": "Secretive, scheming, occult, best friend or worst enemy, peevish, sensitive",
+      "significations": "Holes, deep caves, mines, garages, small build, dusky complexion, bright eyes"
+    },
+    "Sagittarius": {
+      "symbol": "Archer",
+      "lord": "Jupiter",
+      "element": "Fire",
+      "modality": "Dual",
+      "guna": "Sattva",
+      "varna": "Kshatriya",
+      "direction": "East",
+      "body_part": "Thighs",
+      "color": "Color of grass husk",
+      "nature": "Pitta",
+      "seershodaya": false,
+      "keywords": "Royal, honest, genial, upright, gambler, muscular, deep eyes, sparse hair",
+      "significations": "Attorneys, government offices, aircraft"
+    },
+    "Capricorn": {
+      "symbol": "Goat",
+      "lord": "Saturn",
+      "element": "Earth",
+      "modality": "Movable",
+      "guna": "Tamas",
+      "varna": "Vaisya",
+      "direction": "South",
+      "body_part": "Knees",
+      "color": "Variegated",
+      "nature": "Vata",
+      "seershodaya": false,
+      "keywords": "Witty, perfectionist, patient, organizer, cautious, secretive, pragmatic",
+      "significations": "Marsh lands, watery places, alligators, beasts, bushes, slender build, long neck"
+    },
+    "Aquarius": {
+      "symbol": "Water-bearer",
+      "lord": "Saturn",
+      "element": "Air",
+      "modality": "Fixed",
+      "guna": "Tamas",
+      "varna": "Sudra",
+      "direction": "West",
+      "body_part": "Ankles",
+      "color": "Brown (mongoose)",
+      "nature": "Mixed",
+      "seershodaya": true,
+      "keywords": "Charity, philosophy, tall, bony, small eyes, hard-working, stoic, honest",
+      "significations": "Mountain spring, places with water, ill-formed teeth, coarse hair"
+    },
+    "Pisces": {
+      "symbol": "Fish",
+      "lord": "Jupiter",
+      "element": "Water",
+      "modality": "Dual",
+      "guna": "Sattva",
+      "varna": "Brahmin",
+      "direction": "North",
+      "body_part": "Feet",
+      "color": "Cream/fish color",
+      "nature": "Kapha",
+      "seershodaya": true,
+      "keywords": "Short, plump, large eyes, lazy, emotional, timid, honest, irresolute, talkative, intuitive",
+      "significations": "Oceans, seas, prisons, hospitals, hermitages"
+    }
+  },
+  "RASI_ORDER": [
+    "Aries",
+    "Taurus",
+    "Gemini",
+    "Cancer",
+    "Leo",
+    "Virgo",
+    "Libra",
+    "Scorpio",
+    "Sagittarius",
+    "Capricorn",
+    "Aquarius",
+    "Pisces"
+  ],
+  "RAVI_YOGAS": {
+    "Vesi Yoga": "Planet(s) in 2nd from Sun (excluding Moon) → Famous, charitable, able",
+    "Vasi Yoga": "Planet(s) in 12th from Sun (excluding Moon) → Contented, service-oriented",
+    "Ubhayachari Yoga": "Planets in both 2nd and 12th from Sun → Distinguished, very famous"
+  },
+  "SPECIAL_LAGNAS": {
+    "Hora Lagna (HL)": {
+      "shows": "Wealth and prosperity",
+      "moves": "One rasi per hora (hour)",
+      "computation": "Sun longitude at sunrise + (minutes_since_sunrise / 2) degrees"
+    },
+    "Ghati Lagna (GL)": {
+      "shows": "Power, authority and fame",
+      "moves": "One rasi per ghati (24 minutes)",
+      "computation": "Sun longitude at sunrise + (minutes_since_sunrise × 5/4) degrees"
+    },
+    "Sree Lagna (SL)": {
+      "shows": "Wealth and Lakshmi",
+      "computation": "Complex formula; used with Sudasa for wealth timing"
+    },
+    "Bhava Lagna (BL)": {
+      "shows": "General (rarely used)",
+      "moves": "1 degree per 4 minutes"
+    }
+  },
+  "VIMSHOTTARI_PERIODS": {
+    "Ketu": 7,
+    "Venus": 20,
+    "Sun": 6,
+    "Moon": 10,
+    "Mars": 7,
+    "Rahu": 18,
+    "Jupiter": 16,
+    "Saturn": 19,
+    "Mercury": 17
+  },
+  "VIMSHOTTARI_SEQUENCE": [
+    "Ketu",
+    "Venus",
+    "Sun",
+    "Moon",
+    "Mars",
+    "Rahu",
+    "Jupiter",
+    "Saturn",
+    "Mercury"
+  ],
+  "CASE_STUDIES": [
+    {
+      "id": "CS001",
+      "source": "Lessons Vol I, Lesson 20",
+      "birth": {
+        "sex": "Male",
+        "date": "June 13, 1949",
+        "time": "10:55 AM",
+        "place": "Palayamkottai, India",
+        "calculation_note": "Birth time needs rectification. SWE gives Leo lagna at 10:55 AM IST at Palayamkottai (8.71N, 77.76E). Cancer lagna requires birth before 10:28 AM IST. PVR's text implies Cancer lagna (Moon in lagna). Actual birth time likely ~10:00-10:25 AM. Dasha check: Saturn active in 1985 (came to USA) and Rahu active Sep 1992 (unemployed) requires Moon in a Rahu nakshatra (Ardra, Swati, or Shatabhisha). Moon at Cancer 4° (Ardra tail) or Libra 14° (Swati) would satisfy dasha timing. The birth time '10:55 AM' was likely misread from PVR's text — actual birth was probably around 9:30-10:20 AM IST giving Cancer 15°-29° lagna."
+      },
+      "events": [
+        {
+          "event": "Came to USA for foreign opportunity",
+          "year": 1985,
+          "dasha": "Saturn Mahadasha",
+          "reasoning": [
+            "Hora lord is Mercury in the analysis of 1985. Mercury is 9th and 12th lord in 7th house — all three houses connected to foreign travel.",
+            "9th house is the most important house for foreign travel. 9th lord or occupants of 9th become main planet to deliver that result.",
+            "Saturn dasha — In Dasamsa (D10), Venus is in ASC in Libra (own house, very strong) with Sun and Saturn. Sa period coincides with coming to USA showing hard work and odd jobs.",
+            "Paradesa sahamam and Jalapatana sahamam confirm foreign travel when their lords connect to dashas."
+          ]
+        },
+        {
+          "event": "Unemployed",
+          "period": "September 1992 to October 1993",
+          "dasha": "Rahu Mahadasha",
+          "reasoning": [
+            "8th house indicates layoff, sudden change. 3rd house is a short break.",
+            "Mars in 8th house — changes in career with sudden developments.",
+            "Badhakasthana for this movable lagna is 11th house — connects to Rahu's placement.",
+            "Jupiter is 8th lord — instability, anxiety. 8th lord in 9th gives instability related to travel/foreign matters."
+          ]
+        },
+        {
+          "event": "Got a job in technology",
+          "year_month": "October 1993",
+          "dasha": "Rahu-Rahu-Moon (Pratyantardasha)",
+          "reasoning": [
+            "Ra-Ra-Mo dasas gave him a job. Moon in ASC (lagna) gives a new beginning.",
+            "Rahu in Indraamsa should give authority. He moved into technology due to Rahu (Rahu gives research, foreign, technology).",
+            "Moon in ASC = new beginning signified by Moon being lagna-based; Rahu in Indraamsa gives high-tech work.",
+            "6th lord in 12th house gives Vipareeta Raja Yoga — the reversal itself creates opportunity.",
+            "Pratyantardasha must be a perfect indicator of any event — Moon here pointed to new beginnings."
+          ]
+        }
+      ],
+      "key_principles_from_case": [
+        "8th house = layoff, sudden career changes. 3rd house = short break.",
+        "9th house and its lord are most important for foreign travel.",
+        "Pratyantardasha MUST point to the specific event — without it aligning, the event won't happen.",
+        "6th lord in 12th = Vipareeta Raja Yoga — downfall of an enemy, reversal of fortune.",
+        "Moon in ASC gives new beginnings in its period.",
+        "Rahu gives technology, foreign connections, research-related work.",
+        "In Dasamsa (D10), check which amsa a planet occupies to know its quality of career manifestation.",
+        "Indraamsa = authority; Varuna amsa = patience, people work; Yama amsa = routine, no passion."
+      ]
+    },
+    {
+      "id": "CS002",
+      "source": "Lessons Vol I, Lesson 27",
+      "birth": {
+        "sex": "Female",
+        "date": "January 21, 1970",
+        "time": "10:47:54 PM",
+        "place": "Palakollu, India (81E44, 16N32)"
+      },
+      "events": [
+        {
+          "event": "Marriage",
+          "dasha": "Jupiter Mahadasha, Jupiter Antardasha (Pratyantardasha: Mercury)",
+          "timing": "December 19 – January 5",
+          "reasoning": [
+            "Jupiter is the 9th lord in 10th house (good for career). From AL, Jupiter is in the trines — very good.",
+            "Mercury Sookshma-antardasha in Jupiter Pratyantardasha points to marriage because Mercury shows communication, agreements, and is in a favorable position from UL.",
+            "Venus (natural karaka for marriage) must be linked — check Venus strength in D9 Navamsa for marriage quality.",
+            "UL (Arudha of 12th house) shows the tangible spouse and marriage. Lords of UL houses must connect to dasha lord.",
+            "Lagna changes backward 4.5 minutes to 9.25 minutes — birth time rectification using marriage event."
+          ]
+        },
+        {
+          "event": "Career change / foreign opportunity",
+          "dasha": "Ketu-Rahu (2014-2015)",
+          "reasoning": [
+            "Ke-Ra period: Bhoga falls in 7th from Ra which is 5th house — recognition of abilities.",
+            "Sookshma AD lord Mercury is in the 3rd house — travel, initiative, communication.",
+            "At MD level Sun is important. At AD and PAD level, Me in 3rd shows travel and initiative.",
+            "Bhoga (the house being activated) must match the signification of the event."
+          ]
+        }
+      ],
+      "key_principles_from_case": [
+        "At MD level: Sun is most important. At AD level: the Antardasha lord. At PAD level: Pratyantardasha lord.",
+        "For any event, ALL three levels (MD, AD, PAD) should point to the same signification.",
+        "Sookshma Antardasha must indicate the specific event — without PAD alignment, event is delayed.",
+        "UL (Arudha Lagna of 12th) shows the actual marriage and spouse.",
+        "Bhoga house = the house being activated in that dasha period — its significations come to fruition.",
+        "Birth time rectification: use known events + dasha calculation to refine birth time.",
+        "3rd house lord in dasha = travel, initiative, short communication-based events."
+      ]
+    },
+    {
+      "id": "CS003",
+      "source": "Lessons Vol I, Lessons 29-30",
+      "birth": {
+        "sex": "Male",
+        "date": "April 4, 1970",
+        "time": "17:47:13 IST",
+        "place": "Machilipatnam, India"
+      },
+      "events": [
+        {
+          "event": "Narayana Dasha analysis: Sagittarius and Aquarius antardasha results",
+          "dasha": "Sagittarius Narayana Mahadasha",
+          "reasoning": [
+            "Use Dasa Pravesha Chakra (DPC) — the chart cast for the moment the dasha begins.",
+            "Take DPC ASC as reference to check antardasha periods.",
+            "Check the influence of the Narayana Dasha lord and that sign's placement in DPC chart.",
+            "Narayana shows your efforts and Lakshmi shows the blessings in that period.",
+            "Sirshodaya signs (Gemini, Leo, Virgo, Libra, Scorpio, Aquarius) give results in the FIRST part.",
+            "Prishtodaya signs (Aries, Taurus, Cancer, Sagittarius, Capricorn, Pisces) give results in the LAST part."
+          ]
+        }
+      ],
+      "key_principles_from_case": [
+        "Dasa Pravesha Chakra (DPC): cast chart for the exact moment a dasha begins. Use DPC ASC as lagna for that period.",
+        "Narayana Dasha shows efforts/direction; Lakshmi Dasha shows blessings received.",
+        "Three-parts rule for Narayana Dasha: (1) sign's own results, (2) sign lord's results, (3) associations (planets in sign).",
+        "Sirshodaya signs give results in 1st third of dasha; Prishtodaya in last third; Ubhayodaya (Pisces) in all parts.",
+        "In Narayana Dasha antardasha: if bhoga falls in 8th house in D10, shows big setback in career.",
+        "Jaya yoga in D10: if 10th house lord is strong, person wins elections, gains authority."
+      ]
+    },
+    {
+      "id": "CS004",
+      "source": "Lessons Vol I, Lessons 42-43",
+      "birth": {
+        "sex": "Male",
+        "date": "August 31, 1953",
+        "time": "4:05 AM IST (rectified)",
+        "place": "Visakhapatnam, India"
+      },
+      "events": [
+        {
+          "event": "Career assessment 1998-2005 (D10 Narayana Dasha: Libra period)",
+          "dasha": "D10 Narayana Dasha: Libra (1998-08-31 to 2005-08-31)",
+          "reasoning": [
+            "Libra is a sirshodaya sign — gives results in the 1st part of the dasha.",
+            "Libra lord is Venus, a natural benefic, in Taurus (prishtodaya) — Venus gives results in last 1/3 of its sub-period.",
+            "First sub-period (2003-04-28 to 2003-11-30): gives results of the HOUSE where planets are placed.",
+            "Second sub-period (2003-11-30 to 2004-06-29): given by lordship of Venus (2nd and 9th house lord).",
+            "Third sub-period (2004-06-29 onwards): results of the sign's associations."
+          ]
+        },
+        {
+          "event": "Financial position analysis using D2 Hora chart",
+          "reasoning": [
+            "AL in D2 = overall financial image. A2 = actual wealth/bank balance. A3 = enterprise. A4 = comfort. A5 = events showing financial ability.",
+            "A6 = service given. A7 = tangible partner. A8 = actual risk taken (sudden change in finances, up or down). A9 = events establishing fortune. A10 = social activities for money. A11 = tangible profit. UL = tangible loss.",
+            "12th house in any chart = losses, letting things go.",
+            "D2 chart from AL perspective is very important — checks wealth from a societal/visible angle.",
+            "Kareshsa (Atmakaraka) in D2: if in 3rd house = initiative-based wealth. Check from AL too — if in trines, very good.",
+            "Exalted planet in D2 = money comes easily. Debilitated planet = must work hard for money."
+          ]
+        }
+      ],
+      "key_principles_from_case": [
+        "D2 (Hora chart): AL = financial image; A2 = bank balance; A8 = financial risk/surprise; A11 = profit; UL = loss.",
+        "Exalted planet in D2 = wealth comes easily. Debilitated = hard work required.",
+        "Kareshsa (Atmakaraka) in D2 3rd house = initiative-based wealth; from AL in trines = very capable financially.",
+        "D10 Narayana Dasha 3-parts rule: first part = sign's own nature; second = lord's significations; third = associations.",
+        "For career: check artha trikona houses (2, 6, 10) linked to the career planet for stable earnings.",
+        "Ve with 6th lord Sa and in 2nd house = income through service/hard work (Sa) in creative/business field (Ve)."
+      ]
+    },
+    {
+      "id": "CS005",
+      "source": "Lessons Vol I, Lesson 20 (chart 2)",
+      "birth": {
+        "sex": "Male",
+        "date": "Unknown — example for dasha principles"
+      },
+      "events": [
+        {
+          "event": "Unemployed for 1 year, then technology job",
+          "dasha": "Ra-Ra-Mo (Pratyantardasha: Moon)",
+          "reasoning": [
+            "Rahu Mahadasha active during unstable phase. Ra-Ra = the first antardasha being Rahu itself shows intensification of Rahu's themes.",
+            "Moon as pratyantardasha gave new beginning (Moon rules new starts, public-facing work).",
+            "Rahu in Indraamsa = authority but in 12th house = not full authority, hidden or indirect power.",
+            "Career change into technology confirmed by Rahu (technology, foreign, unconventional).",
+            "Venus in Varuna amsa = interaction with people; Sa in Yama amsa = routine, no passion."
+          ]
+        }
+      ],
+      "key_principles_from_case": [
+        "Rahu: technology, foreign, unconventional career, research, mass-scale activity.",
+        "Moon: new beginnings, public-facing work, emotional connections, nourishment-related fields.",
+        "Saturn: hard work, service, delays, routine — good for disciplined professions.",
+        "Indraamsa = authority position; in 12th = authority behind scenes or foreign authority.",
+        "Career planet in Varuna amsa = works with many people, diplomatic, patient nature.",
+        "8th house planet in dasha = sudden disruptions, changes, job loss, health crisis — also transformation."
+      ]
+    },
+    {
+      "id": "CS006",
+      "source": "Lessons Vol II, Lessons 63-65 (Marriage/Divorce case)",
+      "birth": {
+        "notes": "Female, example chart discussed for divorce analysis"
+      },
+      "events": [
+        {
+          "event": "Divorce",
+          "dasha": "Chaturaseethi Sama Dasa / Vimsottari Mars period",
+          "reasoning": [
+            "Venus (karaka for harmony in marriage) is afflicted by Mars both in Rasi and D9 (Navamsa).",
+            "In D9, Mars is the 6th lord (lord of fights and quarrels) — affliction to Venus by 6th lord Mars causes fights breaking the marriage.",
+            "Mars in debilitation in D9 (Cn = Cancer) but strong in a negative way — very destructive energy.",
+            "Mars is lord of A8 (risk, sudden events in D9) and occupies A6 (quarrels, litigations, court cases related to marriage).",
+            "In D9, A6 shows quarrels and litigations specifically about marriage matters.",
+            "During the 6-month Mars sub-period, big fights with husband triggered the divorce.",
+            "If native had prayed to Kartikeya (deity of Mars) before this period, the fights might not have escalated."
+          ]
+        }
+      ],
+      "key_principles_from_case": [
+        "For marriage analysis: check Venus in BOTH Rasi and D9 Navamsa. Affliction in both confirms marriage problems.",
+        "Mars as 6th lord in D9 aspecting/conjoining Venus = fights, separations, court battles over marriage.",
+        "A6 in D9 = quarrels, litigations related to marriage.",
+        "A8 lord in D9 occupying A6 = sudden risk of marriage breakdown leading to legal battles.",
+        "For divorce prediction: Mars-Venus affliction in D9 + Mars as 6th lord + Mars-Saturn combination = high risk.",
+        "Remedies: If Mars causes marriage problems, prayer to Kartikeya/Subrahmanya (Mars deity) can help.",
+        "Chaturaseethi Sama Dasa applicable when 10th lord is in 10th house."
+      ]
+    },
+    {
+      "id": "CS007",
+      "source": "Lessons Vol I, Lesson 26",
+      "birth": {
+        "sex": "Male",
+        "date": "Approximately 1965-1966",
+        "time": "Morning (Aries lagna requires ~6:40-8:20 AM at AP latitude)",
+        "place": "Andhra Pradesh, India",
+        "calculation_note": "This chart was INCORRECTLY attributed to April 4, 1970 (CS003). Lesson 26 discusses a DIFFERENT native with Aries lagna. Aries lagna cannot rise at 17:47 IST at AP latitudes (it rises 6:40-8:20 AM). PVR states: Venus=2nd lord in lagna(Aries), Jupiter=9th+12th lord in 3rd(Gemini) MKS, Saturn=10th+11th lord in 12th(Pisces). Jupiter in Gemini + Saturn in Pisces only overlaps in JUNE 1966 (verified via SWE). Birth is likely 1966 with Aries lagna in the morning. April 4, 1970 chart (CS003) has Virgo lagna at 17:47 IST — this is PVR's Narayana Dasha example, a different person entirely."
+      },
+      "events": [
+        {
+          "event": "Financial position analysis: wealth through D2 chart",
+          "reasoning": [
+            "Venus is 2nd house lord in ASC (lagna) — shows good wealth when Venus dasa comes.",
+            "Jupiter is 9th and 12th lord in 3rd house in MKS (Marana Karaka Sthana). Planet in MKS = bad results for what it signifies. 9th house protection (fortune) is withdrawn.",
+            "Saturn is 10th and 11th lord in 12th house — normally bad, but Saturn is also Badhaka. 12th lord = expenses, losses. But Badhaka in 12th = financial anxieties will ease, relaxation, spending comfortably.",
+            "Saturn in 12th as Badhaka removes the obstacle (Badhaka) through 12th house dissolution — money flows more freely."
+          ]
+        }
+      ],
+      "key_principles_from_case": [
+        "Marana Karaka Sthana (MKS): Mercury in 7th, Sun in 12th, Moon in 8th, Venus in 6th, Mars in 7th, Jupiter in 3rd, Saturn in 1st, Rahu in 9th, Ketu in 5th — planet in MKS gives very bad results for its significations.",
+        "Badhakasthana: for movable lagnas = 11th house; for fixed lagnas = 9th house; for dual lagnas = 7th house.",
+        "Badhaka planet in 12th = the obstacle dissolves/goes away, bringing relief in that area of life.",
+        "2nd lord in lagna (ASC) = wealth visible to self, good financial position in that planet's dasha.",
+        "10th-11th lord in 12th = losses from career/income, but if that planet is Badhaka, it also removes blockages."
+      ]
+    },
+    {
+      "id": "CS008",
+      "source": "Lessons Vol I, Lesson 9",
+      "birth": {
+        "notes": "Chart used for planetary placement analysis"
+      },
+      "events": [
+        {
+          "event": "Gains through career and recognition",
+          "dasha": "Jupiter Antardasha",
+          "reasoning": [
+            "Jupiter in 3rd house from AL in Rasi (not ideal for gains from AL). Venus and Mercury in 6th house from AL.",
+            "In Antardasha of Jupiter: gains due to A11 (tangible profits) and recognition will come.",
+            "9th lord in 10th = very good for career — protects and blesses professional life.",
+            "Mercury (Me) has papakartari (surrounded by malefics on both sides) — career planet hemmed in."
+          ]
+        }
+      ],
+      "key_principles_from_case": [
+        "Planets in 3rd or 6th from AL = losses from that planet's significations (malefic effect from Arudha Lagna).",
+        "Malefic in 3rd or 6th from AL = gains! (opposite of benefic rule). Benefic in 3rd or 6th from AL = loss.",
+        "A11 = tangible profit and gains in that period.",
+        "9th lord in 10th house = great blessings for career and professional reputation.",
+        "Papakartari yoga: planet hemmed between malefics in adjacent houses = weakened, unable to fully deliver results.",
+        "During the planet's own dasha, papakartari reduces the ability to deliver fully."
+      ]
+    },
+    {
+      "id": "CS009",
+      "source": "Lessons Vol II, Lessons 55-57 (Puzzle about Jan 14, 1980 incident)",
+      "birth": {
+        "notes": "Male chart — devastating event in native's life on Jan 14, 1980"
+      },
+      "events": [
+        {
+          "event": "Devastating personal event",
+          "date": "January 14, 1980",
+          "reasoning": [
+            "Analysis using Vimsottari Dasha + Narayana Dasha + Tithi Pravesha chart together.",
+            "All three systems must agree on the period for a major event to occur.",
+            "Tithi Pravesha chart (annual chart based on Sun returning to same longitude-tithi combo): gives the specific trigger within the year.",
+            "Mahadasha lord must have some connection to 8th house or its lord for devastating events.",
+            "The antardasha and pratyantardasha must also confirm the negative signification.",
+            "Check Arudha Lagna transits in the Tithi Pravesha chart — transits to/from 8th from AL show public setbacks."
+          ]
+        }
+      ],
+      "key_principles_from_case": [
+        "For major life events: Vimsottari Dasha + Narayana Dasha + Tithi Pravesha must ALL point to the same signification.",
+        "8th house = sudden loss, transformation, hidden matters, death-like experiences, surgery.",
+        "Tithi Pravesha chart: annual chart based on Sun returning to the same tithi-longitude combination as birth.",
+        "In Tithi Pravesha, transits to/from 8th house from AL show major public setbacks.",
+        "For devastation: mahadasha lord connected to 8th + antardasha lord connected to 8th + pratyantardasha triggering = three-level confirmation."
+      ]
+    },
+    {
+      "id": "CS010",
+      "source": "Lessons Vol II, Lessons 96-103 (Health and exchange dashas)",
+      "birth": {
+        "sex": "Female",
+        "notes": "Running Moon Mahadasha"
+      },
+      "events": [
+        {
+          "event": "Strange/weird health problems",
+          "dasha": "Moon-Moon Antardasha",
+          "reasoning": [
+            "Moon is afflicted by the 8th lord Ketu. When Ketu or 8th lord is involved, problems are strange, weird, hard to detect.",
+            "Moon has an exchange with Mars — so from Mars antardasha onwards, Moon behaves like Mars.",
+            "In Moon-Moon dasha: Moon acts like itself, not Mars (exchange only applies from Mars antardasha).",
+            "For exchange results: they trigger in the SPECIFIC antardasha of the planet you exchange with.",
+            "Moon-Rahu will behave like Mars-Rahu (because of Moon-Mars exchange)."
+          ]
+        },
+        {
+          "event": "Paryaya Dasa of D6 analysis for illness",
+          "reasoning": [
+            "D6 chart = chart for illnesses, litigations, worries.",
+            "Paryaya Dasa used in D6 when rasi lagna is in chara (movable) sign.",
+            "Running Scorpio dasa in D6 — Ketu is stronger lord (Scorpio has Mars and Ketu as co-lords).",
+            "For health, use D6 Paryaya Dasa. For the antardasha, use the sublord's placement in D6."
+          ]
+        }
+      ],
+      "key_principles_from_case": [
+        "Planetary exchange (Parivartana): exchange planets behave like each other, but ONLY in the specific antardasha of the exchange partner.",
+        "Ketu or 8th lord involvement = problems are mysterious, hard to diagnose, strange in nature.",
+        "D6 chart = illness, litigation, enemies, worries. Use Paryaya Dasa for D6.",
+        "Chara lagna in D6 → J.Hora defaults to Chara Paryaya Dasa.",
+        "Moon afflicted by 8th lord = emotional, health problems with hidden/mysterious quality.",
+        "Check both the Moon sign and its nakshatra lord for health matters."
+      ]
+    },
+    {
+      "id": "CS011",
+      "source": "Integrated Approach, Various Chapters (Political chart: George W. Bush)",
+      "birth": {
+        "sex": "Male",
+        "date": "July 6, 1946",
+        "time": "7:26 AM (4:00 West of GMT)",
+        "place": "New Haven, CT, USA (72W55, 41N18)"
+      },
+      "events": [
+        {
+          "event": "Jaya Yoga in D10 — electoral victory",
+          "reasoning": [
+            "Jaya yoga in D10 (Dasamsa): when 10th house and its lord are strong, person wins important competitions.",
+            "Check D10 chart: during the dasha of a planet with Jaya yoga, political victory/career peak occurs.",
+            "In D-19 (Jupiter dasa at time of inauguration): Jupiter is in Marana Karaka Sthana (MKS) — showed no chance of win for second chart analyzed.",
+            "For elections: ATP chart (Annual Tithi Pravesha) shows the specific year's outcomes. Hora lord in D10 shows the nature of career events."
+          ]
+        }
+      ],
+      "key_principles_from_case": [
+        "Jaya Yoga in D10: strong 10th lord with good placement = wins competitions, rises to authority.",
+        "Planet in MKS (Marana Karaka Sthana) in D10 Jupiter position = major career setback or loss of position.",
+        "For political analysis: use D10 (Dasamsa) for career, D1 for overall, ATP chart for that specific year.",
+        "ATP (Annual Tithi Pravesha) Hora lord = the ruling theme of that career year.",
+        "Sun in D10: governs authority figures, bosses, government. Sun debilitated = bosses unhappy, instability.",
+        "Saturn in D10: hard work, service-oriented career. With Sun = difficulty with authority figures."
+      ]
+    },
+    {
+      "id": "CS012",
+      "source": "Lessons Vol I, Lesson 41-42 (Marriage date rectification)",
+      "birth": {
+        "sex": "Male",
+        "date": "January 20, 1968",
+        "time": "2:55 AM IST",
+        "place": "Bangalore, India"
+      },
+      "events": [
+        {
+          "event": "Marriage (exact date puzzle — one of four possible dates)",
+          "reasoning": [
+            "Puzzle: four possible marriage dates given, must identify which is correct using chart.",
+            "Method: check which antardasha correlates with marriage significations (7th house, Venus, UL).",
+            "Ju Pratyantardasha: Jupiter has exchange with another planet — exchange planet activates in Jupiter's pratyantardasha.",
+            "Jupiter is 9th lord in good position from UL — gives marriage through its period.",
+            "Cp and Aq antardasha are good candidates — check which sign/lord connects to 7th house."
+          ]
+        }
+      ],
+      "key_principles_from_case": [
+        "Marriage puzzle resolution: test each possible date against dasha calculation — only one date will have the right MD/AD/PAD combination.",
+        "For marriage timing: 7th lord, Venus (men), Jupiter (women), UL lord must connect to the active dasha.",
+        "Exchange planet activates during the antardasha of the exchange partner (Parivartana rule).",
+        "Parivartana (exchange) yoga: gives strong results but only in the mutual antardasha periods.",
+        "For Cp antardasha: Saturn is 10th/11th lord showing career-related marriage or marriage to a working partner."
+      ]
+    },
+    {
+      "id": "CS013",
+      "source": "Integrated Approach, Part 1 Chapter",
+      "birth": {
+        "notes": "Composite chart — Scorpio lagna example"
+      },
+      "events": [
+        {
+          "event": "Aspect analysis — which planets aspect which houses/signs",
+          "reasoning": [
+            "Sun in Cancer (9th house for Scorpio lagna): aspects Libra (12th), Capricorn (3rd from it), Cancer itself.",
+            "Moon in Leo (10th house): aspects Scorpio (1st/lagna), Aquarius (4th), Taurus (7th).",
+            "Mars in Capricorn (3rd house): aspects Cancer (9th), Aries (6th), Capricorn itself.",
+            "Mercury in Pisces (5th): aspects Virgo (11th), Gemini (8th), Pisces itself.",
+            "Jupiter in Sagittarius (2nd): aspects Gemini (8th), Pisces (5th), Sagittarius itself.",
+            "Venus in Taurus (7th): aspects Scorpio (1st), Leo (10th), Taurus itself.",
+            "Saturn in Capricorn (3rd): aspects Cancer (9th), Aries (6th), Capricorn itself.",
+            "Rahu in Libra (12th): aspects Capricorn (3rd), Aries (6th).",
+            "Ketu in Aries (6th): aspects Cancer (9th), Libra (12th)."
+          ]
+        }
+      ],
+      "key_principles_from_case": [
+        "Each planet aspects its own sign + signs in special aspect patterns (full aspects).",
+        "Mars/Saturn/Jupiter special aspects: Mars 4th/7th/8th; Saturn 3rd/7th/10th; Jupiter 5th/7th/9th from their position.",
+        "Rahu/Ketu: aspect the 5th and 9th from their position (like Jupiter's trinal aspects).",
+        "Argala: planets in 2nd, 4th, 5th, 11th from a house create intervention (argala) for that house.",
+        "Virodhargala: planets in 12th, 10th, 9th, 3rd from a house obstruct the argala.",
+        "For argala to work, the argala planet must be stronger than the virodhargala planet."
+      ]
+    },
+    {
+      "id": "CS014",
+      "source": "Lessons Vol I, Lessons 15-18 (Arudha Lagna and career)",
+      "birth": {
+        "notes": "Multiple charts discussed for AL analysis"
+      },
+      "events": [
+        {
+          "event": "Career significations and how AL shows public success",
+          "reasoning": [
+            "AL (Arudha Lagna) = what the world sees about you, your social image, public reputation.",
+            "10th from AL = how you are perceived in your career by society.",
+            "Malefics in 3rd and 6th from AL = GAINS (upachaya positions strengthen malefic energy positively).",
+            "Benefics in 3rd and 6th from AL = LOSSES (benefics weaken when placed in dusthana from AL).",
+            "UL (Arudha of 12th) = tangible marriage, actual spouse's perception of you.",
+            "A7 (Arudha of 7th) = business partnerships visible to the world.",
+            "Planets in 11th from AL = income and gains from that planet's significations."
+          ]
+        }
+      ],
+      "key_principles_from_case": [
+        "AL rule: malefic in 3rd/6th from AL = gains. Benefic in 3rd/6th from AL = losses (reverse of dharma rule).",
+        "10th from AL: career's public image. 7th from AL: business partnerships. 11th from AL: actual gains.",
+        "UL = Arudha of 12th house: shows marriage as a tangible reality. Afflicted UL = troubled marriage visible publicly.",
+        "A2 = resources and wealth visible publicly. A3 = visible initiative/enterprise.",
+        "To find Arudha of a house: count same number of houses from the lord as the lord is from the house.",
+        "If result falls in same house or 7th house: take the 10th from lord instead (special rule)."
+      ]
+    },
+    {
+      "id": "CS015",
+      "source": "Lessons Vol II, Lesson 46 (Muhurtha example)",
+      "birth": {
+        "date": "May 13, 1997",
+        "time": "12:01:30 PM",
+        "place": "Andover, MA, USA (71W08)"
+      },
+      "events": [
+        {
+          "event": "Muhurtha analysis — auspicious timing",
+          "reasoning": [
+            "Nakshatra at the time of the event is in Vayu tatwa — shows strength and utilization of forces.",
+            "Multiple planets in different directions pull in different directions — Nakshatra's vayu tatwa keeps them bound together.",
+            "For muhurtha: check lagna of the muhurtha chart, its lord, Moon's nakshatra, and the tithi.",
+            "Auspicious muhurtha: strong lagna lord, benefic in lagna or trine, Moon in good nakshatra, auspicious tithi (1, 2, 3, 5, 6, 7, 10, 11, 12)."
+          ]
+        }
+      ],
+      "key_principles_from_case": [
+        "Muhurtha (electional astrology): choose the moment using lagna of that moment, not natal chart.",
+        "For muhurtha: strong lagna lord + benefic in lagna/trine + good Moon nakshatra + auspicious tithi = success.",
+        "Vayu tatwa nakshatras (Gemini, Libra, Aquarius group): shows intellect, communication, connection-making.",
+        "Agni tatwa nakshatras: passion, leadership. Prithvi: stability. Jala: emotions, flow. Akasha: spirituality.",
+        "Avoid muhurtha in natal 8th house period or when natal 8th lord is strongly active."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+# JyotishAI Report Quality: 50-Issue Fix Plan
+
+## Architecture Upgrade
+
+Current: `Compute → Dump partial data → LLM → Generic text`
+Target: `Compute → Reasoning Engine → Context Compression → LLM → Human narrative`
+
+The key insight: **Jyotish is constraint satisfaction + prioritization under time activation, not additive rule listing.** The LLM should act as storyteller + advisor, not calculator.
+
+### New Core: Reasoning Layer (`chart_reasoning.py` — NEW FILE)
+
+Before touching any prompts, we build the missing reasoning layer:
+
+1. **Dominance Engine** (`compute_planet_effective_power()`) — Weighted composite score per planet:
+   `shadbala_weight × normalized_shadbala + dignity + house_strength + dasha_activation + transit_support + varga_support`
+   → Outputs: Top 3 dominant planets + Top 2 dominant houses
+
+2. **Event Mapping** (`EVENT_MAP`) — Maps planet+house combinations to real-life events:
+   `("10th_lord", "11th_house", "saturn") → ["promotion_after_delay", "corporate_hierarchy_growth"]`
+   `("rahu", "10th") → ["sudden_career_shift", "foreign_job", "tech_industry_move"]`
+
+3. **Peak Window Detection** (`find_peak_windows()`) — Intersection of opportunity:
+   Windows where `dasha_support == True AND transit_support == True AND planet_strength > threshold`
+   → "Aug 2026 – Jan 2027 → best career growth window"
+
+### Implementation Principle
+
+- LLM sees **5 weighted signals**, not 25 raw signals
+- Every chapter gets: top drivers, likely events, peak windows, action advice
+- Micro-rules (argala, MKS) only surface if they're in the top 5 factors
+- Astrological debates (MKS severity, argala strength) are resolved by the reasoning layer BEFORE LLM
+
+---
+
+## P0 — CRITICAL (Issues 0-12)
+
+### 0. Dominance Engine + Event Map + Peak Windows (NEW CORE)
+**Files:** NEW `backend/chart_reasoning.py`
+**Change:** Create the reasoning layer that sits between compute and LLM:
+- `compute_planet_effective_power(chart)` → weighted composite per planet (shadbala + dignity + house + dasha + transit + varga)
+- `get_dominant_influences(chart)` → top 3 planets, top 2 houses with scores
+- `map_to_life_events(chart, topic)` → ranked probable events using EVENT_MAP ontology
+- `find_peak_windows(chart, topic)` → dasha × transit intersection windows
+- `compress_for_llm(chart, topic)` → final 5-signal compressed context string
+This is called by `_generate_computed_findings()` INSTEAD of raw data dumping.
+
+### 1. Shadbala Into LLM Context
+**Files:** `intelligent_narrative_generator.py` (`_generate_computed_findings`), `horoscope_engine.py` (`_build_chapter_context`)
+**Change:** Read `chart_data.get("shadbala", {})` in findings. For each planet, append virupas + strength category ("strong 1.4 rupas" / "weak 0.4 rupas"). Already computed by `shadbala.py`, already in `chart_digest`.
+
+### 2. Ashtakavarga Into LLM Context
+**Files:** `intelligent_narrative_generator.py` (`_generate_computed_findings`)
+**Change:** Read `chart_data.get("ashtakavarga", {})`. For the topic's main house, append SAV bindu count. >30 = "strong house", <25 = "weak house". Already computed by `ashtakavarga.py`.
+
+### 3. Combustion/Vargottama/Gandanta Into Findings
+**Files:** `intelligent_narrative_generator.py` (`_generate_computed_findings`), use `degree_precision.py` functions
+**Change:** For each planet, check combustion (distance from Sun), vargottama (same sign D1/D9), gandanta (water-fire junction). Append "COMBUST (4.2° from Sun)" or "VARGOTTAMA (extra strength)".
+
+### 4. Functional Benefic/Malefic Per Lagna
+**Files:** `astro_reasoning_engine.py` (new `get_functional_nature(lagna, planet)`), propagate to `_generate_computed_findings`
+**Change:** Create per-lagna table: Mars for Cancer = yogakaraka, Saturn for Capricorn = benefic, etc. The `YOGAKARAKA` dict at line 39 partially exists. Add full functional nature for all 12 lagnas × 9 planets. LLM sees "Mars: YOGAKARAKA for Cancer lagna (5th+10th lord)" instead of "Mars: natural malefic."
+
+### 5. Neecha Bhanga Detection
+**Files:** `astro_reasoning_engine.py` (new `check_neecha_bhanga(chart, planet)`)
+**Change:** Check 3 classical cancellation conditions: (a) lord of debilitation sign in kendra, (b) exaltation lord aspects planet, (c) planet exalted in debilitation sign in kendra from Moon/lagna. Surface in findings as "DEBILITATED with NEECHA BHANGA (cancellation via Saturn in kendra)".
+
+### 6. Life Theme Synthesis (Executive Opening)
+**Files:** `horoscope_engine.py` (new `_generate_life_theme()`), new LLM prompt
+**Change:** After all chapters, synthesize: strongest planet (shadbala), strongest house (ashtakavarga), yogas, lagna lord placement → single-paragraph "career archetype + life direction." E.g., "Strategic communicator in advisory/consulting roles."
+
+### 7. Calendar Date Dasha Timeline
+**Files:** `dasha_life_mapper.py` (already has `start_date`/`end_date` in `DashaPeriod`), `horoscope_engine.py` (`_dasha_summary`)
+**Change:** `_dasha_summary()` only reads planet names + remaining days. Call `dasha_mapper.get_full_timeline()` and pass ISO-dated periods. Output: "Jupiter-Venus AD: March 2027 – November 2028" instead of "good during Jupiter AD."
+
+### 8. Contradiction Resolution With Astrological Logic
+**Files:** `horoscope_engine.py` (`_rules_conflict` line 1202, `_resolve_conflict` line 1214)
+**Change:** Replace keyword-matching with: compare houses/planets involved. Replace confidence-only resolution with hierarchy: (1) yogakaraka > dusthana lord, (2) exalted > debilitated, (3) higher shadbala wins, (4) higher ashtakavarga breaks ties.
+
+### 9. Executive Summary With Clear Verdict
+**Files:** `horoscope_engine.py` (`_generate_summary` line 1824)
+**Change:** LLM call receiving: life theme, strongest/weakest houses, current dasha with dates, transit summary, top yogas. Prompt: "1 paragraph: life direction now, #1 opportunity, #1 risk, what to do in next 12 months."
+
+### 10. Transit With Future Dates
+**Files:** `gochara.py` (new `compute_future_transit_dates()`), `horoscope_engine.py` (`_transit_forecast`)
+**Change:** Use `TRANSIT_DURATION_DAYS` (already in gochara.py) to estimate when Jupiter/Saturn change signs. Output: "Jupiter in Taurus (house 8 from Moon) until April 2026, then moves to Gemini (house 9) — fortune improves."
+
+### 11. Actionable Career Archetype
+**Files:** `horoscope_engine.py` (`_generate_chapter_prediction` line 819), `intelligent_narrative_generator.py`
+**Change:** Enhance career prompt with: 10th house ashtakavarga, functional nature of 10th lord, D10 positions, planet-career mapping (Sun=govt, Mercury=IT, Venus=arts, Mars=engineering, Saturn=manufacturing).
+
+### 12. Retrograde Status Into Findings
+**Files:** `intelligent_narrative_generator.py` (`_generate_computed_findings`)
+**Change:** Check `planet_data.get("retrograde", False)`. Append "RETROGRADE — delayed/internalized results." Retrograde Saturn in 7th ≠ direct Saturn in 7th.
+
+---
+
+## P1 — HIGH (Issues 13-26)
+
+### 13. Dasha-Transit Cross-Timing
+`gochara.py` — Find when favorable dasha AND favorable transit overlap for same house.
+
+### 14. Parivartana (Exchange) Detection
+`astro_reasoning_engine.py` — Surface existing exchange check (line 279) to LLM findings.
+
+### 15. Modern Language in Classical Quotes
+`intelligent_narrative_generator.py` — Add to system prompt: "ALWAYS translate classical quotes to modern language."
+
+### 16. Personality Profile
+`horoscope_engine.py` (`_personality`) — Moon=emotional style, Mercury=thinking, Mars=action. Use shadbala to determine dominant planet.
+
+### 17. Gender-Aware Karakas
+`intelligent_narrative_generator.py` — Male marriage karaka=Venus, female=Jupiter. Already detected in `life_context_engine.py`.
+
+### 18. Specific Remedies
+`horoscope_engine.py` (`_remedies`) — Planet-specific mantras, gemstones, fasting days, timings.
+
+### 19. Actionable Advice Per Chapter
+`intelligent_narrative_generator.py` — Add "=== ACTIONABLE ADVICE ===" section to each prompt: "switch vs stay", "save vs invest", etc.
+
+### 20. Sade-Sati Prominent Display
+`horoscope_engine.py` (`_transit_forecast`) — Call `compute_sade_sati()` from `gochara.py`, display prominently if active.
+
+### 21. D9 Navamsa in Marriage Chapter
+`intelligent_narrative_generator.py` — Add 7th lord + Venus navamsa positions to marriage findings.
+
+### 22. D10 Dashamsa in Career Chapter
+`intelligent_narrative_generator.py` — Add 10th lord + Sun dashamsa positions to career findings.
+
+### 23. Three-Level Dasha Rule
+`intelligent_narrative_generator.py` — Call `AstroReasoningEngine.analyze_topic()` and include MD/AD/PAD house connection chain.
+
+### 24. Yoga Strength Grading
+`horoscope_engine.py` (`_yoga_analysis`) — Grade yogas by participating planet shadbala + house ashtakavarga. "POTENT" vs "NOMINAL."
+
+### 25. Risk Assessment Section
+`horoscope_engine.py` (new `_risk_assessment()`) — Top 5 risks: dusthana lords in kendras, malefic dasha dates, Sade-Sati, combust benefics, debilitated planets without cancellation.
+
+### 26. Action Plan Timeline
+`horoscope_engine.py` (new `_action_plan()`) — 12-month plan: Quarter | Dasha | Transit | Action | Risk Level.
+
+---
+
+## P2 — MEDIUM (Issues 27-40)
+
+27. **MKS in Findings** — Check `MKS_POSITIONS` dict, surface in findings.
+28. **Nakshatra Interpretation** — Add nakshatra deity/keywords for lagna lord, Moon, 10th lord.
+29. **Aspect Integration** — Compute aspects per bhava even without matching rules.
+30. **Argala Analysis** — Use existing `ARGALA_RULES` from `knowledge_base.py`.
+31. **House From Moon vs Lagna Label** — Clarify in transit chapter.
+32. **Dasha Transition Alerts** — Alert when AD/PAD changes within 30/90 days.
+33. **House System Disclosure** — State whole-sign vs equal house in birth profile.
+34. **Dispositor Chain** — Trace planet lordship chain, identify closed loops.
+35. **Rahu-Ketu Axis** — State karmic axis (house pair) interpretation.
+36. **Ashtakavarga Transit Gates** — Cross-ref transit sign with BAV bindus.
+37. **Past Event Validation** — Framework for user to confirm/deny predictions.
+38. **Confidence Calibration** — Replace `0.7 + len(rules)*0.01` with agreement ratio × shadbala.
+39. **Report Length Control** — Add `report_length` param: concise/standard/detailed.
+40. **Duplicate Chapter Suppression** — Skip base chapter if intelligent chapter covers same topic.
+
+---
+
+## P3 — LOW (Issues 41-50)
+
+41. **Empty Chapter Fallback** — Generate basic interpretation from lord dignity when no rules match.
+42. **Ayanamsa Disclosure** — State Lahiri/KP/Raman in birth profile.
+43. **Unknown Birth Time** — Shift to Chandra kundali when reliability < 0.5.
+44. **Formatting Cleanup** — Replace emojis with markdown-compatible symbols.
+45. **Classical Reference Dedup** — Track cited refs across chapters, skip duplicates.
+46. **Performance Logging** — Time each LLM call, total generation time.
+47. **LLM Failure Visibility** — Show "template fallback" indicator when LLM fails.
+48. **Mobile Markdown** — Vertical card layouts for tables on mobile.
+49. **Continuous Learning Hooks** — Per-chapter thumbs up/down → feedback pipeline.
+50. **Hindi Transliteration** — Add Hindi terms alongside English for key Jyotish concepts.
+
+---
+
+## Implementation Sequence
+
+**Phase 1 (P0 core):** Issues 1-5 — All modify `_generate_computed_findings()` in `intelligent_narrative_generator.py` + new function in `astro_reasoning_engine.py`. Single PR.
+
+**Phase 2 (P0 report):** Issues 6-9 — New methods in `horoscope_engine.py` (life theme, calendar dates, contradiction resolution, summary). Single PR.
+
+**Phase 3 (P0 transit+career):** Issues 10-12 — Extend `gochara.py`, enrich findings. Single PR.
+
+**Phase 4 (P1):** Issues 13-26 — Parallelizable across files.
+
+**Phase 5 (P2):** Issues 27-40 — Quality polish.
+
+**Phase 6 (P3):** Issues 41-50 — Edge cases, ongoing.
+
+## Verification
+
+After each phase:
+1. Generate a report for test chart (Libra lagna, DOB 1978-03-15)
+2. Check that the LLM prompt (via backend logs) includes new strength data
+3. Verify the report mentions shadbala strength, ashtakavarga bindus, combustion status
+4. Confirm contradiction resolution uses hierarchy not just confidence scores
+5. Confirm dasha periods show calendar dates (e.g., "March 2027 – November 2028")
+6. Confirm executive summary answers "what should I do now?"
+7. Run existing tests: `pytest tests/ -v`

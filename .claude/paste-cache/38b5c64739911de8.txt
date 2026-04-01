@@ -1,0 +1,73 @@
+Download the React DevTools for a better development experience: https://reactjs.org/link/react-devtools
+ChartScreen.jsx:68  POST http://192.168.2.68:5000/api/horoscope/report/intelligent/v2 405 (Method Not Allowed)
+generateReport @ ChartScreen.jsx:68
+callCallback2 @ chunk-NUMECXU6.js?v=1f46c5ac:3674
+invokeGuardedCallbackDev @ chunk-NUMECXU6.js?v=1f46c5ac:3699
+invokeGuardedCallback @ chunk-NUMECXU6.js?v=1f46c5ac:3733
+invokeGuardedCallbackAndCatchFirstError @ chunk-NUMECXU6.js?v=1f46c5ac:3736
+executeDispatch @ chunk-NUMECXU6.js?v=1f46c5ac:7014
+processDispatchQueueItemsInOrder @ chunk-NUMECXU6.js?v=1f46c5ac:7034
+processDispatchQueue @ chunk-NUMECXU6.js?v=1f46c5ac:7043
+dispatchEventsForPlugins @ chunk-NUMECXU6.js?v=1f46c5ac:7051
+(anonymous) @ chunk-NUMECXU6.js?v=1f46c5ac:7174
+batchedUpdates$1 @ chunk-NUMECXU6.js?v=1f46c5ac:18913
+batchedUpdates @ chunk-NUMECXU6.js?v=1f46c5ac:3579
+dispatchEventForPluginEventSystem @ chunk-NUMECXU6.js?v=1f46c5ac:7173
+dispatchEventWithEnableCapturePhaseSelectiveHydrationWithoutDiscreteEventReplay @ chunk-NUMECXU6.js?v=1f46c5ac:5478
+dispatchEvent @ chunk-NUMECXU6.js?v=1f46c5ac:5472
+dispatchDiscreteEvent @ chunk-NUMECXU6.js?v=1f46c5ac:5449Understand this error
+ChartScreen.jsx:87  POST http://192.168.2.68:5000/api/horoscope/report/enhanced 405 (Method Not Allowed)
+generateReport @ ChartScreen.jsx:87
+await in generateReport
+callCallback2 @ chunk-NUMECXU6.js?v=1f46c5ac:3674
+invokeGuardedCallbackDev @ chunk-NUMECXU6.js?v=1f46c5ac:3699
+invokeGuardedCallback @ chunk-NUMECXU6.js?v=1f46c5ac:3733
+invokeGuardedCallbackAndCatchFirstError @ chunk-NUMECXU6.js?v=1f46c5ac:3736
+executeDispatch @ chunk-NUMECXU6.js?v=1f46c5ac:7014
+processDispatchQueueItemsInOrder @ chunk-NUMECXU6.js?v=1f46c5ac:7034
+processDispatchQueue @ chunk-NUMECXU6.js?v=1f46c5ac:7043
+dispatchEventsForPlugins @ chunk-NUMECXU6.js?v=1f46c5ac:7051
+(anonymous) @ chunk-NUMECXU6.js?v=1f46c5ac:7174
+batchedUpdates$1 @ chunk-NUMECXU6.js?v=1f46c5ac:18913
+batchedUpdates @ chunk-NUMECXU6.js?v=1f46c5ac:3579
+dispatchEventForPluginEventSystem @ chunk-NUMECXU6.js?v=1f46c5ac:7173
+dispatchEventWithEnableCapturePhaseSelectiveHydrationWithoutDiscreteEventReplay @ chunk-NUMECXU6.js?v=1f46c5ac:5478
+dispatchEvent @ chunk-NUMECXU6.js?v=1f46c5ac:5472
+dispatchDiscreteEvent @ chunk-NUMECXU6.js?v=1f46c5ac:5449Understand this error
+ChartScreen.jsx:100  POST http://192.168.2.68:5000/api/horoscope/report 405 (Method Not Allowed)
+generateReport @ ChartScreen.jsx:100
+await in generateReport
+callCallback2 @ chunk-NUMECXU6.js?v=1f46c5ac:3674
+invokeGuardedCallbackDev @ chunk-NUMECXU6.js?v=1f46c5ac:3699
+invokeGuardedCallback @ chunk-NUMECXU6.js?v=1f46c5ac:3733
+invokeGuardedCallbackAndCatchFirstError @ chunk-NUMECXU6.js?v=1f46c5ac:3736
+executeDispatch @ chunk-NUMECXU6.js?v=1f46c5ac:7014
+processDispatchQueueItemsInOrder @ chunk-NUMECXU6.js?v=1f46c5ac:7034
+processDispatchQueue @ chunk-NUMECXU6.js?v=1f46c5ac:7043
+dispatchEventsForPlugins @ chunk-NUMECXU6.js?v=1f46c5ac:7051
+(anonymous) @ chunk-NUMECXU6.js?v=1f46c5ac:7174
+batchedUpdates$1 @ chunk-NUMECXU6.js?v=1f46c5ac:18913
+batchedUpdates @ chunk-NUMECXU6.js?v=1f46c5ac:3579
+dispatchEventForPluginEventSystem @ chunk-NUMECXU6.js?v=1f46c5ac:7173
+dispatchEventWithEnableCapturePhaseSelectiveHydrationWithoutDiscreteEventReplay @ chunk-NUMECXU6.js?v=1f46c5ac:5478
+dispatchEvent @ chunk-NUMECXU6.js?v=1f46c5ac:5472
+dispatchDiscreteEvent @ chunk-NUMECXU6.js?v=1f46c5ac:5449Understand this error
+ChartScreen.jsx:118 Report generation error: Error: Failed to generate report
+    at generateReport (ChartScreen.jsx:112:15)
+generateReport @ ChartScreen.jsx:118
+await in generateReport
+callCallback2 @ chunk-NUMECXU6.js?v=1f46c5ac:3674
+invokeGuardedCallbackDev @ chunk-NUMECXU6.js?v=1f46c5ac:3699
+invokeGuardedCallback @ chunk-NUMECXU6.js?v=1f46c5ac:3733
+invokeGuardedCallbackAndCatchFirstError @ chunk-NUMECXU6.js?v=1f46c5ac:3736
+executeDispatch @ chunk-NUMECXU6.js?v=1f46c5ac:7014
+processDispatchQueueItemsInOrder @ chunk-NUMECXU6.js?v=1f46c5ac:7034
+processDispatchQueue @ chunk-NUMECXU6.js?v=1f46c5ac:7043
+dispatchEventsForPlugins @ chunk-NUMECXU6.js?v=1f46c5ac:7051
+(anonymous) @ chunk-NUMECXU6.js?v=1f46c5ac:7174
+batchedUpdates$1 @ chunk-NUMECXU6.js?v=1f46c5ac:18913
+batchedUpdates @ chunk-NUMECXU6.js?v=1f46c5ac:3579
+dispatchEventForPluginEventSystem @ chunk-NUMECXU6.js?v=1f46c5ac:7173
+dispatchEventWithEnableCapturePhaseSelectiveHydrationWithoutDiscreteEventReplay @ chunk-NUMECXU6.js?v=1f46c5ac:5478
+dispatchEvent @ chunk-NUMECXU6.js?v=1f46c5ac:5472
+dispatchDiscreteEvent @ chunk-NUMECXU6.js?v=1f46c5ac:5449Understand this error

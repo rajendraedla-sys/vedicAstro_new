@@ -1,0 +1,873 @@
+{
+  "sessionId": "d5ec8ab8-a2e8-429a-bef5-235d5c4e9a5a",
+  "projectHash": "48193bc5b02058aff641fd9d6572f5a308074a771a974639bd35d8650f215a32",
+  "startTime": "2026-03-31T12:20:39.808Z",
+  "lastUpdated": "2026-03-31T12:39:38.684Z",
+  "messages": [
+    {
+      "id": "c8cd834a-b4af-4382-a8d7-7385e251e280",
+      "timestamp": "2026-03-31T12:20:39.809Z",
+      "type": "info",
+      "content": "A GEMINI.md file already exists in this directory. No changes were made."
+    },
+    {
+      "id": "0baeea65-7ee7-4e93-bdda-5e8b2ef09792",
+      "timestamp": "2026-03-31T12:21:01.628Z",
+      "type": "user",
+      "content": [
+        {
+          "text": "do full audit on codebase and architecure feature of this project"
+        }
+      ]
+    },
+    {
+      "id": "63e74ba5-88ba-41ba-8e5f-683c4daad981",
+      "timestamp": "2026-03-31T12:21:06.275Z",
+      "type": "gemini",
+      "content": "I will begin by using the `codebase_investigator` to get a high-level architectural overview and identify the core components and their relationships.",
+      "thoughts": [
+        {
+          "subject": "Analyzing JyotishAI Code",
+          "description": "I'm diving into the JyotishAI codebase, focusing on its structure and key components. I'm prioritizing understanding how different parts interact, including a thorough examination of the `GEMINI.md` file to grasp its role within the project. It's becoming clear this is a fairly complex system, so I will take it slow.",
+          "timestamp": "2026-03-31T12:21:04.323Z"
+        }
+      ],
+      "tokens": {
+        "input": 12516,
+        "output": 91,
+        "cached": 0,
+        "thoughts": 417,
+        "tool": 0,
+        "total": 13024
+      },
+      "model": "gemini-3-flash-preview",
+      "toolCalls": [
+        {
+          "id": "zx4r25ul",
+          "name": "codebase_investigator",
+          "args": {
+            "objective": "Perform a full architectural and codebase audit. Identify core components, data flow, integration points between the AI/ML layers and the astrological engine, and evaluate the overall system design against the goals specified in GEMINI.md."
+          },
+          "result": [
+            {
+              "functionResponse": {
+                "id": "zx4r25ul",
+                "name": "codebase_investigator",
+                "response": {
+                  "output": "Subagent 'codebase_investigator' failed. Error: exception AbortError: This operation was aborted sending request"
+                }
+              }
+            }
+          ],
+          "status": "success",
+          "timestamp": "2026-03-31T12:24:06.304Z",
+          "resultDisplay": {
+            "isSubagentProgress": true,
+            "agentName": "codebase_investigator",
+            "recentActivity": [
+              {
+                "id": "6870a3b0-8ab4-4ee4-ac68-bcceeaa8cfca",
+                "type": "tool_call",
+                "content": "read_file",
+                "displayName": "ReadFile",
+                "description": "backend/chart_reasoning.py",
+                "args": "{\"start_line\":1,\"end_line\":100,\"file_path\":\"/home/ubunutu/backend/chart_reasoning.py\"}",
+                "status": "completed"
+              },
+              {
+                "id": "1e2232f0-bce8-4e2b-b424-23f36989414f",
+                "type": "tool_call",
+                "content": "list_directory",
+                "displayName": "ReadFolder",
+                "description": "backend/deep_matrix",
+                "args": "{\"dir_path\":\"/home/ubunutu/backend/deep_matrix\"}",
+                "status": "completed"
+              },
+              {
+                "id": "001d4dfa-2dd3-413e-8795-f0a630506a43",
+                "type": "thought",
+                "content": "Error: Error: exception AbortError: This operation was aborted sending request",
+                "status": "error"
+              }
+            ],
+            "state": "error"
+          },
+          "description": "Delegating to agent 'codebase_investigator'",
+          "displayName": "Codebase Investigator Agent",
+          "renderOutputAsMarkdown": true
+        }
+      ]
+    },
+    {
+      "id": "81f4e08b-ca5b-4b6a-aaab-833ebd1414a9",
+      "timestamp": "2026-03-31T12:24:09.133Z",
+      "type": "gemini",
+      "content": "I will manually explore the codebase structure and key configuration files to understand the project's architecture, starting with the backend and frontend directories.",
+      "thoughts": [],
+      "tokens": {
+        "input": 13063,
+        "output": 84,
+        "cached": 8130,
+        "thoughts": 138,
+        "tool": 0,
+        "total": 13285
+      },
+      "model": "gemini-3-flash-preview",
+      "toolCalls": [
+        {
+          "id": "ahvkrlhx",
+          "name": "list_directory",
+          "args": {
+            "dir_path": "backend/"
+          },
+          "result": [
+            {
+              "functionResponse": {
+                "id": "ahvkrlhx",
+                "name": "list_directory",
+                "response": {
+                  "output": "Directory listing for /home/ubunutu/backend:\n[DIR] __pycache__\n[DIR] classical_texts\n[DIR] constants\n[DIR] deep_matrix\n[DIR] extracted_knowledge\n[DIR] learning\n[DIR] llm_prompts\n[DIR] narrative_templates\n[DIR] nodes\n__init__.py (679 bytes)\nadd_divisional_rules.py (21233 bytes)\nagents.py (101935 bytes)\nashtakavarga.py (14753 bytes)\nastro_reasoning_engine.py (26148 bytes)\nbtr_engine.py (45647 bytes)\nchapter_assembler.py (26418 bytes)\nchart_digest_filter.py (9795 bytes)\nchart_embeddings.py (18436 bytes)\nchart_reasoning.py (47335 bytes)\nchart_rule_engine.py (28727 bytes)\nchart_service.py (62787 bytes)\nchart_spectrum.py (54117 bytes)\nclassical_texts.py (31470 bytes)\ncontextual_rag.py (42083 bytes)\ndasha_event_confidence.py (15238 bytes)\ndasha_life_mapper.py (42758 bytes)\ndatabase.py (9358 bytes)\ndeep_name_analysis.py (39603 bytes)\ndegree_precision.py (18115 bytes)\ndivisional_charts.py (14807 bytes)\nenhanced_horoscope_engine.py (56935 bytes)\nenhanced_rag.py (18732 bytes)\nevent_category_registry.py (26803 bytes)\nexplanation_generator.py (19880 bytes)\nfamous_charts.py (16636 bytes)\nfeedback_analysis_agent.py (30738 bytes)\nfollowup_engine.py (17118 bytes)\ngochara.py (32930 bytes)\nhoroscope_engine.py (124581 bytes)\nintelligent_feedback.py (31715 bytes)\nintelligent_narrative_generator.py (51725 bytes)\njaimini_karakas.py (16064 bytes)\nknowledge_base.py (61993 bytes)\nknowledge_enhanced.py (40640 bytes)\nknowledge_enriched_reasoning.py (22722 bytes)\nknowledge_graph.py (20607 bytes)\nknowledge_ingest.py (20369 bytes)\nlife_context_engine.py (43979 bytes)\nlife_embeddings.py (21168 bytes)\nlife_report_engine.py (37609 bytes)\nlife_story.py (21919 bytes)\nmain.py (182278 bytes)\nmodels.py (7381 bytes)\nnadi_name_rules.py (39339 bytes)\nnadi_search.py (15481 bytes)\nnakshatra_data.py (5361 bytes)\nname_correlation_engine.py (21772 bytes)\nname_learning_system.py (23400 bytes)\nopenai_client.py (2883 bytes)\noutcome_aggregator.py (16132 bytes)\npdf_knowledge_extractor.py (21793 bytes)\nprediction_engine.py (31020 bytes)\nproactive_insights.py (25236 bytes)\npvr_case_studies.py (76490 bytes)\nqdrant_rag.py (10499 bytes)\nquestion_classifier.py (12365 bytes)\nrag_pipeline.py (14285 bytes)\nreprocess_rules.py (3711 bytes)\nresearch_brief.py (19936 bytes)\nresearch_integration.py (20085 bytes)\nresponse_formatter.py (19360 bytes)\nretrospective_scoring.py (25216 bytes)\nretrospective_validation_engine.py (25335 bytes)\nrule_feedback_loop.py (20353 bytes)\nrule_mining.py (18052 bytes)\nrule_refinement_pipeline.py (14660 bytes)\nrule_retriever.py (35592 bytes)\nsession_state.py (12524 bytes)\nshadbala.py (21642 bytes)\nspecial_lagnas.py (16759 bytes)\nstate_machine.py (21893 bytes)\ntajaka.py (26608 bytes)\ntattva_health_analyzer.py (26291 bytes)\ntattva_health_engine.py (44074 bytes)\ntavily_search.py (15006 bytes)\ntiming_engine_v2.py (18700 bytes)\ntiming_engine.py (21802 bytes)\ntiming_window_combiner.py (17800 bytes)\ntopic_predictors.py (26914 bytes)\ntranslation_service.py (4574 bytes)\nUNIFIED_CHAT_API.md (4500 bytes)\nunified_chat.py (34521 bytes)\nvedic_name_rules.py (26026 bytes)\nvedic_research_engine.py (93076 bytes)"
+                }
+              }
+            }
+          ],
+          "status": "success",
+          "timestamp": "2026-03-31T12:24:09.310Z",
+          "resultDisplay": "Listed 94 item(s).",
+          "description": "backend/",
+          "displayName": "ReadFolder",
+          "renderOutputAsMarkdown": true
+        },
+        {
+          "id": "7nrzp62z",
+          "name": "list_directory",
+          "args": {
+            "dir_path": "frontend/"
+          },
+          "result": [
+            {
+              "functionResponse": {
+                "id": "7nrzp62z",
+                "name": "list_directory",
+                "response": {
+                  "output": "Directory listing for /home/ubunutu/frontend:\n[DIR] dist\n[DIR] e2e\n[DIR] node_modules\n[DIR] public\n[DIR] src\n[DIR] test-results\nindex.html (1583 bytes)\npackage-lock.json (175427 bytes)\npackage.json (799 bytes)\nplaywright.config.js (392 bytes)\npostcss.config.js (78 bytes)\ntailwind.config.js (2417 bytes)\nvite.config.js (2384 bytes)"
+                }
+              }
+            }
+          ],
+          "status": "success",
+          "timestamp": "2026-03-31T12:24:09.310Z",
+          "resultDisplay": "Listed 13 item(s).",
+          "description": "frontend/",
+          "displayName": "ReadFolder",
+          "renderOutputAsMarkdown": true
+        },
+        {
+          "id": "mixq7s9r",
+          "name": "list_directory",
+          "args": {
+            "dir_path": "api/"
+          },
+          "result": [
+            {
+              "functionResponse": {
+                "id": "mixq7s9r",
+                "name": "list_directory",
+                "response": {
+                  "output": "Directory listing for /home/ubunutu/api:\n[DIR] __pycache__\n[DIR] routes\n__init__.py (74 bytes)\napp.py (49297 bytes)\ncache.py (12687 bytes)\nconfig.py (2537 bytes)\nmodels.py (10314 bytes)"
+                }
+              }
+            }
+          ],
+          "status": "success",
+          "timestamp": "2026-03-31T12:24:09.310Z",
+          "resultDisplay": "Listed 7 item(s).",
+          "description": "api/",
+          "displayName": "ReadFolder",
+          "renderOutputAsMarkdown": true
+        }
+      ]
+    },
+    {
+      "id": "fdd797f3-ec3e-41f9-acdc-54d46caeab9a",
+      "timestamp": "2026-03-31T12:24:12.484Z",
+      "type": "gemini",
+      "content": "I will examine `api/app.py` and `backend/main.py` to determine the primary entry point and understand how the application and its backend logic are integrated.",
+      "thoughts": [],
+      "tokens": {
+        "input": 14883,
+        "output": 108,
+        "cached": 8123,
+        "thoughts": 144,
+        "tool": 0,
+        "total": 15135
+      },
+      "model": "gemini-3-flash-preview",
+      "toolCalls": [
+        {
+          "id": "kwvkvx5v",
+          "name": "read_file",
+          "args": {
+            "end_line": 100,
+            "start_line": 1,
+            "file_path": "api/app.py"
+          },
+          "result": [
+            {
+              "functionResponse": {
+                "id": "kwvkvx5v",
+                "name": "read_file",
+                "response": {
+                  "output": "\nIMPORTANT: The file content has been truncated.\nStatus: Showing lines 1-100 of 1077 total lines.\nAction: To read more of the file, you can use the 'start_line' and 'end_line' parameters in a subsequent 'read_file' call. For example, to read the next section of the file, use start_line: 101.\n\n--- FILE CONTENT (truncated) ---\n\"\"\"\nFastAPI Application\n\nMain application factory and setup for the JyotishAI API.\n\"\"\"\n\nfrom typing import Optional\nfrom contextlib import asynccontextmanager\nfrom datetime import datetime, timezone\nimport logging\nimport asyncio\nimport sys\nimport os\n\n# Add backend directory to path for proper imports\n_backend_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'backend')\nif _backend_dir not in sys.path:\n    sys.path.insert(0, _backend_dir)\n\nfrom fastapi import FastAPI, Request, HTTPException, WebSocket, WebSocketDisconnect\nfrom fastapi.middleware.cors import CORSMiddleware\nfrom fastapi.responses import JSONResponse\nfrom fastapi.openapi.utils import get_openapi\n\nfrom .config import APIConfig, get_config\n\n\n# Configure logging\nlogging.basicConfig(level=logging.INFO)\nlogger = logging.getLogger(__name__)\n\n\n# Application state\nclass AppState:\n    \"\"\"Application state container.\"\"\"\n\n    def __init__(self):\n        self.config: Optional[APIConfig] = None\n        self.startup_time: Optional[datetime] = None\n        self.request_count: int = 0\n\n\napp_state = AppState()\n\n\n@asynccontextmanager\nasync def lifespan(app: FastAPI):\n    \"\"\"Application lifespan manager.\"\"\"\n    # Startup\n    app_state.config = get_config()\n    app_state.startup_time = datetime.now(timezone.utc)\n    logger.info(f\"JyotishAI API starting up...\")\n    logger.info(f\"Debug mode: {app_state.config.debug}\")\n\n    yield\n\n    # Shutdown\n    logger.info(\"JyotishAI API shutting down...\")\n\n\ndef create_app(config: Optional[APIConfig] = None) -> FastAPI:\n    \"\"\"\n    Create and configure the FastAPI application.\n\n    Args:\n        config: Optional configuration override\n\n    Returns:\n        Configured FastAPI application\n    \"\"\"\n    if config is None:\n        config = get_config()\n\n    app = FastAPI(\n        title=config.api_title,\n        description=config.api_description,\n        version=config.api_version,\n        lifespan=lifespan,\n        docs_url=\"/docs\",\n        redoc_url=\"/redoc\",\n        openapi_url=\"/openapi.json\"\n    )\n\n    # Add CORS middleware\n    app.add_middleware(\n        CORSMiddleware,\n        allow_origins=config.cors_origins,\n        allow_credentials=config.cors_allow_credentials,\n        allow_methods=config.cors_allow_methods,\n        allow_headers=config.cors_allow_headers\n    )\n\n    # Add request logging middleware\n    @app.middleware(\"http\")\n    async def log_requests(request: Request, call_next):\n        if config.log_requests:\n            app_state.request_count += 1\n            logger.info(f\"Request: {request.method} {request.url.path}\")\n\n        response = await call_next(request)"
+                }
+              }
+            }
+          ],
+          "status": "success",
+          "timestamp": "2026-03-31T12:24:12.571Z",
+          "resultDisplay": "Read lines 1-100 of 1077 from api/app.py",
+          "description": "api/app.py",
+          "displayName": "ReadFile",
+          "renderOutputAsMarkdown": true
+        },
+        {
+          "id": "miqvij4s",
+          "name": "read_file",
+          "args": {
+            "file_path": "backend/main.py",
+            "end_line": 100,
+            "start_line": 1
+          },
+          "result": [
+            {
+              "functionResponse": {
+                "id": "miqvij4s",
+                "name": "read_file",
+                "response": {
+                  "output": "\nIMPORTANT: The file content has been truncated.\nStatus: Showing lines 1-100 of 4571 total lines.\nAction: To read more of the file, you can use the 'start_line' and 'end_line' parameters in a subsequent 'read_file' call. For example, to read the next section of the file, use start_line: 101.\n\n--- FILE CONTENT (truncated) ---\nimport os\nimport json\nimport uuid\nimport asyncio\nimport logging\nimport traceback as tb_module\nfrom pathlib import Path\n\nlogger = logging.getLogger(__name__)\nfrom datetime import date as DateType, time as TimeType\nfrom fastapi import FastAPI, WebSocket, WebSocketDisconnect, HTTPException, Request\nfrom fastapi.middleware.cors import CORSMiddleware\nfrom fastapi.responses import JSONResponse, FileResponse\nfrom fastapi.staticfiles import StaticFiles\nfrom typing import Optional\n\nFRONTEND_DIST = Path(__file__).parent.parent / \"frontend\" / \"dist\"\n\n\ndef parse_date(s: str) -> DateType:\n    from datetime import datetime\n    return datetime.strptime(s, \"%Y-%m-%d\").date()\n\ndef parse_time(s: str) -> TimeType:\n    from datetime import datetime\n    for fmt in [\"%H:%M:%S\", \"%H:%M\"]:\n        try:\n            return datetime.strptime(s, fmt).time()\n        except ValueError:\n            continue\n    return TimeType(12, 0)\n\nfrom models import (\n    BirthDataRequest, ObservableProfileRequest, TimelineEventRequest,\n    PatternSwipeRequest, PredictionOutcomeRequest, FamilyChartRequest\n)\nfrom chart_service import compute_chart, generate_south_indian_svg, get_dasha_at_year\nfrom agents import (\n    socratic_declaration, generate_prediction, validate_timeline_event,\n    research_yoga, get_pattern_cards, map_pattern_to_indicator,\n    detect_active_indicators, generate_socratic_probes,\n    research_event_pattern, generate_rectification_analysis,\n    generate_chart_patterns,\n)\nfrom knowledge_enhanced import (\n    LAGNA_PHYSICAL_TRAITS, get_physical_traits, calculate_trait_match_score,\n    validate_event_with_dasha, get_children_prediction, get_career_indicators,\n    calculate_prediction_confidence, DASHA_EVENT_CORRELATIONS, GOCHARA_FROM_MOON,\n    EVENT_GOCHARA_HOUSES, check_nadi_compatibility,\n    check_name_nakshatra_match, get_recommended_names, analyze_family_names\n)\nfrom database import fetch_one, fetch_all, execute, execute_returning\n\n# Deep Matrix ML System\nfrom backend.deep_matrix import (\n    DeepMatrixExtractor, EventService, PredictionGenerator,\n    ContinuousLearningSystem, EventCategory\n)\nfrom backend.deep_matrix.event_api import router as deep_matrix_router\n\n# Nadi Search Engine for real similar chart matching\ntry:\n    from nadi_search import NadiSearchEngine\n    from chart_embeddings import generate_chart_embedding\n    _nadi_search_engine = NadiSearchEngine()\n    NADI_SEARCH_AVAILABLE = True\nexcept ImportError:\n    _nadi_search_engine = None\n    NADI_SEARCH_AVAILABLE = False\n\n# 6-Layer Timing Engine for precision predictions\ntry:\n    from timing_engine import TimingEngine\n    TIMING_ENGINE_AVAILABLE = True\nexcept ImportError:\n    TimingEngine = None\n    TIMING_ENGINE_AVAILABLE = False\n\napp = FastAPI(title=\"JyotishAI API\", version=\"1.0.0\")\n\n# Pre-warm embedding model on startup to avoid first-request delay\n@app.on_event(\"startup\")\nasync def startup_warmup():\n    try:\n        from qdrant_rag import _get_embedder\n        _get_embedder()  # Loads sentence-transformers model (~10s first time, cached after)\n        logger.info(\"Embedding model pre-warmed\")\n    except Exception as e:\n        logger.warning(f\"Embedding model warmup failed: {e}\")\n\n    # Pre-load feedback accuracy weights (non-blocking)\n    try:\n        from deep_matrix.feedback_bridge import get_feedback_bridge\n        bridge = get_feedback_bridge()\n        asyncio.create_task(_periodic_feedback_check(bridge))\n        logger.info(\"Feedback bridge initialized — periodic retrain check active\")\n    except Exception as e:\n        logger.warning(f\"Feedback bridge init failed: {e}\")\n\n"
+                }
+              }
+            }
+          ],
+          "status": "success",
+          "timestamp": "2026-03-31T12:24:12.571Z",
+          "resultDisplay": "Read lines 1-100 of 4571 from backend/main.py",
+          "description": "backend/main.py",
+          "displayName": "ReadFile",
+          "renderOutputAsMarkdown": true
+        }
+      ]
+    },
+    {
+      "id": "ddb349e2-b4d5-4190-8377-aec5d1e4c867",
+      "timestamp": "2026-03-31T12:24:15.588Z",
+      "type": "gemini",
+      "content": "I'll check `backend/main.py` for its routes and core logic handling, and I'll also examine `backend/horoscope_engine.py` to understand the report generation pipeline.",
+      "thoughts": [],
+      "tokens": {
+        "input": 16992,
+        "output": 132,
+        "cached": 8123,
+        "thoughts": 133,
+        "tool": 0,
+        "total": 17257
+      },
+      "model": "gemini-3-flash-preview",
+      "toolCalls": [
+        {
+          "id": "x1br3r2w",
+          "name": "grep_search",
+          "args": {
+            "total_max_matches": 100,
+            "pattern": "@app\\.post|@app\\.get|@app\\.websocket",
+            "include_pattern": "backend/main.py"
+          },
+          "result": [
+            {
+              "functionResponse": {
+                "id": "x1br3r2w",
+                "name": "grep_search",
+                "response": {
+                  "output": "Error during grep search operation: Process exited with code 2: /home/ubunutu/snap/firmware-updater: Permission denied (os error 13)\n/home/ubunutu/snap/firefox: Permission denied (os error 13)\n/home/ubunutu/snap/snapd-desktop-integration: Permission denied (os error 13)\n"
+                }
+              }
+            }
+          ],
+          "status": "success",
+          "timestamp": "2026-03-31T12:24:15.727Z",
+          "resultDisplay": "Error: Process exited with code 2: /home/ubunutu/snap/firmware-updater: Permission denied (os error 13)\n/home/ubunutu/snap/firefox: Permission denied (os error 13)\n/home/ubunutu/snap/snapd-desktop-integration: Permission denied (os error 13)\n",
+          "description": "'@app\\.post|@app\\.get|@app\\.websocket' in backend/main.py within ./",
+          "displayName": "SearchText",
+          "renderOutputAsMarkdown": true
+        },
+        {
+          "id": "rw8dgrk7",
+          "name": "read_file",
+          "args": {
+            "file_path": "backend/horoscope_engine.py",
+            "end_line": 100,
+            "start_line": 1
+          },
+          "result": [
+            {
+              "functionResponse": {
+                "id": "rw8dgrk7",
+                "name": "read_file",
+                "response": {
+                  "output": "\nIMPORTANT: The file content has been truncated.\nStatus: Showing lines 1-100 of 2768 total lines.\nAction: To read more of the file, you can use the 'start_line' and 'end_line' parameters in a subsequent 'read_file' call. For example, to read the next section of the file, use start_line: 101.\n\n--- FILE CONTENT (truncated) ---\n\"\"\"\nHoroscope Prediction Engine\n============================\n\nGenerates comprehensive horoscope reports using:\n1. 1,389 validated rules (refined_rules_llm.json)\n2. Deep Matrix ML (2,584 features → XGBoost)\n3. 6-Layer Timing Engine\n4. Nadi Similar Chart Search\n5. LLM Narrator (explains findings)\n\nReport Structure:\n- Ch.1-2: Birth Profile, Personality\n- Ch.3-14: 12 Bhava Predictions (8-layer rules)\n- Ch.15: Yoga Analysis (403 yoga rules)\n- Ch.16: ML Insight (Deep Matrix)\n- Ch.17: Similar Charts (Nadi search)\n- Ch.18: Dasha Summary (87 dasha rules)\n- Ch.19: Timing Windows (6-layer engine)\n- Ch.20: Transit Forecast (54 transit rules)\n\"\"\"\n\nimport logging\nfrom typing import Dict, List, Optional, Any\nfrom dataclasses import dataclass, field\nfrom datetime import datetime\n\nlogger = logging.getLogger(__name__)\n\n# Import rule retriever\ntry:\n    from backend.rule_retriever import RuleRetriever, MatchedRule, BhavaRules, get_rule_retriever\nexcept ImportError:\n    from rule_retriever import RuleRetriever, MatchedRule, BhavaRules, get_rule_retriever\n\n# Import timing engine\ntry:\n    from backend.timing_engine import TimingEngine\n    TIMING_ENGINE_AVAILABLE = True\nexcept ImportError:\n    try:\n        from timing_engine import TimingEngine\n        TIMING_ENGINE_AVAILABLE = True\n    except ImportError:\n        TIMING_ENGINE_AVAILABLE = False\n        TimingEngine = None\n\n# Import OpenAI client\ntry:\n    from backend.openai_client import get_openai_client, FAST_MODEL\nexcept ImportError:\n    try:\n        from openai_client import get_openai_client, FAST_MODEL\n    except ImportError:\n        get_openai_client = None\n        FAST_MODEL = \"gpt-4o-mini\"\n\n# Import Life Context Engine\ntry:\n    from backend.life_context_engine import (\n        LifeContextEngine, LifeContext, Gender, LifeStageType, parse_dob\n    )\n    LIFE_CONTEXT_AVAILABLE = True\nexcept ImportError:\n    try:\n        from life_context_engine import (\n            LifeContextEngine, LifeContext, Gender, LifeStageType, parse_dob\n        )\n        LIFE_CONTEXT_AVAILABLE = True\n    except ImportError:\n        LIFE_CONTEXT_AVAILABLE = False\n        LifeContextEngine = None\n\n# Import Dasha Life Mapper\ntry:\n    from backend.dasha_life_mapper import DashaLifeMapper, EventAnalysis, get_dasha_life_mapper\n    DASHA_MAPPER_AVAILABLE = True\nexcept ImportError:\n    try:\n        from dasha_life_mapper import DashaLifeMapper, EventAnalysis, get_dasha_life_mapper\n        DASHA_MAPPER_AVAILABLE = True\n    except ImportError:\n        DASHA_MAPPER_AVAILABLE = False\n        DashaLifeMapper = None\n\n# Import Name Correlation Engine\ntry:\n    from backend.name_correlation_engine import (\n        NameCorrelationEngine,\n        analyze_name_for_chart,\n        get_expected_name_syllables,\n        check_name_match\n    )\n    NAME_CORRELATION_AVAILABLE = True\nexcept ImportError:\n    try:\n        from name_correlation_engine import (\n            NameCorrelationEngine,\n            analyze_name_for_chart,\n            get_expected_name_syllables,"
+                }
+              }
+            }
+          ],
+          "status": "success",
+          "timestamp": "2026-03-31T12:24:15.727Z",
+          "resultDisplay": "Read lines 1-100 of 2768 from backend/horoscope_engine.py",
+          "description": "backend/horoscope_engine.py",
+          "displayName": "ReadFile",
+          "renderOutputAsMarkdown": true
+        }
+      ]
+    },
+    {
+      "id": "d7a275d6-ecb1-4ef7-b73e-5035c8fcb3b1",
+      "timestamp": "2026-03-31T12:24:18.404Z",
+      "type": "gemini",
+      "content": "I'll perform a targeted search for route definitions in `backend/main.py` by specifying the `dir_path`, avoiding the permission errors encountered during my previous `grep_search`.",
+      "thoughts": [],
+      "tokens": {
+        "input": 18287,
+        "output": 90,
+        "cached": 16241,
+        "thoughts": 91,
+        "tool": 0,
+        "total": 18468
+      },
+      "model": "gemini-3-flash-preview",
+      "toolCalls": [
+        {
+          "id": "7tk6mfru",
+          "name": "grep_search",
+          "args": {
+            "total_max_matches": 100,
+            "dir_path": "backend/main.py",
+            "pattern": "@app\\.post|@app\\.get|@app\\.websocket"
+          },
+          "result": [
+            {
+              "functionResponse": {
+                "id": "7tk6mfru",
+                "name": "grep_search",
+                "response": {
+                  "output": "Found 96 matches for pattern \"@app\\.post|@app\\.get|@app\\.websocket\" in path \"backend/main.py\":\n---\nFile: main.py\nL215: @app.get(\"/\")\nL222: @app.get(\"/health\")\nL227: @app.post(\"/api/chart/dasha-table\")\nL246: @app.post(\"/api/chart/export\")\nL301: @app.get(\"/geocode\")\nL363: @app.post(\"/api/horoscope/report/life\")\nL509: @app.post(\"/api/translate\")\nL541: @app.post(\"/api/translate/report\")\nL575: @app.post(\"/api/research/analyze\")\nL599: @app.post(\"/api/research/validate\")\nL696: @app.get(\"/api/ml/accuracy-weights\")\nL715: @app.post(\"/api/ml/retrain-check\")\nL733: @app.post(\"/api/ml/retrain\")\nL775: @app.post(\"/api/ml/rule-analysis/run\")\nL803: @app.get(\"/api/ml/rule-analysis\")\nL814: @app.get(\"/api/ml/rule-analysis/{rule_key}\")\nL825: @app.post(\"/api/research/family-convergence\")\nL840: @app.get(\"/api/research/insights/{session_id}\")\nL869: @app.post(\"/api/btr/probes\")\nL891: @app.post(\"/api/btr/fallback\")\nL908: @app.post(\"/api/btr/sweep\")\nL943: @app.post(\"/api/btr/rectify\")\nL1070: @app.post(\"/api/btr/coarse-fine-sweep\")\nL1105: @app.post(\"/auth/link\")\nL1141: @app.post(\"/auth/lookup\")\nL1188: @app.post(\"/chart/compute\")\nL1214: @app.post(\"/chart/render-svg\")\nL1220: @app.post(\"/chart/debug\")\nL1286: @app.get(\"/chart/{session_id}\")\nL1298: @app.post(\"/profile/observable\")\nL1326: @app.post(\"/timeline/event\")\nL1398: @app.post(\"/patterns/swipe\")\nL1418: @app.get(\"/predictions/list\")\nL1440: @app.post(\"/predictions/generate\")\nL1509: @app.post(\"/predictions/{prediction_id}/outcome\")\nL1520: @app.get(\"/research/{yoga_id}\")\nL1532: @app.get(\"/nadi/similar-charts\")\nL1597: @app.post(\"/family/add-chart\")\nL1611: @app.get(\"/patterns/cards\")\nL1616: @app.get(\"/patterns/generated\")\nL1665: @app.get(\"/analysis/indicators/{session_id}\")\nL1684: @app.post(\"/analysis/probes/{session_id}\")\nL1714: @app.post(\"/analysis/probe-answer/{session_id}\")\nL1741: @app.post(\"/analysis/research/{session_id}\")\nL1760: @app.post(\"/analysis/rectify/{session_id}\")\nL1798: @app.post(\"/nadi/session/start\")\nL1882: @app.post(\"/nadi/session/verify-lagna\")\nL1948: @app.post(\"/nadi/session/event\")\nL2067: @app.post(\"/nadi/session/recalculate-events\")\nL2138: @app.get(\"/nadi/session/predictions\")\nL2277: @app.get(\"/nadi/session/{session_id}\")\nL2383: @app.get(\"/session/{session_id}/state\")\nL2448: @app.post(\"/api/forecast/generate\")\nL2479: @app.get(\"/api/forecast/{session_id}\")\nL2517: @app.post(\"/api/feedback/prediction\")\nL2577: @app.get(\"/api/feedback/stats/{chart_id}\")\nL2603: @app.get(\"/api/feedback/dasha-accuracy\")\nL2628: @app.post(\"/api/feedback/submit\")\nL2650: @app.get(\"/api/feedback/statistics\")\nL2657: @app.get(\"/api/deep-matrix/status\")\nL2697: @app.get(\"/api/intelligent-feedback/session/{session_id}\")\nL2755: @app.get(\"/api/intelligent-feedback/lagna-traits/{lagna}\")\nL2776: @app.post(\"/api/intelligent-feedback/response\")\nL2826: @app.get(\"/api/intelligent-feedback/predictions/{session_id}\")\nL2889: @app.get(\"/api/intelligent-feedback/forecast/{session_id}\")\nL2912: @app.get(\"/api/intelligent-feedback/dasha-probes/{session_id}\")\nL2969: @app.get(\"/api/intelligent-feedback/age-probes/{session_id}\")\nL3022: @app.get(\"/knowledge/stats\")\nL3034: @app.post(\"/knowledge/query\")\nL3082: @app.get(\"/knowledge/search\")\nL3117: @app.get(\"/knowledge/rules/planet/{planet}\")\nL3140: @app.get(\"/knowledge/rules/house/{house}\")\nL3181: @app.post(\"/knowledge/analyze-chart\")\nL3268: @app.get(\"/knowledge/analyze-chart/{session_id}\")\nL3357: @app.post(\"/knowledge/name-match\")\nL3385: @app.get(\"/knowledge/name-suggestions/{nakshatra}\")\nL3392: @app.post(\"/knowledge/family-name-analysis\")\nL3692: @app.post(\"/api/life-story/generate\")\nL3719: @app.post(\"/api/life-story/ask\")\nL3763: @app.post(\"/api/horoscope/report\")\nL3813: @app.post(\"/api/horoscope/report/enhanced\")\nL3814: @app.post(\"/api/horoscope/report/intelligent\")\nL3815: @app.post(\"/api/horoscope/report/intelligent/v2\")\nL3896: @app.post(\"/api/horoscope/ask\")\nL3952: @app.post(\"/api/chat\")\nL4026: @app.post(\"/api/chat/session\")\nL4069: @app.get(\"/api/chat/session/{session_id}\")\nL4092: @app.post(\"/api/chat/session/{session_id}/chart\")\nL4109: @app.post(\"/api/chat/session/{session_id}/event\")\nL4133: @app.get(\"/api/chat/insights/{session_id}\")\nL4169: @app.get(\"/api/chat/suggestions/{session_id}\")\nL4205: @app.websocket(\"/ws/chat\")\nL4246: @app.websocket(\"/session/stream\")\nL4250: @app.websocket(\"/ws/session/stream\")\nL4259: @app.websocket(\"/ws/horoscope/report\")\nL4561:     @app.get(\"/{full_path:path}\", include_in_schema=False)\n---"
+                }
+              }
+            }
+          ],
+          "status": "success",
+          "timestamp": "2026-03-31T12:24:18.477Z",
+          "resultDisplay": "Found 96 matches",
+          "description": "'@app\\.post|@app\\.get|@app\\.websocket' within backend/main.py",
+          "displayName": "SearchText",
+          "renderOutputAsMarkdown": true
+        }
+      ]
+    },
+    {
+      "id": "0c55cb6c-0c50-4c94-b4ea-a7a19439ea83",
+      "timestamp": "2026-03-31T12:24:22.266Z",
+      "type": "gemini",
+      "content": "I'll examine `backend/chart_reasoning.py` to grasp the \"Critical Reasoning Layer\" detailed in `GEMINI.md`, building on the extensive FastAPI routes and specialized engines I've already identified.",
+      "thoughts": [
+        {
+          "subject": "Analyzing System Complexity",
+          "description": "Okay, I'm starting to get a better handle on the scope. The sheer number of routes confirms the system's inherent breadth and complexity. I've begun to sketch out key architectural components, namely the FastAPI backend with its REST and WebSocket API, and the report pipeline, which supports various report types like 'life', 'enhanced', 'intelligent', and 'v'.",
+          "timestamp": "2026-03-31T12:24:21.379Z"
+        }
+      ],
+      "tokens": {
+        "input": 20377,
+        "output": 84,
+        "cached": 16247,
+        "thoughts": 251,
+        "tool": 0,
+        "total": 20712
+      },
+      "model": "gemini-3-flash-preview",
+      "toolCalls": [
+        {
+          "id": "img2dd65",
+          "name": "read_file",
+          "args": {
+            "end_line": 200,
+            "file_path": "backend/chart_reasoning.py",
+            "start_line": 1
+          },
+          "result": [
+            {
+              "functionResponse": {
+                "id": "img2dd65",
+                "name": "read_file",
+                "response": {
+                  "output": "\nIMPORTANT: The file content has been truncated.\nStatus: Showing lines 1-200 of 1028 total lines.\nAction: To read more of the file, you can use the 'start_line' and 'end_line' parameters in a subsequent 'read_file' call. For example, to read the next section of the file, use start_line: 201.\n\n--- FILE CONTENT (truncated) ---\n\"\"\"\nChart Reasoning Layer for JyotishAI.\n\nSits between raw compute (shadbala, ashtakavarga, dasha) and LLM narrative.\nInstead of dumping 25 raw signals to LLM, this layer:\n1. Computes planet effective power (weighted composite)\n2. Ranks dominant planets and houses\n3. Maps chart patterns to real-life events\n4. Finds peak timing windows (dasha × transit intersection)\n5. Compresses to 5 weighted signals for LLM\n\nUsage:\n    reasoner = ChartReasoner(chart_digest)\n    context = reasoner.compress_for_llm(\"career\")\n\"\"\"\n\nimport logging\nfrom typing import Dict, List, Tuple, Optional\nfrom dataclasses import dataclass, field\n\nlogger = logging.getLogger(__name__)\n\n# ── Constants ─────────────────────────────────────────────────────────────────\n\nSIGN_LORDS = {\n    \"Aries\": \"Mars\", \"Taurus\": \"Venus\", \"Gemini\": \"Mercury\", \"Cancer\": \"Moon\",\n    \"Leo\": \"Sun\", \"Virgo\": \"Mercury\", \"Libra\": \"Venus\", \"Scorpio\": \"Mars\",\n    \"Sagittarius\": \"Jupiter\", \"Capricorn\": \"Saturn\", \"Aquarius\": \"Saturn\", \"Pisces\": \"Jupiter\"\n}\n\nSIGN_ORDER = [\"Aries\", \"Taurus\", \"Gemini\", \"Cancer\", \"Leo\", \"Virgo\",\n              \"Libra\", \"Scorpio\", \"Sagittarius\", \"Capricorn\", \"Aquarius\", \"Pisces\"]\n\nEXALTATION = {\"Sun\": \"Aries\", \"Moon\": \"Taurus\", \"Mars\": \"Capricorn\", \"Mercury\": \"Virgo\",\n              \"Jupiter\": \"Cancer\", \"Venus\": \"Pisces\", \"Saturn\": \"Libra\"}\nDEBILITATION = {\"Sun\": \"Libra\", \"Moon\": \"Scorpio\", \"Mars\": \"Cancer\", \"Mercury\": \"Pisces\",\n                \"Jupiter\": \"Capricorn\", \"Venus\": \"Virgo\", \"Saturn\": \"Aries\"}\n\nKENDRA_HOUSES = {1, 4, 7, 10}\nTRIKONA_HOUSES = {1, 5, 9}\nDUSTHANA_HOUSES = {6, 8, 12}\nUPACHAYA_HOUSES = {3, 6, 10, 11}\n\n# Yogakaraka per lagna\nYOGAKARAKA = {\n    \"Aries\": None, \"Taurus\": \"Saturn\", \"Gemini\": None, \"Cancer\": \"Mars\",\n    \"Leo\": \"Mars\", \"Virgo\": None, \"Libra\": \"Saturn\", \"Scorpio\": None,\n    \"Sagittarius\": None, \"Capricorn\": \"Venus\", \"Aquarius\": \"Venus\", \"Pisces\": None\n}\n\n# Marana Karaka Sthana (planet in worst house)\nMKS = {\"Sun\": 12, \"Moon\": 8, \"Mars\": 7, \"Mercury\": 7, \"Jupiter\": 3,\n       \"Venus\": 6, \"Saturn\": 1, \"Rahu\": 9, \"Ketu\": 3}\n\n# Event ontology: planet-house patterns → real-life events\nEVENT_MAP = {\n    \"career\": {\n        (\"10th_lord\", \"kendra\"): [\"leadership_role\", \"authority_position\", \"govt_job\"],\n        (\"10th_lord\", \"trikona\"): [\"career_growth_through_merit\", \"advisory_role\"],\n        (\"10th_lord\", \"dusthana\"): [\"career_struggles\", \"job_dissatisfaction\", \"behind_scenes_work\"],\n        (\"Sun\", \"10th\"): [\"government_career\", \"leadership\", \"public_recognition\"],\n        (\"Saturn\", \"10th\"): [\"slow_steady_rise\", \"manufacturing_infrastructure\", \"structured_corporate_career\"],\n        (\"Mercury\", \"10th\"): [\"IT_software_career\", \"communication_media\", \"business_consulting\"],\n        (\"Venus\", \"10th\"): [\"arts_luxury_design\", \"hospitality_entertainment\", \"fashion_beauty\"],\n        (\"Mars\", \"10th\"): [\"engineering_military\", \"surgery_medicine\", \"competitive_sports\"],\n        (\"Jupiter\", \"10th\"): [\"education_law_finance\", \"banking_advisory\", \"spiritual_teaching\"],\n        (\"Rahu\", \"10th\"): [\"foreign_career\", \"tech_startup\", \"unconventional_innovative_path\"],\n        (\"Moon\", \"10th\"): [\"public_facing_career\", \"healthcare_nursing\", \"food_hospitality\"],\n        (\"Ketu\", \"10th\"): [\"research_investigation\", \"spiritual_healing\", \"niche_specialization\"],\n        # Planet in career-adjacent houses\n        (\"Sun\", \"9th\"): [\"international_leadership\", \"govt_foreign_affairs\", \"university_professor\"],\n        (\"Mercury\", \"2nd\"): [\"banking_finance\", \"accounting\", \"speech_writing_career\"],\n        (\"Jupiter\", \"11th\"): [\"large_organization_leader\", \"NGO_philanthropy\", \"network_based_income\"],\n        (\"Saturn\", \"11th\"): [\"delayed_but_large_gains\", \"corporate_hierarchy\", \"engineering_management\"],\n    },\n    \"marriage\": {\n        (\"7th_lord\", \"kendra\"): [\"timely_marriage\", \"supportive_spouse\", \"good_partnership\"],\n        (\"7th_lord\", \"trikona\"): [\"fortunate_marriage\", \"spouse_from_good_family\"],\n        (\"7th_lord\", \"dusthana\"): [\"delayed_marriage\", \"marriage_challenges\", \"separation_risk\"],\n        (\"Venus\", \"7th\"): [\"love_marriage\", \"attractive_spouse\", \"romantic_life\"],\n        (\"Saturn\", \"7th\"): [\"late_marriage\", \"mature_spouse\", \"stable_after_35\"],\n        (\"Rahu\", \"7th\"): [\"inter_caste_marriage\", \"foreign_spouse\", \"unconventional_partner\"],\n        (\"Mars\", \"7th\"): [\"manglik_dosha\", \"passionate_but_conflict\", \"spouse_surgery_risk\"],\n        (\"Jupiter\", \"7th\"): [\"wise_spouse\", \"religious_partner\", \"expanded_family\"],\n    },\n    \"wealth\": {\n        (\"2nd_lord\", \"kendra\"): [\"steady_income\", \"family_wealth\", \"good_savings\"],\n        (\"11th_lord\", \"kendra\"): [\"high_income\", \"gains_from_career\", \"network_wealth\"],\n        (\"2nd_lord\", \"dusthana\"): [\"financial_struggles\", \"debt_risk\", \"irregular_income\"],\n        (\"Jupiter\", \"2nd\"): [\"wealth_through_knowledge\", \"banking_finance\", \"teaching_income\"],\n        (\"Venus\", \"2nd\"): [\"luxury_lifestyle\", \"arts_income\", \"comfortable_wealth\"],\n        (\"Saturn\", \"11th\"): [\"delayed_gains_with_effort\", \"income_after_35\", \"structured_wealth\"],\n    },\n    \"children\": {\n        (\"5th_lord\", \"kendra\"): [\"children_timely\", \"bright_children\"],\n        (\"5th_lord\", \"dusthana\"): [\"children_delayed\", \"complications\", \"adoption_possible\"],\n        (\"Jupiter\", \"5th\"): [\"wise_children\", \"multiple_children\", \"son_likely\"],\n        (\"Saturn\", \"5th\"): [\"delayed_children\", \"few_children\", \"late_parenthood\"],\n    },\n    \"health\": {\n        (\"1st_lord\", \"kendra\"): [\"good_vitality\", \"strong_constitution\"],\n        (\"1st_lord\", \"dusthana\"): [\"health_concerns\", \"chronic_issues\", \"surgery_risk\"],\n        (\"Sun\", \"1st\"): [\"strong_constitution\", \"eye_issues\", \"pitta_dominance\"],\n        (\"Saturn\", \"1st\"): [\"MKS_weak_body\", \"bone_joint_issues\", \"slow_recovery\"],\n    }\n}\n\n# ── Functional Nature ─────────────────────────────────────────────────────────\n\n# For each lagna: which houses does each planet lord?\n# This determines functional benefic/malefic nature\ndef _get_houses_ruled(lagna: str, planet: str) -> List[int]:\n    \"\"\"Get houses ruled by a planet for a given lagna.\"\"\"\n    if planet in (\"Rahu\", \"Ketu\"):\n        return []\n    lagna_num = SIGN_ORDER.index(lagna) + 1 if lagna in SIGN_ORDER else 1\n    houses = []\n    for sign, lord in SIGN_LORDS.items():\n        if lord == planet:\n            sign_num = SIGN_ORDER.index(sign) + 1\n            house = ((sign_num - lagna_num) % 12) + 1\n            houses.append(house)\n    return sorted(houses)\n\n\n# Rahu house-specific profiles — Rahu amplifies the house it sits in\nRAHU_HOUSE_PROFILES = {\n    1: \"identity obsession, unconventional appearance, self-reinvention drive\",\n    2: \"wealth obsession, foreign food/speech, family disruption then rebuilding\",\n    3: \"bold communication, media/tech talent, sibling complexity\",\n    4: \"foreign residence, property through unusual means, mother anxiety\",\n    5: \"creative genius OR academic instability, speculative risk-taking, unconventional children\",\n    6: \"victory over enemies, health through alternative means, competitive edge\",\n    7: \"foreign/unconventional spouse, partnership obsession, contractual complexity\",\n    8: \"deep research ability, sudden transformations, occult interest, insurance/inheritance\",\n    9: \"foreign travel/education, unconventional beliefs, father complexity\",\n    10: \"career obsession, unconventional professional path, sudden fame/fall, tech career\",\n    11: \"large network gains, foreign friends, massive ambitions, tech income\",\n    12: \"foreign settlement, spiritual confusion then clarity, hidden expenses, isolation period\",\n}\n\nKETU_HOUSE_PROFILES = {\n    1: \"spiritual detachment, past-life wisdom, disinterest in self-presentation\",\n    2: \"speech economy, family detachment, unconventional values\",\n    3: \"courageous but detached, writing talent, sibling distance\",\n    4: \"homelessness feeling, mother's spiritual nature, property complications\",\n    5: \"past-life intelligence, children delays/spiritual children, disinterest in speculation\",\n    6: \"natural healer, immune strength, enemy dissolution\",\n    7: \"partner detachment, spiritual partnership, unconventional marriage dynamic\",\n    8: \"mystical research, past karma resolution, sudden liberation from bondage\",\n    9: \"inherent spiritual wisdom, guru skepticism, unconventional philosophy\",\n    10: \"career detachment, behind-scenes work, spiritual vocation\",\n    11: \"minimal material desire, selective friendships, letting go of ambitions\",\n    12: \"moksha indicator, spiritual liberation, meditation ability, foreign spiritual journey\",\n}\n\n\ndef get_functional_nature(lagna: str, planet: str) -> str:\n    \"\"\"Determine if planet is functional benefic, malefic, neutral, or yogakaraka for this lagna.\"\"\"\n    if planet == \"Rahu\":\n        return \"shadow_planet (amplifier)\"\n    if planet == \"Ketu\":\n        return \"shadow_planet (detacher)\"\n\n    if YOGAKARAKA.get(lagna) == planet:\n        houses = _get_houses_ruled(lagna, planet)\n        return f\"YOGAKARAKA ({'+'.join(str(h) for h in houses)} lord)\"\n\n    houses = _get_houses_ruled(lagna, planet)\n    if not houses:\n        return \"neutral\"\n\n    has_kendra = any(h in KENDRA_HOUSES for h in houses)\n    has_trikona = any(h in TRIKONA_HOUSES for h in houses)\n    has_dusthana = any(h in DUSTHANA_HOUSES for h in houses)\n\n    if has_trikona and has_kendra:\n        return f\"strong_benefic ({'+'.join(str(h) for h in houses)} lord)\"\n    if has_trikona:\n        return f\"benefic ({'+'.join(str(h) for h in houses)} lord)\"\n    if has_kendra and not has_dusthana:\n        return f\"kendra_lord ({'+'.join(str(h) for h in houses)} lord)\"\n    if has_dusthana and not has_kendra and not has_trikona:\n        return f\"malefic ({'+'.join(str(h) for h in houses)} lord)\"\n    return f\"mixed ({'+'.join(str(h) for h in houses)} lord)\"\n\n\n# ── Neecha Bhanga ─────────────────────────────────────────────────────────────\n\ndef check_neecha_bhanga(chart: dict, planet: str) -> Optional[str]:\n    \"\"\"Check if debilitated planet has cancellation (Neecha Bhanga Raja Yoga).\"\"\"\n    planets = chart.get(\"planets\", {})\n    pdata = planets.get(planet, {})\n    sign = pdata.get(\"sign\", \"\")\n\n    if sign != DEBILITATION.get(planet):\n        return None  # Not debilitated\n\n    lagna = chart.get(\"lagna\", chart.get(\"ascendant\", \"\"))\n    cancellation_reasons = []"
+                }
+              }
+            }
+          ],
+          "status": "success",
+          "timestamp": "2026-03-31T12:24:22.313Z",
+          "resultDisplay": "Read lines 1-200 of 1028 from backend/chart_reasoning.py",
+          "description": "backend/chart_reasoning.py",
+          "displayName": "ReadFile",
+          "renderOutputAsMarkdown": true
+        }
+      ]
+    },
+    {
+      "id": "3ae748b5-d3d8-4066-bb5c-9fa45d79b5ce",
+      "timestamp": "2026-03-31T12:26:05.788Z",
+      "type": "gemini",
+      "content": "The `ChartReasoner` uses traditional Jyotish rules to interpret data for an LLM. Now, I'll examine `backend/deep_matrix/` to see how XGBoost and SHAP are integrated into the ML side.",
+      "thoughts": [],
+      "tokens": {
+        "input": 23866,
+        "output": 71,
+        "cached": 16260,
+        "thoughts": 96,
+        "tool": 0,
+        "total": 24033
+      },
+      "model": "gemini-3-flash-preview",
+      "toolCalls": [
+        {
+          "id": "v7s159td",
+          "name": "list_directory",
+          "args": {
+            "dir_path": "backend/deep_matrix/"
+          },
+          "result": [
+            {
+              "functionResponse": {
+                "id": "v7s159td",
+                "name": "list_directory",
+                "response": {
+                  "output": "Directory listing for /home/ubunutu/backend/deep_matrix:\n[DIR] __pycache__\n[DIR] augmented_data\n[DIR] extracted_knowledge\n[DIR] feedback_data\n[DIR] knowledge_extraction\n[DIR] models\n[DIR] rule_based_models\n__init__.py (6332 bytes)\nashtakavarga_features.py (8290 bytes)\naspect_features.py (11248 bytes)\nastro_data_generator.py (36775 bytes)\ncombustion_features.py (6706 bytes)\nconjunction_features.py (10639 bytes)\nconstants.py (13359 bytes)\ncontinuous_learning.py (18879 bytes)\ndasha_features.py (12441 bytes)\ndb_schema.sql (11234 bytes)\ndignity_features.py (6839 bytes)\ndispositor_features.py (9034 bytes)\ndivisional_features.py (10504 bytes)\nevent_api.py (13995 bytes)\nevent_service.py (13174 bytes)\nextended_divisional_features.py (11731 bytes)\nextended_transit_features.py (10846 bytes)\nextended_yoga_features.py (12185 bytes)\nfeature_extractor.py (25918 bytes)\nfeature_interpreter.py (29522 bytes)\nfeature_schema.py (39471 bytes)\nfeedback_bridge.py (19279 bytes)\nhouse_composite_features.py (9233 bytes)\nhouse_lord_features.py (8857 bytes)\nimproved_trainer.py (27068 bytes)\nkaraka_features.py (9308 bytes)\nlearning_loop.py (24532 bytes)\nnakshatra_features.py (12409 bytes)\noutcome_models.py (14852 bytes)\npattern_discovery.py (21977 bytes)\nplanet_features.py (4031 bytes)\nprediction_generator.py (20486 bytes)\nrelationship_features.py (18944 bytes)\nretrograde_features.py (7881 bytes)\nrule_based_labeling.py (24633 bytes)\nrule_validator.py (29810 bytes)\nshadbala_features.py (10263 bytes)\nstrength_composite_features.py (9678 bytes)\ntiming_features.py (10800 bytes)\ntrain_models.py (28200 bytes)\ntransit_features.py (11198 bytes)\nvedastro_dataset.py (18211 bytes)\nyoga_features.py (15982 bytes)"
+                }
+              }
+            }
+          ],
+          "status": "success",
+          "timestamp": "2026-03-31T12:26:05.856Z",
+          "resultDisplay": "Listed 50 item(s).",
+          "description": "backend/deep_matrix/",
+          "displayName": "ReadFolder",
+          "renderOutputAsMarkdown": true
+        }
+      ]
+    },
+    {
+      "id": "0530216b-1483-41dc-bcf8-802de9dbd334",
+      "timestamp": "2026-03-31T12:26:08.857Z",
+      "type": "gemini",
+      "content": "The feature extraction system is extensive, covering many astrological concepts. I'll now examine `backend/deep_matrix/feature_extractor.py`, `backend/deep_matrix/train_models.py`, and `feature_interpreter.py` to understand model building, training, and interpretation.",
+      "thoughts": [],
+      "tokens": {
+        "input": 24736,
+        "output": 145,
+        "cached": 16258,
+        "thoughts": 117,
+        "tool": 0,
+        "total": 24998
+      },
+      "model": "gemini-3-flash-preview",
+      "toolCalls": [
+        {
+          "id": "xpckt80l",
+          "name": "read_file",
+          "args": {
+            "file_path": "backend/deep_matrix/feature_extractor.py",
+            "start_line": 1,
+            "end_line": 150
+          },
+          "result": [
+            {
+              "functionResponse": {
+                "id": "xpckt80l",
+                "name": "read_file",
+                "response": {
+                  "output": "\nIMPORTANT: The file content has been truncated.\nStatus: Showing lines 1-150 of 630 total lines.\nAction: To read more of the file, you can use the 'start_line' and 'end_line' parameters in a subsequent 'read_file' call. For example, to read the next section of the file, use start_line: 151.\n\n--- FILE CONTENT (truncated) ---\n\"\"\"\nDeep Matrix Feature Extractor\n=============================\n\nMain orchestrator that extracts 2,500+ astrological features from a birth chart.\n\nThis module provides:\n- FeatureVector: Complete feature vector dataclass\n- DeepMatrixExtractor: Main extraction orchestrator\n\nFeature Groups (2,583 total):\n- Planet features: 63\n- Dignity features: 54\n- Combustion features: 32\n- Retrograde features: 21\n- Aspect features: 405\n- Conjunction features: 180\n- Dispositor features: 45\n- House lord features: 96\n- Karaka features: 50\n- Nakshatra features: 90\n- Yoga features: 200\n- Divisional features: 150\n- Shadbala features: 63\n- Ashtakavarga features: 84\n- Dasha features: 100\n- Transit features: 200\n- Extended Yoga features: 100\n- Extended Divisional features: 150\n- House Composite features: 100\n- Strength Composite features: 70\n- Extended Transit features: 100\n- Timing features: 50\n- Relationship features: 80 (VedAstro-inspired marriage/partnership analysis)\n\nUsage:\n    from backend.deep_matrix import DeepMatrixExtractor\n\n    extractor = DeepMatrixExtractor()\n    features = extractor.extract(chart_digest, target_date=event_date, dob=dob)\n\n    # Get full numpy array\n    vector = features.full_vector  # 2503 dimensional\n\n    # Get as dictionary for storage\n    data = features.to_dict()\n\"\"\"\n\nfrom typing import Dict, List, Optional\nfrom dataclasses import dataclass, field\nfrom datetime import datetime\nimport numpy as np\n\nfrom .constants import PLANETS, SIGNS, NAKSHATRAS\nfrom .feature_schema import get_schema\n\n# Import all feature extractors - Core (1833 features)\nfrom .planet_features import extract_planet_features\nfrom .dignity_features import extract_dignity_features\nfrom .combustion_features import extract_combustion_features\nfrom .retrograde_features import extract_retrograde_features\nfrom .aspect_features import extract_aspect_features\nfrom .conjunction_features import extract_conjunction_features\nfrom .dispositor_features import extract_dispositor_features\nfrom .house_lord_features import extract_house_lord_features\nfrom .karaka_features import extract_karaka_features\nfrom .nakshatra_features import extract_nakshatra_features\nfrom .yoga_features import extract_yoga_features\nfrom .divisional_features import extract_divisional_features\nfrom .shadbala_features import extract_shadbala_features\nfrom .ashtakavarga_features import extract_ashtakavarga_features\nfrom .dasha_features import extract_dasha_features\nfrom .transit_features import extract_transit_features\n\n# Import extended feature extractors (+670 features)\nfrom .extended_yoga_features import extract_extended_yoga_features\nfrom .extended_divisional_features import extract_extended_divisional_features\nfrom .house_composite_features import extract_house_composite_features\nfrom .strength_composite_features import extract_strength_composite_features\nfrom .extended_transit_features import extract_extended_transit_features\nfrom .timing_features import extract_timing_features\n\n# Import specialized feature extractors (+80 features)\nfrom .relationship_features import extract_relationship_features\n\n\n@dataclass\nclass FeatureVector:\n    \"\"\"\n    Complete feature vector for a chart at a point in time.\n\n    Contains all extracted features organized by category,\n    plus metadata for tracking and reproducibility.\n    \"\"\"\n\n    # Metadata\n    chart_id: str\n    extraction_time: datetime\n    target_date: datetime\n    extractor_version: str = \"2.1.0\"\n\n    # Core Feature groups (1833 features)\n    planet_features: np.ndarray = field(default_factory=lambda: np.array([]))       # 63\n    dignity_features: np.ndarray = field(default_factory=lambda: np.array([]))      # 54\n    combustion_features: np.ndarray = field(default_factory=lambda: np.array([]))   # 32\n    retrograde_features: np.ndarray = field(default_factory=lambda: np.array([]))   # 21\n    aspect_features: np.ndarray = field(default_factory=lambda: np.array([]))       # 405\n    conjunction_features: np.ndarray = field(default_factory=lambda: np.array([]))  # 180\n    dispositor_features: np.ndarray = field(default_factory=lambda: np.array([]))   # 45\n    house_lord_features: np.ndarray = field(default_factory=lambda: np.array([]))   # 96\n    karaka_features: np.ndarray = field(default_factory=lambda: np.array([]))       # 50\n    nakshatra_features: np.ndarray = field(default_factory=lambda: np.array([]))    # 90\n    yoga_features: np.ndarray = field(default_factory=lambda: np.array([]))         # 200\n    divisional_features: np.ndarray = field(default_factory=lambda: np.array([]))   # 150\n    shadbala_features: np.ndarray = field(default_factory=lambda: np.array([]))     # 63\n    ashtakavarga_features: np.ndarray = field(default_factory=lambda: np.array([])) # 84\n    dasha_features: np.ndarray = field(default_factory=lambda: np.array([]))        # 100\n    transit_features: np.ndarray = field(default_factory=lambda: np.array([]))      # 200\n\n    # Extended Feature groups (+670 features)\n    extended_yoga_features: np.ndarray = field(default_factory=lambda: np.array([]))       # 100\n    extended_divisional_features: np.ndarray = field(default_factory=lambda: np.array([])) # 150\n    house_composite_features: np.ndarray = field(default_factory=lambda: np.array([]))     # 100\n    strength_composite_features: np.ndarray = field(default_factory=lambda: np.array([]))  # 70\n    extended_transit_features: np.ndarray = field(default_factory=lambda: np.array([]))    # 100\n    timing_features: np.ndarray = field(default_factory=lambda: np.array([]))              # 50\n\n    # Specialized Feature groups (+80 features)\n    relationship_features: np.ndarray = field(default_factory=lambda: np.array([]))        # 80\n\n    @property\n    def full_vector(self) -> np.ndarray:\n        \"\"\"\n        Concatenate all features into single vector.\n\n        Returns:\n            numpy array with 2583 features\n        \"\"\"\n        arrays = [\n            # Core features (1833)\n            self.planet_features,\n            self.dignity_features,\n            self.combustion_features,\n            self.retrograde_features,\n            self.aspect_features,\n            self.conjunction_features,\n            self.dispositor_features,\n            self.house_lord_features,\n            self.karaka_features,\n            self.nakshatra_features,"
+                }
+              }
+            }
+          ],
+          "status": "success",
+          "timestamp": "2026-03-31T12:26:08.932Z",
+          "resultDisplay": "Read lines 1-150 of 630 from backend/deep_matrix/feature_extractor.py",
+          "description": "backend/.../feature_extractor.py",
+          "displayName": "ReadFile",
+          "renderOutputAsMarkdown": true
+        },
+        {
+          "id": "pldfdzhq",
+          "name": "read_file",
+          "args": {
+            "end_line": 150,
+            "start_line": 1,
+            "file_path": "backend/deep_matrix/feature_interpreter.py"
+          },
+          "result": [
+            {
+              "functionResponse": {
+                "id": "pldfdzhq",
+                "name": "read_file",
+                "response": {
+                  "output": "\nIMPORTANT: The file content has been truncated.\nStatus: Showing lines 1-150 of 702 total lines.\nAction: To read more of the file, you can use the 'start_line' and 'end_line' parameters in a subsequent 'read_file' call. For example, to read the next section of the file, use start_line: 151.\n\n--- FILE CONTENT (truncated) ---\n\"\"\"\nFeature Interpreter - Maps Features to Astrological Meanings\n=============================================================\n\nPhase D: Creates human-readable interpretations for ML features.\n\nThis module bridges the gap between:\n- Generic feature names (feature_352, feature_829)\n- Actual astrological meanings (Venus in 7th house, Jupiter aspect)\n\nThe interpreter:\n1. Maps feature indices to schema names\n2. Generates natural language descriptions\n3. Provides context for predictions\n4. Explains why a prediction was made\n\nExample:\n    feature_352 -> \"Venus_house\" -> \"Venus in 7th house\"\n    -> \"Venus, the natural significator of marriage, is placed in the\n       7th house of partnerships, indicating strong marriage potential\"\n\"\"\"\n\nfrom typing import Dict, List, Tuple, Optional, Any\nfrom dataclasses import dataclass\nimport re\n\n\n@dataclass\nclass FeatureInterpretation:\n    \"\"\"Complete interpretation of a feature.\"\"\"\n    index: int\n    name: str\n    group: str\n    short_description: str\n    detailed_description: str\n    astrological_significance: str\n    typical_range: Tuple[float, float]\n    positive_meaning: str\n    negative_meaning: str\n\n\nclass ComprehensiveFeatureInterpreter:\n    \"\"\"\n    Comprehensive interpreter for Deep Matrix features.\n\n    Provides multiple levels of interpretation:\n    1. Technical: feature_352 -> Venus_house\n    2. Descriptive: Venus is in house 7\n    3. Astrological: Marriage significator in partnership house\n    4. Predictive: Strong indication of marriage potential\n    \"\"\"\n\n    # Planet meanings\n    PLANET_MEANINGS = {\n        \"sun\": {\n            \"name\": \"Sun\",\n            \"sanskrit\": \"Surya\",\n            \"nature\": \"Soul, Self, Authority\",\n            \"significations\": [\"father\", \"government\", \"leadership\", \"health\", \"ego\", \"vitality\"],\n            \"positive\": \"Strong willpower, leadership ability, good health\",\n            \"negative\": \"Ego issues, conflicts with authority, health problems\"\n        },\n        \"moon\": {\n            \"name\": \"Moon\",\n            \"sanskrit\": \"Chandra\",\n            \"nature\": \"Mind, Emotions, Mother\",\n            \"significations\": [\"mother\", \"emotions\", \"mind\", \"public\", \"travel\", \"liquids\"],\n            \"positive\": \"Emotional stability, good mental health, popularity\",\n            \"negative\": \"Mood swings, anxiety, maternal relationship issues\"\n        },\n        \"mars\": {\n            \"name\": \"Mars\",\n            \"sanskrit\": \"Mangal/Kuja\",\n            \"nature\": \"Energy, Courage, Action\",\n            \"significations\": [\"siblings\", \"courage\", \"property\", \"surgery\", \"accidents\", \"sports\"],\n            \"positive\": \"High energy, courage, athletic ability, technical skills\",\n            \"negative\": \"Aggression, accidents, conflicts, surgical operations\"\n        },\n        \"mercury\": {\n            \"name\": \"Mercury\",\n            \"sanskrit\": \"Budha\",\n            \"nature\": \"Intellect, Communication, Business\",\n            \"significations\": [\"communication\", \"intellect\", \"business\", \"maternal uncle\", \"skin\"],\n            \"positive\": \"Sharp intellect, good communication, business acumen\",\n            \"negative\": \"Nervous disorders, speech issues, skin problems\"\n        },\n        \"jupiter\": {\n            \"name\": \"Jupiter\",\n            \"sanskrit\": \"Guru/Brihaspati\",\n            \"nature\": \"Wisdom, Fortune, Expansion\",\n            \"significations\": [\"wisdom\", \"fortune\", \"children\", \"higher education\", \"religion\", \"husband\"],\n            \"positive\": \"Wisdom, good fortune, children, spiritual growth\",\n            \"negative\": \"Overconfidence, weight issues, liver problems\"\n        },\n        \"venus\": {\n            \"name\": \"Venus\",\n            \"sanskrit\": \"Shukra\",\n            \"nature\": \"Love, Beauty, Luxury\",\n            \"significations\": [\"wife\", \"marriage\", \"luxury\", \"arts\", \"vehicles\", \"beauty\"],\n            \"positive\": \"Happy marriage, artistic talent, material comforts\",\n            \"negative\": \"Relationship problems, overindulgence, reproductive issues\"\n        },\n        \"saturn\": {\n            \"name\": \"Saturn\",\n            \"sanskrit\": \"Shani\",\n            \"nature\": \"Discipline, Karma, Delays\",\n            \"significations\": [\"longevity\", \"career\", \"discipline\", \"hardship\", \"servants\", \"chronic illness\"],\n            \"positive\": \"Discipline, longevity, career success through hard work\",\n            \"negative\": \"Delays, obstacles, chronic health issues, depression\"\n        },\n        \"rahu\": {\n            \"name\": \"Rahu\",\n            \"sanskrit\": \"Rahu (North Node)\",\n            \"nature\": \"Obsession, Foreign, Unconventional\",\n            \"significations\": [\"foreign\", \"obsession\", \"technology\", \"sudden events\", \"illusion\"],\n            \"positive\": \"Foreign success, technological skills, unconventional success\",\n            \"negative\": \"Confusion, addiction, sudden downfalls, deception\"\n        },\n        \"ketu\": {\n            \"name\": \"Ketu\",\n            \"sanskrit\": \"Ketu (South Node)\",\n            \"nature\": \"Spirituality, Detachment, Past\",\n            \"significations\": [\"spirituality\", \"past life\", \"liberation\", \"loss\", \"mysticism\"],\n            \"positive\": \"Spiritual wisdom, intuition, liberation\",\n            \"negative\": \"Losses, accidents, mysterious ailments\"\n        }\n    }\n\n    # House meanings\n    HOUSE_MEANINGS = {\n        1: {\n            \"name\": \"1st House (Lagna/Ascendant)\",\n            \"domain\": \"Self, Body, Personality\",\n            \"significations\": [\"self\", \"personality\", \"physical body\", \"appearance\", \"head\", \"beginnings\"],\n            \"natural_ruler\": \"Mars (Aries)\"\n        },\n        2: {\n            \"name\": \"2nd House (Dhana Bhava)\",\n            \"domain\": \"Wealth, Family, Speech\",\n            \"significations\": [\"wealth\", \"family\", \"speech\", \"food\", \"right eye\", \"face\"],\n            \"natural_ruler\": \"Venus (Taurus)\"\n        },\n        3: {\n            \"name\": \"3rd House (Sahaja Bhava)\",\n            \"domain\": \"Siblings, Courage, Communication\",\n            \"significations\": [\"siblings\", \"courage\", \"communication\", \"short travels\", \"arms\", \"skills\"],\n            \"natural_ruler\": \"Mercury (Gemini)\"\n        },\n        4: {\n            \"name\": \"4th House (Sukha Bhava)\","
+                }
+              }
+            }
+          ],
+          "status": "success",
+          "timestamp": "2026-03-31T12:26:08.932Z",
+          "resultDisplay": "Read lines 1-150 of 702 from backend/deep_matrix/feature_interpreter.py",
+          "description": "backend/.../feature_interpreter.py",
+          "displayName": "ReadFile",
+          "renderOutputAsMarkdown": true
+        }
+      ]
+    },
+    {
+      "id": "432b1386-82cd-4eaa-a317-4157ddc97582",
+      "timestamp": "2026-03-31T12:26:11.740Z",
+      "type": "gemini",
+      "content": "The Deep Matrix system's structure enables explainable AI through its mapping of ML features to astrological meanings. I'll now examine `backend/contextual_rag.py` to understand the Knowledge RAG system.",
+      "thoughts": [],
+      "tokens": {
+        "input": 28507,
+        "output": 83,
+        "cached": 24397,
+        "thoughts": 72,
+        "tool": 0,
+        "total": 28662
+      },
+      "model": "gemini-3-flash-preview",
+      "toolCalls": [
+        {
+          "id": "8juhgdo5",
+          "name": "read_file",
+          "args": {
+            "file_path": "backend/contextual_rag.py",
+            "end_line": 150,
+            "start_line": 1
+          },
+          "result": [
+            {
+              "functionResponse": {
+                "id": "8juhgdo5",
+                "name": "read_file",
+                "response": {
+                  "output": "\nIMPORTANT: The file content has been truncated.\nStatus: Showing lines 1-150 of 861 total lines.\nAction: To read more of the file, you can use the 'start_line' and 'end_line' parameters in a subsequent 'read_file' call. For example, to read the next section of the file, use start_line: 151.\n\n--- FILE CONTENT (truncated) ---\n\"\"\"\nContextual RAG — The Reasoning Layer for JyotishAI Reports.\n\n7-phase pipeline per topic:\n  1. ANCHOR: Compute dominant factors + life state → narrative anchor\n  2. RETRIEVE: Chart-specific Qdrant queries (rules + PDF chunks)\n  3. RANK+FILTER: Dasha-weighted ranking + noise suppression + life-stage filter\n  4. REASON: Conflict resolution + meta-confidence check\n  5. TRANSLATE: Multi-layer event model + negative predictions + intensity\n  6. TIME: Event window narrowing + transition effects\n  7. FORMAT: Reasoning scaffold for LLM\n\nUsage:\n    retriever = get_contextual_retriever()\n    knowledge = retriever.fetch(chart, \"career\", dasha_data, life_context)\n    # knowledge.scaffold → inject into LLM prompt\n\"\"\"\n\nimport logging\nimport os\nfrom typing import Dict, List, Tuple, Optional\nfrom dataclasses import dataclass, field\n\nlogger = logging.getLogger(__name__)\n\n# ── Constants ─────────────────────────────────────────────────────────────────\n\nSIGN_LORDS = {\n    \"Aries\": \"Mars\", \"Taurus\": \"Venus\", \"Gemini\": \"Mercury\", \"Cancer\": \"Moon\",\n    \"Leo\": \"Sun\", \"Virgo\": \"Mercury\", \"Libra\": \"Venus\", \"Scorpio\": \"Mars\",\n    \"Sagittarius\": \"Jupiter\", \"Capricorn\": \"Saturn\", \"Aquarius\": \"Saturn\", \"Pisces\": \"Jupiter\"\n}\nSIGN_ORDER = [\"Aries\", \"Taurus\", \"Gemini\", \"Cancer\", \"Leo\", \"Virgo\",\n              \"Libra\", \"Scorpio\", \"Sagittarius\", \"Capricorn\", \"Aquarius\", \"Pisces\"]\n\nTOPIC_HOUSES = {\n    \"career\": [10, 6, 2, 11], \"marriage\": [7, 2, 11], \"wealth\": [2, 11, 5, 9],\n    \"children\": [5, 9], \"health\": [1, 6, 8], \"education\": [4, 5, 9],\n    \"spiritual\": [9, 12], \"career_peak\": [10, 6], \"wealth_accumulation\": [2, 11],\n    \"children_welfare\": [5, 9], \"career_preparation\": [10, 4], \"personality_development\": [1, 5],\n    \"career_growth\": [10, 11], \"wealth_building\": [2, 11],\n}\nTOPIC_KARAKAS = {\n    \"career\": [\"Sun\", \"Saturn\", \"Mercury\"], \"marriage\": [\"Venus\", \"Jupiter\"],\n    \"wealth\": [\"Jupiter\", \"Venus\", \"Mercury\"], \"children\": [\"Jupiter\"],\n    \"health\": [\"Sun\", \"Moon\"], \"education\": [\"Mercury\", \"Jupiter\"],\n}\n\n# ── Life State Inference ──────────────────────────────────────────────────────\n\nDASHA_LIFE_STATES = {\n    \"Rahu\": {\n        \"youth\": {\"state\": \"exploration_confusion\", \"desc\": \"restless exploration, multiple interests, identity seeking\",\n                  \"emotional\": \"uncertain, curious, anxious about direction\"},\n        \"middle\": {\"state\": \"unconventional_push\", \"desc\": \"career obsession, foreign opportunities, sudden shifts\",\n                   \"emotional\": \"driven, impatient, risk-taking\"},\n        \"mature\": {\"state\": \"legacy_innovation\", \"desc\": \"building through unconventional means\",\n                   \"emotional\": \"defiant, visionary\"},\n    },\n    \"Moon\": {\n        \"youth\": {\"state\": \"emotional_development\", \"desc\": \"emotional sensitivity, relationship focus, creative awakening\",\n                  \"emotional\": \"sensitive, attachment-seeking, moody\"},\n        \"middle\": {\"state\": \"nurturing_phase\", \"desc\": \"home/family priority, public-facing, property focus\",\n                   \"emotional\": \"protective, empathetic, stable-seeking\"},\n        \"mature\": {\"state\": \"emotional_wisdom\", \"desc\": \"nurturing others, health awareness\",\n                   \"emotional\": \"wise, compassionate, settled\"},\n    },\n    \"Saturn\": {\n        \"youth\": {\"state\": \"early_responsibility\", \"desc\": \"forced maturity, heavy duties, delayed gratification\",\n                  \"emotional\": \"burdened, disciplined, serious beyond age\"},\n        \"middle\": {\"state\": \"authority_building\", \"desc\": \"career consolidation, structural achievements\",\n                   \"emotional\": \"focused, patient, sometimes lonely\"},\n        \"mature\": {\"state\": \"wisdom_harvest\", \"desc\": \"legacy, spiritual grounding, mentorship\",\n                   \"emotional\": \"peaceful, detached, authoritative\"},\n    },\n    \"Jupiter\": {\n        \"youth\": {\"state\": \"educational_expansion\", \"desc\": \"academic growth, mentor figures, optimism\",\n                  \"emotional\": \"hopeful, philosophically curious\"},\n        \"middle\": {\"state\": \"wealth_wisdom\", \"desc\": \"financial growth, children, teaching, spiritual deepening\",\n                   \"emotional\": \"generous, principled, expansive\"},\n        \"mature\": {\"state\": \"guru_phase\", \"desc\": \"advisory roles, philanthropy, knowledge sharing\",\n                   \"emotional\": \"benevolent, contented\"},\n    },\n    \"Mars\": {\n        \"youth\": {\"state\": \"competitive_drive\", \"desc\": \"high energy, sports/tech, competitive spirit\",\n                  \"emotional\": \"impatient, action-craving, confident\"},\n        \"middle\": {\"state\": \"property_career_push\", \"desc\": \"property acquisition, leadership assertion\",\n                   \"emotional\": \"aggressive, decisive, territorial\"},\n        \"mature\": {\"state\": \"physical_independence\", \"desc\": \"health focus, independence, decisive action\",\n                   \"emotional\": \"direct, no-nonsense\"},\n    },\n    \"Mercury\": {\n        \"youth\": {\"state\": \"intellectual_awakening\", \"desc\": \"academic excellence, communication skills, business ideas\",\n                  \"emotional\": \"curious, analytical, restless mind\"},\n        \"middle\": {\"state\": \"business_communication\", \"desc\": \"entrepreneurship, IT career, writing/teaching\",\n                   \"emotional\": \"calculating, versatile, adaptable\"},\n        \"mature\": {\"state\": \"advisory_mentorship\", \"desc\": \"consulting, financial planning, teaching\",\n                   \"emotional\": \"measured, wise in speech\"},\n    },\n    \"Venus\": {\n        \"youth\": {\"state\": \"romantic_creative\", \"desc\": \"romantic exploration, artistic expression, social popularity\",\n                  \"emotional\": \"loving, pleasure-seeking, idealistic\"},\n        \"middle\": {\"state\": \"relationship_luxury\", \"desc\": \"marriage stability, comfort building, artistic achievement\",\n                   \"emotional\": \"harmonious, indulgent, beauty-seeking\"},\n        \"mature\": {\"state\": \"aesthetic_refinement\", \"desc\": \"partnership harmony, cultural engagement\",\n                   \"emotional\": \"refined, peaceful, satisfied\"},\n    },\n    \"Sun\": {\n        \"youth\": {\"state\": \"confidence_building\", \"desc\": \"identity formation, father influence, leadership emergence\",\n                  \"emotional\": \"proud, self-defining, authority-seeking\"},\n        \"middle\": {\"state\": \"career_authority\", \"desc\": \"public recognition, government connections, leadership\",\n                   \"emotional\": \"confident, commanding, visible\"},\n        \"mature\": {\"state\": \"spiritual_authority\", \"desc\": \"legacy, vitality focus, wisdom sharing\",\n                   \"emotional\": \"dignified, generous, self-assured\"},\n    },\n    \"Ketu\": {\n        \"youth\": {\"state\": \"direction_confusion\", \"desc\": \"confusion about purpose, spiritual pull, academic disruption\",\n                  \"emotional\": \"detached, confused, introspective\"},\n        \"middle\": {\"state\": \"career_detachment\", \"desc\": \"letting go, past karma resolution, unexpected turns\",\n                   \"emotional\": \"surrendering, minimalist, searching\"},\n        \"mature\": {\"state\": \"liberation_path\", \"desc\": \"spiritual liberation, mystical experiences\",\n                   \"emotional\": \"transcendent, indifferent to material\"},\n    },\n}\n\n\ndef infer_life_state(age: int, md_lord: str, ad_lord: str) -> Dict:\n    bracket = \"youth\" if age < 30 else \"middle\" if age < 55 else \"mature\"\n    md_state = DASHA_LIFE_STATES.get(md_lord, {}).get(bracket, {})\n    ad_state = DASHA_LIFE_STATES.get(ad_lord, {}).get(bracket, {})\n    return {\n        \"age\": age,\n        \"bracket\": bracket,\n        \"md_state\": md_state.get(\"state\", \"transitional\"),\n        \"md_description\": md_state.get(\"desc\", \"\"),\n        \"md_emotional\": md_state.get(\"emotional\", \"\"),\n        \"ad_state\": ad_state.get(\"state\", \"\"),\n        \"ad_description\": ad_state.get(\"desc\", \"\"),\n        \"ad_emotional\": ad_state.get(\"emotional\", \"\"),\n        \"combined\": f\"{md_lord} MD ({md_state.get('desc', '')}) + {ad_lord} AD ({ad_state.get('desc', '')})\",\n    }\n\n\n# ── Narrative Anchor ──────────────────────────────────────────────────────────\n\nANCHOR_MODES = {\n    \"career\": \"practical\", \"career_peak\": \"practical\", \"career_growth\": \"practical\",\n    \"career_preparation\": \"practical\", \"wealth\": \"practical\", \"wealth_accumulation\": \"practical\",\n    \"wealth_building\": \"practical\", \"education\": \"practical\", \"health\": \"practical\",\n    \"marriage\": \"psychological\", \"children\": \"predictive\", \"children_welfare\": \"predictive\","
+                }
+              }
+            }
+          ],
+          "status": "success",
+          "timestamp": "2026-03-31T12:26:11.846Z",
+          "resultDisplay": "Read lines 1-150 of 861 from backend/contextual_rag.py",
+          "description": "backend/contextual_rag.py",
+          "displayName": "ReadFile",
+          "renderOutputAsMarkdown": true
+        }
+      ]
+    },
+    {
+      "id": "3a9df3ec-040b-494a-8e9b-db5ea9f6c41c",
+      "timestamp": "2026-03-31T12:26:15.620Z",
+      "type": "gemini",
+      "content": "The RAG system is a sophisticated \"Contextual RAG\" with a 7-phase reasoning pipeline, going far beyond simple vector search. I'll now examine `frontend/src/` to see how these backend features are presented to the user.",
+      "thoughts": [],
+      "tokens": {
+        "input": 31133,
+        "output": 74,
+        "cached": 24524,
+        "thoughts": 154,
+        "tool": 0,
+        "total": 31361
+      },
+      "model": "gemini-3-flash-preview",
+      "toolCalls": [
+        {
+          "id": "wcr3zytp",
+          "name": "list_directory",
+          "args": {
+            "dir_path": "frontend/src/"
+          },
+          "result": [
+            {
+              "functionResponse": {
+                "id": "wcr3zytp",
+                "name": "list_directory",
+                "response": {
+                  "output": "Directory listing for /home/ubunutu/frontend/src:\n[DIR] components\n[DIR] hooks\n[DIR] lib\n[DIR] screens\nApp.jsx (2812 bytes)\nindex.css (5442 bytes)\nmain.jsx (234 bytes)\nstore.js (3505 bytes)"
+                }
+              }
+            }
+          ],
+          "status": "success",
+          "timestamp": "2026-03-31T12:26:15.676Z",
+          "resultDisplay": "Listed 8 item(s).",
+          "description": "frontend/src/",
+          "displayName": "ReadFolder",
+          "renderOutputAsMarkdown": true
+        }
+      ]
+    },
+    {
+      "id": "0988c384-29a1-41d1-bb78-25f948133f24",
+      "timestamp": "2026-03-31T12:26:18.031Z",
+      "type": "gemini",
+      "content": "I'll check `frontend/src/screens/` and `frontend/src/components/` to get a handle on the UI.",
+      "thoughts": [],
+      "tokens": {
+        "input": 31296,
+        "output": 75,
+        "cached": 24397,
+        "thoughts": 27,
+        "tool": 0,
+        "total": 31398
+      },
+      "model": "gemini-3-flash-preview",
+      "toolCalls": [
+        {
+          "id": "ivnmbwpi",
+          "name": "list_directory",
+          "args": {
+            "dir_path": "frontend/src/screens/"
+          },
+          "result": [
+            {
+              "functionResponse": {
+                "id": "ivnmbwpi",
+                "name": "list_directory",
+                "response": {
+                  "output": "Directory listing for /home/ubunutu/frontend/src/screens:\nBirthEntry.jsx (32156 bytes)\nChartScreen.jsx (83032 bytes)\nFeedbackScreen.jsx (11761 bytes)\nForecastScreen.jsx (12944 bytes)\nHomeDashboard.jsx (17994 bytes)\nIntelligentReportScreen.jsx (19241 bytes)\nNadiSession.jsx (41980 bytes)\nNameAnalysisScreen.jsx (25119 bytes)\nOracleSession.jsx (20896 bytes)\nReportsScreen.jsx (29755 bytes)\nRetrospectiveScreen.jsx (11077 bytes)"
+                }
+              }
+            }
+          ],
+          "status": "success",
+          "timestamp": "2026-03-31T12:26:18.164Z",
+          "resultDisplay": "Listed 11 item(s).",
+          "description": "frontend/src/screens/",
+          "displayName": "ReadFolder",
+          "renderOutputAsMarkdown": true
+        },
+        {
+          "id": "yfjpuhql",
+          "name": "list_directory",
+          "args": {
+            "dir_path": "frontend/src/components/"
+          },
+          "result": [
+            {
+              "functionResponse": {
+                "id": "yfjpuhql",
+                "name": "list_directory",
+                "response": {
+                  "output": "Directory listing for /home/ubunutu/frontend/src/components:\nAIObservationProbe.jsx (7715 bytes)\nBodyTypeDiagram.jsx (7139 bytes)\nBTRChatInterface.jsx (22250 bytes)\nChartVisualization.jsx (9663 bytes)\nConfidenceExplainer.jsx (13141 bytes)\nDashaPeriodCard.jsx (8790 bytes)\nDeepMatrixScoreCard.jsx (7964 bytes)\nErrorBoundary.jsx (3083 bytes)\nEventTimelineForm.jsx (12744 bytes)\nFaceShapeDiagram.jsx (5459 bytes)\nForecastTimeline.jsx (11044 bytes)\nIntelligentFeedback.jsx (31320 bytes)\nNadiTrustMeter.jsx (7676 bytes)\nNav.jsx (3059 bytes)\nPredictionCard.jsx (8706 bytes)\nResearchValidation.jsx (21646 bytes)\nTemporalChapterCard.jsx (13797 bytes)\nTrustMeter.jsx (3301 bytes)\nVedicLoader.jsx (1921 bytes)\nVedicTheme.jsx (1930 bytes)"
+                }
+              }
+            }
+          ],
+          "status": "success",
+          "timestamp": "2026-03-31T12:26:18.164Z",
+          "resultDisplay": "Listed 20 item(s).",
+          "description": "frontend/src/components/",
+          "displayName": "ReadFolder",
+          "renderOutputAsMarkdown": true
+        }
+      ]
+    },
+    {
+      "id": "b14fd47d-8762-4e6d-9e41-3be062b937bd",
+      "timestamp": "2026-03-31T12:26:20.532Z",
+      "type": "gemini",
+      "content": "The frontend's specialized components align with the \"Zero-form UX\" philosophy. I'll now examine `frontend/src/store.js` to understand the state management.",
+      "thoughts": [],
+      "tokens": {
+        "input": 31866,
+        "output": 61,
+        "cached": 24386,
+        "thoughts": 104,
+        "tool": 0,
+        "total": 32031
+      },
+      "model": "gemini-3-flash-preview",
+      "toolCalls": [
+        {
+          "id": "adyo83o3",
+          "name": "read_file",
+          "args": {
+            "file_path": "frontend/src/store.js"
+          },
+          "result": [
+            {
+              "functionResponse": {
+                "id": "adyo83o3",
+                "name": "read_file",
+                "response": {
+                  "output": "import { create } from 'zustand'\nimport { persist } from 'zustand/middleware'\n\nconst generateSessionId = () => `session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`\n\nexport const useStore = create(\n  persist(\n    (set, get) => ({\n      sessionId: generateSessionId(),\n      trustScore: 0,\n      hasChart: false,\n      chartDigest: null,\n      svg: null,\n      birthData: null,\n      observableProfile: null,\n      eventsCount: 0,\n      patternsCount: 0,\n      predictions: [],\n      lifeReport: null,\n      btrResult: null,\n      isRectified: false,\n      researchFindings: null,\n      currentScreen: 'birth',\n      isLoading: false,\n      streamingText: '',\n      isStreaming: false,\n\n      setTrustScore: (score) => set({ trustScore: score }),\n      setChart: (chartDigest, svg) => set({ chartDigest, svg, hasChart: true }),\n      setBirthData: (birthData) => set({ birthData }),\n      setBTRResult: (btrResult) => set({ btrResult, isRectified: !!btrResult }),\n      setResearchFindings: (findings) => set({ researchFindings: findings }),\n      applyRectification: (rectifiedTime, newChart) => set((s) => ({\n        chartDigest: newChart || s.chartDigest,\n        birthData: s.birthData ? { ...s.birthData, tob: rectifiedTime, tob_original: s.birthData.tob } : s.birthData,\n        lifeReport: null,  // Invalidate cached report — must regenerate with rectified chart\n        isRectified: true,\n      })),\n      setObservableProfile: (profile) => set({ observableProfile: profile }),\n      setCurrentScreen: (screen) => set({ currentScreen: screen }),\n      setLoading: (isLoading) => set({ isLoading }),\n      setStreamingText: (text) => set({ streamingText: text }),\n      setIsStreaming: (isStreaming) => set({ isStreaming }),\n      addPrediction: (pred) => set((s) => ({ predictions: [pred, ...s.predictions] })),\n      setPredictions: (predictions) => set({ predictions }),\n      setLifeReport: (lifeReport) => set({ lifeReport }),\n      incrementEvents: () => set((s) => ({ eventsCount: s.eventsCount + 1 })),\n      incrementPatterns: () => set((s) => ({ patternsCount: s.patternsCount + 1 })),\n\n      resetSession: () => set({\n        sessionId: generateSessionId(),\n        trustScore: 0,\n        hasChart: false,\n        chartDigest: null,\n        svg: null,\n        birthData: null,\n        observableProfile: null,\n        eventsCount: 0,\n        patternsCount: 0,\n        predictions: [],\n        lifeReport: null,\n        btrResult: null,\n        isRectified: false,\n        researchFindings: null,\n        currentScreen: 'birth'\n      }),\n\n      hydrateFromServer: (state) => set({\n        trustScore: state.trust_score || 0,\n        hasChart: state.has_chart || false,\n        chartDigest: state.chart_digest || null,\n        svg: state.svg || null,\n        birthData: state.birth_data || null,\n        observableProfile: state.observable_profile || null,\n        eventsCount: state.events_count || 0,\n        patternsCount: state.patterns_count || 0\n      })\n    }),\n    {\n      name: 'jyotishai-store',\n      partialize: (state) => ({\n        sessionId: state.sessionId,\n        trustScore: state.trustScore,\n        hasChart: state.hasChart,\n        chartDigest: state.chartDigest,\n        svg: state.svg,\n        birthData: state.birthData,\n        lifeReport: state.lifeReport,\n        btrResult: state.btrResult,\n        isRectified: state.isRectified,\n        researchFindings: state.researchFindings,\n        currentScreen: state.currentScreen\n      })\n    }\n  )\n)\n"
+                }
+              }
+            }
+          ],
+          "status": "success",
+          "timestamp": "2026-03-31T12:26:20.579Z",
+          "resultDisplay": "",
+          "description": "frontend/src/store.js",
+          "displayName": "ReadFile",
+          "renderOutputAsMarkdown": true
+        }
+      ]
+    },
+    {
+      "id": "5674606c-7577-42c4-9750-d3c76b269cdd",
+      "timestamp": "2026-03-31T12:34:18.960Z",
+      "type": "gemini",
+      "content": "I've got a solid grasp of the architecture, including the state management and core systems. Now, I'll review the `Makefile` and `requirements.txt` to understand the environment and dependencies before I finalize my audit across architecture, the astrological engine, AI/ML integration, UX, and infrastructure.",
+      "thoughts": [
+        {
+          "subject": "Analyzing State Management",
+          "description": "I've determined that `zustand` with persistence is a solid pick. It addresses the key requirement for this application, ensuring session state continuity across page refreshes, making it suitable for a zero-form UX. I'm now gathering more specific data to explore its particular implementation.",
+          "timestamp": "2026-03-31T12:34:16.678Z"
+        }
+      ],
+      "tokens": {
+        "input": 33093,
+        "output": 101,
+        "cached": 32512,
+        "thoughts": 221,
+        "tool": 0,
+        "total": 33415
+      },
+      "model": "gemini-3-flash-preview",
+      "toolCalls": [
+        {
+          "id": "yo9gk3r3",
+          "name": "read_file",
+          "args": {
+            "file_path": "Makefile"
+          },
+          "result": [
+            {
+              "functionResponse": {
+                "id": "yo9gk3r3",
+                "name": "read_file",
+                "response": {
+                  "output": "# JyotishAI Makefile\n# Local development commands (no Docker)\n\n.PHONY: help setup start stop status test db-shell db-create backend frontend install\n\n# Default target\nhelp:\n\t@echo \"JyotishAI Local Development Commands\"\n\t@echo \"=====================================\"\n\t@echo \"\"\n\t@echo \"Setup:\"\n\t@echo \"  make setup        - Install all local services (requires sudo)\"\n\t@echo \"  make install      - Install Python + Node dependencies\"\n\t@echo \"  make db-create    - Create database and user\"\n\t@echo \"\"\n\t@echo \"Running:\"\n\t@echo \"  make start        - Start all services (postgres, redis, qdrant)\"\n\t@echo \"  make stop         - Stop all services\"\n\t@echo \"  make status       - Check service status\"\n\t@echo \"  make backend      - Run backend dev server (port 8000)\"\n\t@echo \"  make frontend     - Run frontend dev server (port 5000)\"\n\t@echo \"  make dev          - Run backend + frontend together\"\n\t@echo \"\"\n\t@echo \"Database:\"\n\t@echo \"  make db-shell     - PostgreSQL shell\"\n\t@echo \"  make db-backup    - Backup database\"\n\t@echo \"  make db-reset     - Drop and recreate database\"\n\t@echo \"\"\n\t@echo \"Testing:\"\n\t@echo \"  make test         - Run all tests\"\n\t@echo \"  make test-phase1  - Run phase 1 tests\"\n\t@echo \"  make test-e2e     - Run E2E tests\"\n\n# Setup: install system services\nsetup:\n\tsudo bash setup-local.sh\n\n# Install app dependencies\ninstall:\n\tpip install -r requirements.txt\n\tcd frontend && npm install\n\n# Start local services\nstart:\n\t@echo \"Starting services...\"\n\tsudo systemctl start postgresql\n\tsudo systemctl start redis-server\n\t@if [ -f \"$$HOME/.local/bin/qdrant\" ]; then \\\n\t\techo \"Starting Qdrant...\"; \\\n\t\tcd $$HOME/.local/share/qdrant && $$HOME/.local/bin/qdrant --config-path $$HOME/.local/share/qdrant/config.yaml > /tmp/qdrant.log 2>&1 & \\\n\t\techo \"Qdrant PID: $$!\"; \\\n\telse \\\n\t\techo \"Qdrant not installed. Run 'make setup' first.\"; \\\n\tfi\n\t@echo \"Services started.\"\n\n# Stop local services\nstop:\n\t@echo \"Stopping services...\"\n\tsudo systemctl stop postgresql\n\tsudo systemctl stop redis-server\n\t@pkill -f \"qdrant --storage-path\" 2>/dev/null || true\n\t@echo \"Services stopped.\"\n\n# Check service status\nstatus:\n\t@echo \"=== PostgreSQL ===\"\n\t@pg_isready -h localhost 2>/dev/null && echo \"  Running\" || echo \"  Not running\"\n\t@echo \"=== Redis ===\"\n\t@redis-cli ping 2>/dev/null && echo \"  Running\" || echo \"  Not running\"\n\t@echo \"=== Qdrant ===\"\n\t@curl -sf http://localhost:6333/healthz >/dev/null 2>&1 && echo \"  Running\" || echo \"  Not running\"\n\n# Run backend\nbackend:\n\tcd backend && python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload\n\n# Run frontend\nfrontend:\n\tcd frontend && npm run dev\n\n# Run both backend and frontend\ndev:\n\tbash start.sh\n\n# Database management\ndb-shell:\n\tpsql -h localhost -U jyotishai -d jyotishai\n\ndb-create:\n\tsudo -u postgres psql -c \"CREATE USER jyotishai WITH PASSWORD 'jyotishai_local_dev';\" 2>/dev/null || true\n\tsudo -u postgres psql -c \"CREATE DATABASE jyotishai OWNER jyotishai;\" 2>/dev/null || true\n\tsudo -u postgres psql -c \"GRANT ALL PRIVILEGES ON DATABASE jyotishai TO jyotishai;\"\n\ndb-backup:\n\t@mkdir -p backups\n\tpg_dump -h localhost -U jyotishai jyotishai > backups/jyotishai_$$(date +%Y%m%d_%H%M%S).sql\n\t@echo \"Database backup created in backups/\"\n\ndb-reset:\n\t@echo \"WARNING: This will drop and recreate the jyotishai database!\"\n\t@read -p \"Continue? [y/N] \" confirm && [ \"$$confirm\" = \"y\" ] || exit 1\n\tsudo -u postgres psql -c \"DROP DATABASE IF EXISTS jyotishai;\"\n\tsudo -u postgres psql -c \"CREATE DATABASE jyotishai OWNER jyotishai;\"\n\t@echo \"Database reset complete.\"\n\n# Testing\ntest:\n\tcd backend && pytest ../tests/ -v\n\ntest-phase1:\n\tcd backend && pytest ../tests/test_phase1.py -v\n\ntest-e2e:\n\tcd backend && pytest ../tests/test_intelligent_horoscope_e2e.py -v\n"
+                }
+              }
+            }
+          ],
+          "status": "success",
+          "timestamp": "2026-03-31T12:34:19.056Z",
+          "resultDisplay": "",
+          "description": "Makefile",
+          "displayName": "ReadFile",
+          "renderOutputAsMarkdown": true
+        },
+        {
+          "id": "k3nztusq",
+          "name": "read_file",
+          "args": {
+            "file_path": "requirements.txt"
+          },
+          "result": [
+            {
+              "functionResponse": {
+                "id": "k3nztusq",
+                "name": "read_file",
+                "response": {
+                  "output": "# JyotishAI Backend Requirements\n\n# Web Framework\nfastapi>=0.109.0\nuvicorn[standard]>=0.27.0\npython-multipart>=0.0.6\n\n# Database\nasyncpg>=0.29.0\npsycopg2-binary>=2.9.9\nsqlalchemy>=2.0.25\n\n# HTTP Client\nhttpx>=0.26.0\naiohttp>=3.9.0\n\n# Data Validation\npydantic>=2.5.0\npydantic-settings>=2.1.0\n\n# LLM Providers\nopenai>=1.10.0\nanthropic>=0.18.0\n\n# Vector Database & Embeddings\nqdrant-client>=1.7.0\nsentence-transformers>=2.3.0\n\n# RAG & Search\nllama-index>=0.10.0\ntavily-python>=0.3.0\n\n# Swiss Ephemeris for calculations\npyswisseph>=2.10.0\n\n# Caching\nredis>=5.0.0\n\n# Utilities\npython-dotenv>=1.0.0\nnumpy>=1.26.0\npandas>=2.2.0\n\n# Deep Matrix ML Pipeline\nscikit-learn>=1.4.0\nxgboost>=2.0.0\nshap>=0.44.0\njoblib>=1.3.0\n\n# HuggingFace Datasets (VedAstro integration)\ndatasets>=2.16.0\nhuggingface-hub>=0.20.0\n\n# Date/Time handling\npython-dateutil>=2.8.2\npytz>=2024.1\n\n# Testing (dev)\npytest>=8.0.0\npytest-asyncio>=0.23.0\npytest-cov>=4.1.0\n\n# Logging\nstructlog>=24.1.0\n"
+                }
+              }
+            }
+          ],
+          "status": "success",
+          "timestamp": "2026-03-31T12:34:19.056Z",
+          "resultDisplay": "",
+          "description": "requirements.txt",
+          "displayName": "ReadFile",
+          "renderOutputAsMarkdown": true
+        }
+      ]
+    },
+    {
+      "id": "254403fe-ddb2-4f6e-914b-c82bd6437eb6",
+      "timestamp": "2026-03-31T12:34:31.843Z",
+      "type": "error",
+      "content": "[API Error: You have exhausted your daily quota on this model.]"
+    },
+    {
+      "id": "8782be7a-0394-4729-8bb0-2f8c126283d9",
+      "timestamp": "2026-03-31T12:34:31.845Z",
+      "type": "info",
+      "content": "This request failed. Press F12 for diagnostics, or run /settings and change \"Error Verbosity\" to full for full details."
+    },
+    {
+      "id": "4caca954-0919-4c64-93c1-7b8aedcd4cd8",
+      "timestamp": "2026-03-31T12:35:09.907Z",
+      "type": "user",
+      "content": [
+        {
+          "text": "what is this app what are features what is build yet build and integrate"
+        }
+      ]
+    },
+    {
+      "id": "e9904fc1-aead-4051-9d01-3dd673494339",
+      "timestamp": "2026-03-31T12:35:14.781Z",
+      "type": "error",
+      "content": "[API Error: You have exhausted your daily quota on this model.]"
+    },
+    {
+      "id": "f969f646-5f33-4227-ad17-9d20582905a0",
+      "timestamp": "2026-03-31T12:35:14.783Z",
+      "type": "info",
+      "content": "This request failed. Press F12 for diagnostics, or run /settings and change \"Error Verbosity\" to full for full details."
+    },
+    {
+      "id": "791b1d79-964c-4d77-b2ae-0502ccb93c4f",
+      "timestamp": "2026-03-31T12:39:22.964Z",
+      "type": "user",
+      "content": [
+        {
+          "text": "my email id ponnamramcharan@gmail.com is ai pro account but some reason not able login why"
+        }
+      ]
+    },
+    {
+      "id": "217eae4a-c9cf-4e71-aec9-9154dc3dca96",
+      "timestamp": "2026-03-31T12:39:28.981Z",
+      "type": "error",
+      "content": "[API Error: You have exhausted your daily quota on this model.]"
+    },
+    {
+      "id": "6434ec8d-149c-4810-8344-11f9d1eaf5cc",
+      "timestamp": "2026-03-31T12:39:28.983Z",
+      "type": "info",
+      "content": "This request failed. Press F12 for diagnostics, or run /settings and change \"Error Verbosity\" to full for full details."
+    },
+    {
+      "id": "be8e9216-869b-4dff-81e8-301ddd788326",
+      "timestamp": "2026-03-31T12:39:38.653Z",
+      "type": "info",
+      "content": "\n\nAttempting to open authentication page in your browser.\nOtherwise navigate to:\n\nhttps://accounts.google.com/o/oauth2/v2/auth?redirect_uri=http%3A%2F%2F127.0.0.1%3A42747%2Foauth2callback&access_type=offline&scope=https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcloud-platform%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.email%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.profile&state=1fdf69f426b1ddaae897cb27c5dcde2bcc5206bf21ccb9d36cdc9aaf9e6c1221&response_type=code&client_id=681255809395-oo8ft2oprdrnp9e3aqf6av3hmdib135j.apps.googleusercontent.com\n\n\n"
+    },
+    {
+      "id": "473c670d-a388-49cc-92d8-7041e9640e15",
+      "timestamp": "2026-03-31T12:39:38.684Z",
+      "type": "info",
+      "content": "Waiting for authentication...\n"
+    }
+  ],
+  "kind": "main"
+}

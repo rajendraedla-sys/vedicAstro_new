@@ -1,0 +1,522 @@
+import { useState, useEffect, useRef } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { useNavigate } from 'react-router-dom'
+import { useStore } from '../store'
+import { generatePrediction, listPredictions, researchYoga } from '../lib/api'
+import { connectWs, sendWsMessage, closeWs } from '../lib/websocket'
+import { Zap, ChevronDown, ChevronUp, BookOpen, Loader2, RefreshCw, Download, FileText } from 'lucide-react'
+
+// Detect if user input is a question that should use rule-grounded Q&A
+function isQuestion(text) {
+  if (!text || typeof text !== 'string') return false
+  const trimmed = text.trim().toLowerCase()
+
+  // Simple confirmations should NOT be treated as questions
+  const confirmations = ['yes', 'no', 'partially', 'correct', 'incorrect', 'true', 'false', 'maybe']
+  if (confirmations.includes(trimmed)) return false
+
+  // Check for question mark
+  if (text.includes('?')) return true
+
+  // Check for question words at the start
+  const questionStarters = [
+    'will', 'when', 'what', 'how', 'why', 'where', 'who', 'which',
+    'can', 'could', 'should', 'would', 'is', 'are', 'am', 'do', 'does',
+    'tell me', 'predict', 'forecast', 'analyze', 'explain'
+  ]
+  for (const starter of questionStarters) {
+    if (trimmed.startsWith(starter + ' ') || trimmed === starter) return true
+  }
+
+  return false
+}
+
+export default function OracleSession() {
+  const navigate = useNavigate()
+  const { sessionId, trustScore, setTrustScore, hasChart, chartDigest, addPrediction, setPredictions, predictions } = useStore()
+  const [streamText, setStreamText] = useState('')
+  const [isStreaming, setIsStreaming] = useState(false)
+  const [ws, setWs] = useState(null)
+  const [wsConnected, setWsConnected] = useState(false)
+  const [questionId] = useState(() => `q_${Date.now()}`)
+  const [inputText, setInputText] = useState('')
+  const [expandedPred, setExpandedPred] = useState(null)
+  const [isGenerating, setIsGenerating] = useState(false)
+  const [researchData, setResearchData] = useState({})
+  const [isResearching, setIsResearching] = useState({})
+  const [isGeneratingReport, setIsGeneratingReport] = useState(false)
+  const [reportError, setReportError] = useState(null)
+  const streamRef = useRef('')
+  const bottomRef = useRef(null)
+
+  // Generate and download full horoscope report
+  const handleDownloadReport = async () => {
+    if (!chartDigest) {
+      setReportError('Chart data not available')
+      return
+    }
+
+    setIsGeneratingReport(true)
+    setReportError(null)
+
+    try {
+      const apiUrl = import.meta.env.VITE_API_URL || ''
+      const response = await fetch(`${apiUrl}/api/horoscope/report`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chart_digest: chartDigest,
+          dob: chartDigest.dob || new Date().toISOString().split('T')[0],
+          name: 'Horoscope Report'
+        })
+      })
+
+      if (!response.ok) {
+        throw new Error('Failed to generate report')
+      }
+
+      const report = await response.json()
+
+      // Format report as readable text
+      let reportText = `# HOROSCOPE REPORT\n`
+      reportText += `Generated: ${report.generated_at || new Date().toISOString()}\n\n`
+
+      if (report.chapters) {
+        report.chapters.forEach(ch => {
+          reportText += `## ${ch.number}. ${ch.title}\n\n`
+          reportText += `${ch.content}\n\n`
+          if (ch.rules_applied && ch.rules_applied.length > 0) {
+            reportText += `**Rules Applied:** ${ch.rules_applied.join(', ')}\n\n`
+          }
+          reportText += `---\n\n`
+        })
+      }
+
+      if (report.summary) {
+        reportText += `## SUMMARY\n\n${report.summary}\n`
+      }
+
+      // Create and download file
+      const blob = new Blob([reportText], { type: 'text/markdown' })
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = `horoscope-report-${new Date().toISOString().split('T')[0]}.md`
+      document.body.appendChild(a)
+      a.click()
+      document.body.removeChild(a)
+      URL.revokeObjectURL(url)
+
+    } catch (err) {
+      console.error('Report generation error:', err)
+      setReportError(err.message || 'Failed to generate report')
+    } finally {
+      setIsGeneratingReport(false)
+    }
+  }
+
+  useEffect(() => {
+    loadPredictions()
+    return () => closeWs()
+  }, [])
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
+  }, [streamText, predictions.length])
+
+  const loadPredictions = async () => {
+    try {
+      const data = await listPredictions(sessionId)
+      if (data.predictions) setPredictions(data.predictions)
+    } catch {}
+  }
+
+  const startSession = (initialQuestion = '') => {
+    if (wsConnected && ws) {
+      // If there's input, send it as a question/answer
+      if (initialQuestion || inputText) {
+        handleAnswer(initialQuestion || inputText)
+      } else {
+        sendDeclaration()
+      }
+      return
+    }
+
+    // Store the question to send after connection
+    const questionToSend = initialQuestion || inputText
+
+    const newWs = connectWs(
+      (token) => {
+        streamRef.current += token
+        setStreamText(streamRef.current)
+      },
+      (score) => setTrustScore(score),
+      (content, final) => {
+        if (final) {
+          setIsStreaming(false)
+        }
+      },
+      (predData) => {
+        addPrediction(predData)
+        setIsGenerating(false)
+      },
+      (err) => {
+        setIsStreaming(false)
+        setWsConnected(false)
+      }
+    )
+
+    newWs.onopen = () => {
+      setWsConnected(true)
+      setWs(newWs)
+      streamRef.current = ''
+      setStreamText('')
+      setIsStreaming(true)
+
+      // Send the user's question/input if they typed something
+      if (questionToSend && questionToSend.trim()) {
+        const trimmedQuestion = questionToSend.trim()
+
+        // Check if it's a question - use rule-grounded Q&A
+        if (isQuestion(trimmedQuestion)) {
+          console.log('Starting session with QUESTION:', trimmedQuestion)
+          sendWsMessage(newWs, {
+            type: 'ask',
+            session_id: sessionId,
+            question: trimmedQuestion
+          })
+        } else {
+          // Treat as confirmation
+          console.log('Starting session with answer:', trimmedQuestion)
+          sendWsMessage(newWs, {
+            type: 'confirm',
+            session_id: sessionId,
+            question_id: `q_${Date.now()}`,
+            answer: trimmedQuestion
+          })
+        }
+        setInputText('')
+      } else {
+        // Just start with initial declaration
+        sendWsMessage(newWs, { type: 'confirm', session_id: sessionId, question_id: questionId })
+      }
+    }
+
+    newWs.onclose = () => setWsConnected(false)
+  }
+
+  const sendDeclaration = () => {
+    if (!ws) return
+    streamRef.current = ''
+    setStreamText('')
+    setIsStreaming(true)
+
+    const trimmedInput = inputText.trim()
+
+    // Route to appropriate handler based on input type
+    if (trimmedInput && isQuestion(trimmedInput)) {
+      sendWsMessage(ws, {
+        type: 'ask',
+        session_id: sessionId,
+        question: trimmedInput
+      })
+    } else {
+      sendWsMessage(ws, {
+        type: 'confirm',
+        session_id: sessionId,
+        question_id: questionId,
+        answer: inputText
+      })
+    }
+    setInputText('')
+  }
+
+  const handleAnswer = (answer) => {
+    if (!ws || !wsConnected) {
+      startSession()
+      return
+    }
+    // Don't send empty answers
+    if (!answer || answer.trim() === '') {
+      return
+    }
+    streamRef.current = ''
+    setStreamText('')
+    setIsStreaming(true)
+
+    const trimmedAnswer = answer.trim()
+
+    // Check if this is a question - route to rule-grounded Q&A
+    if (isQuestion(trimmedAnswer)) {
+      console.log('Sending QUESTION to Oracle:', trimmedAnswer)
+      sendWsMessage(ws, {
+        type: 'ask',
+        session_id: sessionId,
+        question: trimmedAnswer
+      })
+    } else {
+      // Simple confirmation - continue Socratic dialogue
+      console.log('Sending CONFIRMATION to Oracle:', trimmedAnswer)
+      sendWsMessage(ws, {
+        type: 'confirm',
+        session_id: sessionId,
+        question_id: `q_${Date.now()}`,
+        answer: trimmedAnswer
+      })
+    }
+    // Clear input after sending
+    setInputText('')
+  }
+
+  const handleGeneratePrediction = async () => {
+    if (!hasChart) return
+    setIsGenerating(true)
+    try {
+      const pred = await generatePrediction(sessionId)
+      if (!pred.blocked) {
+        addPrediction(pred)
+        setTrustScore(pred.trust_score || trustScore)
+      } else {
+        alert(pred.statement)
+      }
+    } catch (err) {
+      console.error(err)
+    } finally {
+      setIsGenerating(false)
+    }
+  }
+
+  const handleResearch = async (yogaId) => {
+    if (researchData[yogaId]) { setResearchData(prev => ({ ...prev, [yogaId]: prev[yogaId] ? null : prev[yogaId] })); return }
+    setIsResearching(prev => ({ ...prev, [yogaId]: true }))
+    try {
+      const data = await researchYoga(yogaId, sessionId)
+      setResearchData(prev => ({ ...prev, [yogaId]: data }))
+    } catch {}
+    setIsResearching(prev => ({ ...prev, [yogaId]: false }))
+  }
+
+  if (!hasChart) {
+    return (
+      <div className="min-h-screen bg-surface pt-20 pb-24 px-4 flex flex-col items-center justify-center text-center">
+        <Zap className="text-on-surface-variant mb-4" size={48} />
+        <p className="text-on-surface-variant mb-2">The oracle needs your chart first.</p>
+        <p className="text-on-surface-variant/70 text-sm mb-4">Enter your birth details to unlock the AI session.</p>
+        <button onClick={() => navigate('/birth')} className="btn-primary">Enter birth details</button>
+      </div>
+    )
+  }
+
+  const confidenceGate = trustScore >= 65
+
+  return (
+    <div className="min-h-screen bg-surface pt-14 pb-24 px-4 max-w-lg mx-auto flex flex-col">
+      <div className="pt-4 pb-3">
+        <h1 className="text-lg font-headline font-semibold text-on-surface">Oracle Session</h1>
+        <div className="flex items-center gap-3">
+          <p className="text-xs text-on-surface-variant font-label">Streaming oracle · Confirm to unlock predictions</p>
+          <div className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-label ${wsConnected ? 'bg-tertiary-container text-on-tertiary-container' : 'bg-surface-container-high text-on-surface-variant'}`}>
+            <div className={`w-1.5 h-1.5 rounded-full ${wsConnected ? 'bg-tertiary animate-pulse' : 'bg-outline-variant'}`} />
+            {wsConnected ? 'Live' : 'Offline'}
+          </div>
+        </div>
+      </div>
+
+      {!confidenceGate && (
+        <div className="bg-surface-container-low rounded-xl shadow-card p-4 mb-4 border border-primary/20">
+          <div className="flex items-center gap-2 mb-1">
+            <Zap size={14} className="text-primary" />
+            <span className="text-xs text-primary font-label font-medium">{Math.round(trustScore)}/65 trust needed for predictions</span>
+          </div>
+          <div className="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+            <div
+              className="h-full bg-primary rounded-full transition-all duration-700"
+              style={{ width: `${(trustScore / 65) * 100}%` }}
+            />
+          </div>
+          <p className="text-on-surface-variant text-xs mt-1.5 font-body">Confirm observations to unlock</p>
+        </div>
+      )}
+
+      {confidenceGate && (
+        <div className="bg-surface-container-low rounded-xl shadow-card p-3 mb-4 border border-secondary/20">
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-secondary text-xs font-label font-medium">✦ Predictions Unlocked</span>
+            <button
+              onClick={handleGeneratePrediction}
+              disabled={isGenerating}
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-secondary-container rounded-lg text-on-secondary-container text-xs font-label font-medium hover:opacity-90 transition-all disabled:opacity-50"
+            >
+              {isGenerating ? <Loader2 size={12} className="animate-spin" /> : <Zap size={12} />}
+              {isGenerating ? 'Generating...' : 'Generate Prediction'}
+            </button>
+          </div>
+          <div className="flex items-center gap-2 pt-2 border-t border-outline-variant/20">
+            <button
+              onClick={handleDownloadReport}
+              disabled={isGeneratingReport}
+              className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 bg-primary-container rounded-lg text-on-primary-container text-xs font-label font-medium hover:opacity-90 transition-all disabled:opacity-50"
+            >
+              {isGeneratingReport ? <Loader2 size={12} className="animate-spin" /> : <FileText size={12} />}
+              {isGeneratingReport ? 'Generating Report...' : 'Download Full Report'}
+            </button>
+          </div>
+          {reportError && (
+            <p className="text-error text-xs mt-2 font-body">{reportError}</p>
+          )}
+        </div>
+      )}
+
+      <div className="flex-1 space-y-4 mb-4">
+        {streamText && (
+          <div className="flex items-start gap-3">
+            <div className="w-8 h-8 rounded-full bg-primary-container border border-primary/30 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <span className="text-[10px] text-on-primary-container font-label font-bold">AI</span>
+            </div>
+            <div className="flex-1 bg-surface-container-low rounded-xl shadow-card p-4">
+              <p className={`text-on-surface text-sm leading-relaxed font-body ${isStreaming ? 'streaming-cursor' : ''}`}>
+                {streamText}
+              </p>
+              {!isStreaming && streamText && (
+                <div className="flex gap-2 mt-4">
+                  {['Yes', 'Partially', 'No'].map((ans) => (
+                    <button
+                      key={ans}
+                      onClick={() => handleAnswer(ans)}
+                      className={`flex-1 py-2 rounded-lg text-xs font-label font-medium border transition-all ${
+                        ans === 'Yes' ? 'border-tertiary/40 text-tertiary hover:bg-tertiary-container/30' :
+                        ans === 'No' ? 'border-error/40 text-error hover:bg-error-container/30' :
+                        'border-secondary/40 text-secondary hover:bg-secondary-container/30'
+                      }`}
+                    >
+                      {ans}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {predictions.map((pred, i) => (
+          <motion.div
+            key={pred.id || i}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="bg-surface-container-low rounded-xl shadow-card p-4"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex-1">
+                <div className="flex items-center gap-2 mb-2">
+                  <div className={`px-2.5 py-0.5 rounded-full text-[10px] font-label font-semibold ${
+                    pred.confidence_score >= 75 ? 'bg-tertiary-container text-on-tertiary-container' :
+                    pred.confidence_score >= 50 ? 'bg-secondary-container text-on-secondary-container' :
+                    'bg-surface-container-high text-on-surface-variant'
+                  }`}>
+                    {pred.confidence_score?.toFixed(0)}% confidence
+                  </div>
+                  {pred.timing && (
+                    <span className="text-on-surface-variant text-[10px] font-label">
+                      {typeof pred.timing === 'object'
+                        ? `${pred.timing.start || ''} → ${pred.timing.end || ''}`
+                        : pred.timing}
+                    </span>
+                  )}
+                </div>
+                <p className="text-on-surface text-sm leading-relaxed font-body">{pred.statement}</p>
+                {pred.yogas && pred.yogas.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 mt-2">
+                    {pred.yogas.map((y, yi) => (
+                      <span key={yi} className="text-[10px] px-2 py-0.5 bg-primary-container text-on-primary-container rounded-full font-label">{y}</span>
+                    ))}
+                  </div>
+                )}
+              </div>
+              <button
+                onClick={() => setExpandedPred(expandedPred === i ? null : i)}
+                className="text-on-surface-variant hover:text-on-surface transition-colors p-1"
+              >
+                {expandedPred === i ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+              </button>
+            </div>
+
+            <AnimatePresence>
+              {expandedPred === i && pred.citations && pred.citations.length > 0 && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: 'auto', opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  className="overflow-hidden"
+                >
+                  <div className="border-t border-outline-variant/30 mt-3 pt-3 space-y-2">
+                    <p className="text-xs text-on-surface-variant font-label font-medium flex items-center gap-1.5">
+                      <BookOpen size={11} /> Classical citations
+                    </p>
+                    {pred.citations.map((c, ci) => (
+                      <div key={ci} className="bg-surface-container rounded-lg p-3">
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className="text-secondary text-xs font-label font-medium">{c.text}</span>
+                          {c.verse && <span className="text-on-surface-variant text-[10px] font-label">{c.verse}</span>}
+                        </div>
+                        <p className="text-on-surface-variant text-xs leading-relaxed font-body">{c.principle}</p>
+                      </div>
+                    ))}
+                    {pred.yogas?.map((yoga, yi) => (
+                      <button
+                        key={yi}
+                        onClick={() => handleResearch(yoga)}
+                        disabled={isResearching[yoga]}
+                        className="text-xs text-primary hover:text-primary/80 font-label flex items-center gap-1 transition-colors"
+                      >
+                        {isResearching[yoga] ? <Loader2 size={10} className="animate-spin" /> : <BookOpen size={10} />}
+                        Why do you believe this? ({yoga})
+                      </button>
+                    ))}
+                    {pred.yogas?.map((yoga) => researchData[yoga] && (
+                      <div key={yoga} className="bg-primary-container/20 border border-primary/20 rounded-lg p-3 mt-2">
+                        <p className="text-primary text-xs font-label font-medium mb-1">Research: {yoga}</p>
+                        <p className="text-on-surface-variant text-xs font-body">{researchData[yoga].similar_charts}</p>
+                      </div>
+                    ))}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.div>
+        ))}
+        <div ref={bottomRef} />
+      </div>
+
+      <div className="bg-surface-container-low rounded-xl shadow-card p-3 flex gap-2">
+        <input
+          value={inputText}
+          onChange={(e) => setInputText(e.target.value)}
+          onKeyDown={(e) => e.key === 'Enter' && (streamText ? handleAnswer(inputText) : startSession())}
+          placeholder={wsConnected ? "Type your response..." : "Start the oracle session..."}
+          className="flex-1 bg-transparent text-on-surface text-sm font-body placeholder:text-on-surface-variant/50 focus:outline-none"
+        />
+        <button
+          onClick={() => {
+            if (wsConnected && ws) {
+              // Connected: send the message
+              if (inputText.trim()) {
+                handleAnswer(inputText)
+              } else if (streamText && !isStreaming) {
+                // No input but there's AI text - send empty to continue
+                sendDeclaration()
+              }
+            } else {
+              // Not connected: start session (with any typed question)
+              startSession(inputText)
+            }
+          }}
+          disabled={isStreaming}
+          className="btn-primary px-4 py-2 text-sm flex items-center gap-1.5 disabled:opacity-50"
+        >
+          {isStreaming ? <Loader2 size={14} className="animate-spin" /> : <Zap size={14} />}
+          {wsConnected ? 'Send' : 'Begin'}
+        </button>
+      </div>
+    </div>
+  )
+}

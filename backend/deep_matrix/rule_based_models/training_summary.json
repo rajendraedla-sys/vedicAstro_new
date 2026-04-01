@@ -1,0 +1,137 @@
+{
+  "total_charts": 2000,
+  "rule_marriage_correlation": -0.026312858742583174,
+  "models": {
+    "marriage": {
+      "cv_r2": 0.1010307095831277,
+      "test_r2": 0.06385501227022061,
+      "top_features": [
+        [
+          "jaimini_AK_vargottama",
+          0.011470389555929801
+        ],
+        [
+          "Jupiter_sign_index",
+          0.011014625032076971
+        ],
+        [
+          "house_12_lord_in_kendra",
+          0.009917233325052427
+        ],
+        [
+          "aspect_Sun_to_Saturn_mutual",
+          0.009416981404215156
+        ],
+        [
+          "feature_2265",
+          0.008917306915003333
+        ]
+      ]
+    },
+    "career": {
+      "cv_r2": 0.9092985783113152,
+      "test_r2": 0.9081057792500724,
+      "top_features": [
+        [
+          "feature_2126",
+          0.23970971643596292
+        ],
+        [
+          "house_10_lord_strength",
+          0.12223450990672619
+        ],
+        [
+          "house_9_lord_in_dusthana",
+          0.08684882471256758
+        ],
+        [
+          "feature_2149",
+          0.08410108510876592
+        ],
+        [
+          "house_10_lord_house",
+          0.07054397084229869
+        ]
+      ]
+    },
+    "wealth": {
+      "cv_r2": 0.8677632520047194,
+      "test_r2": 0.8793190865997981,
+      "top_features": [
+        [
+          "house_2_lord_strength",
+          0.09232304113624663
+        ],
+        [
+          "md_lord_dignity",
+          0.0686277346430173
+        ],
+        [
+          "feature_2128",
+          0.06542519045277471
+        ],
+        [
+          "Jupiter_house",
+          0.05763448481516929
+        ],
+        [
+          "feature_2431",
+          0.04882134674781224
+        ]
+      ]
+    },
+    "health": {
+      "cv_r2": 0.8918769430397372,
+      "test_r2": 0.9027962674158799,
+      "top_features": [
+        [
+          "Jupiter_nakshatra_element",
+          0.22639389899311937
+        ],
+        [
+          "house_1_lord_strength",
+          0.14812370319900625
+        ],
+        [
+          "Mercury_pushkara_navamsa",
+          0.14332811569952422
+        ],
+        [
+          "Sun_is_moolatrikona",
+          0.07318209902180557
+        ],
+        [
+          "house_1_lord_house",
+          0.05106925996104671
+        ]
+      ]
+    },
+    "spiritual": {
+      "cv_r2": 0.845930274181933,
+      "test_r2": 0.8311626822400766,
+      "top_features": [
+        [
+          "yoga_hamsa",
+          0.13625718861129033
+        ],
+        [
+          "Jupiter_house",
+          0.05663467318532078
+        ],
+        [
+          "feature_2230",
+          0.05153469379389299
+        ],
+        [
+          "Ketu_house",
+          0.04911578475092331
+        ],
+        [
+          "house_9_lord_strength",
+          0.04862186014100746
+        ]
+      ]
+    }
+  },
+  "generated_at": "2026-03-24T14:14:50.632187"
+}

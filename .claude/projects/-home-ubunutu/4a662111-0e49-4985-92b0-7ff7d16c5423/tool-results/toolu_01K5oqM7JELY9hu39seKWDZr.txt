@@ -1,0 +1,252 @@
+/home/ubunutu/backend/intelligent_narrative_generator.py-321-=== MATCHED RULES (cite these specifically) ===
+/home/ubunutu/backend/intelligent_narrative_generator.py-322-{rules}
+/home/ubunutu/backend/intelligent_narrative_generator.py-323-
+backend/intelligent_narrative_generator.py:324:GENDER-SPECIFIC: For marriage topic — if male, Venus is wife karaka; if female, Jupiter is husband karaka. Use the correct karaka.
+/home/ubunutu/backend/intelligent_narrative_generator.py-325-
+backend/intelligent_narrative_generator.py-326-INSTRUCTION: Write 2-3 SHORT paragraphs. Start with the house lord position. Explain what the dasha periods activated. If window hasn't started yet, state "This window has not yet begun" and SKIP this section."""
+/home/ubunutu/backend/intelligent_narrative_generator.py-327-
+--
+/home/ubunutu/backend/intelligent_narrative_generator.py-343-=== ACTIVE TRANSITS ===
+/home/ubunutu/backend/intelligent_narrative_generator.py-344-{transits}
+/home/ubunutu/backend/intelligent_narrative_generator.py-345-
+backend/intelligent_narrative_generator.py:346:GENDER-SPECIFIC: For marriage — male: Venus is wife karaka; female: Jupiter is husband karaka.
+/home/ubunutu/backend/intelligent_narrative_generator.py-347-
+backend/intelligent_narrative_generator.py-348-INSTRUCTION: Write 2-3 SHORT paragraphs. Start with current dasha lord's effect on {topic}. Explain what the AD/PAD activates in the next 3-6 months. Be specific about months/dates, not vague.
+/home/ubunutu/backend/intelligent_narrative_generator.py-349-
+--
+/home/ubunutu/backend/shadbala.py-165-
+/home/ubunutu/backend/shadbala.py-166-    Male planets (Sun, Mars, Jupiter) strong in 1st drekkana
+/home/ubunutu/backend/shadbala.py-167-    Neutral (Mercury, Saturn) strong in 2nd drekkana
+backend/shadbala.py:168:    Female planets (Moon, Venus) strong in 3rd drekkana
+/home/ubunutu/backend/shadbala.py-169-    """
+/home/ubunutu/backend/shadbala.py-170-    drekkana = 1 if degree_in_sign < 10 else 2 if degree_in_sign < 20 else 3
+/home/ubunutu/backend/shadbala.py-171-
+--
+/home/ubunutu/backend/life_context_engine.py-28-# ENUMS AND BASE DATA CLASSES
+/home/ubunutu/backend/life_context_engine.py-29-# =============================================================================
+/home/ubunutu/backend/life_context_engine.py-30-
+backend/life_context_engine.py:31:class Gender(Enum):
+/home/ubunutu/backend/life_context_engine.py-32-    MALE = "male"
+/home/ubunutu/backend/life_context_engine.py-33-    FEMALE = "female"
+/home/ubunutu/backend/life_context_engine.py-34-    UNKNOWN = "unknown"
+--
+backend/pvr_case_studies.py-949-    "Lesson_61_70_marriage_children": [
+/home/ubunutu/backend/pvr_case_studies.py-950-        "7th lord in ASC or ASC lord in 7th (mutual exchange/connection) = strong marriage yoga.",
+/home/ubunutu/backend/pvr_case_studies.py-951-        "UL (Upapada Lagna) affliction = troubled marriage. UL lord strong = good marriage.",
+backend/pvr_case_studies.py:952:        "Jupiter karaka for spouse in female charts; Venus in male charts.",
+backend/pvr_case_studies.py-953-        "Marriage timing: 7th lord + Venus/Jupiter karaka + UL lord must all connect to active dasha.",
+backend/pvr_case_studies.py-954-        "For children: 5th house, 5th lord, Jupiter (karaka for children).",
+backend/pvr_case_studies.py-955-        "D7 Saptamsa lagna type: Sagittarius = active, outgoing children; Scorpio = intense children.",
+--
+backend/deep_matrix/feature_schema.py-734-        self._add_feature("rel_venus_retrograde", "Binary: 1 if Venus retrograde", group)
+/home/ubunutu/backend/deep_matrix/feature_schema.py-735-        self._add_feature("rel_venus_navamsa_dignity", "Dignity of Venus in D9", group)
+backend/deep_matrix/feature_schema.py-736-        self._add_feature("rel_venus_aspects_7th_lord", "Binary: Venus aspects 7th lord", group)
+backend/deep_matrix/feature_schema.py:737:        self._add_feature("rel_venus_conjunct_malefic", "Binary: Venus with malefic", group)
+backend/deep_matrix/feature_schema.py-738-        self._add_feature("rel_venus_conjunct_benefic", "Binary: Venus with benefic", group)
+/home/ubunutu/backend/deep_matrix/feature_schema.py-739-        self._add_feature("rel_venus_nakshatra_quality", "Quality of Venus nakshatra (0-1)", group)
+/home/ubunutu/backend/deep_matrix/feature_schema.py-740-        self._add_feature("rel_venus_dasha_marriage_indicator", "Venus dasha marriage indicator", group)
+--
+backend/deep_matrix/extracted_knowledge/verified_rules.json-2128-      "source_page": 140,
+backend/deep_matrix/extracted_knowledge/verified_rules.json-2129-      "source_chapter": "House Effects",
+backend/deep_matrix/extracted_knowledge/verified_rules.json-2130-      "source_verse": "",
+backend/deep_matrix/extracted_knowledge/verified_rules.json:2131:      "original_text": "If the Moon is loncly placed in the 3rd in aspect to male planets, there will be younger brothers while the aspect of Venus denotes younger sisters.",
+backend/deep_matrix/extracted_knowledge/verified_rules.json-2132-      "is_valid_rule": true,
+backend/deep_matrix/extracted_knowledge/verified_rules.json-2133-      "rule_type": "house_effect",
+backend/deep_matrix/extracted_knowledge/verified_rules.json-2134-      "topic": "family",
+--
+backend/deep_matrix/extracted_knowledge/verified_rules.json-2164-      "review_reason": "",
+backend/deep_matrix/extracted_knowledge/verified_rules.json-2165-      "tradition": "Parashari",
+backend/deep_matrix/extracted_knowledge/verified_rules.json-2166-      "author": "Maharishi Parasara",
+backend/deep_matrix/extracted_knowledge/verified_rules.json:2167:[Omitted long matching line]
+/home/ubunutu/backend/deep_matrix/extracted_knowledge/verified_rules.json-2168-    },
+/home/ubunutu/backend/deep_matrix/extracted_knowledge/verified_rules.json-2169-    {
+backend/deep_matrix/extracted_knowledge/verified_rules.json-2170-      "rule_id": "907943379ad6",
+--
+backend/deep_matrix/extracted_knowledge/verified_rules.json-6406-      "source_page": 161,
+backend/deep_matrix/extracted_knowledge/verified_rules.json-6407-      "source_chapter": "House Effects",
+backend/deep_matrix/extracted_knowledge/verified_rules.json-6408-      "source_verse": "",
+backend/deep_matrix/extracted_knowledge/verified_rules.json:6409:      "original_text": "Wife of a Brahmin or a pregnant female will be in the native's association if Jupiter is in the 7th.",
+backend/deep_matrix/extracted_knowledge/verified_rules.json-6410-      "is_valid_rule": false,
+backend/deep_matrix/extracted_knowledge/verified_rules.json-6411-      "rule_type": "house_effect",
+backend/deep_matrix/extracted_knowledge/verified_rules.json-6412-      "topic": "marriage",
+--
+backend/deep_matrix/extracted_knowledge/verified_rules.json-7019-      "source_page": 163,
+backend/deep_matrix/extracted_knowledge/verified_rules.json-7020-      "source_chapter": "House Effects",
+backend/deep_matrix/extracted_knowledge/verified_rules.json-7021-      "source_verse": "",
+backend/deep_matrix/extracted_knowledge/verified_rules.json:7022:      "original_text": "3. The native will indulge in kissing the privities of the female if Venus is in a Rasi or Navamsa of Mars, or is aspected by or in conjunction with Mars. That is, he will have unusual habits in the matter of sexual gratifcation from the female.",
+backend/deep_matrix/extracted_knowledge/verified_rules.json-7023-      "is_valid_rule": false,
+backend/deep_matrix/extracted_knowledge/verified_rules.json-7024-      "rule_type": "house_effect",
+backend/deep_matrix/extracted_knowledge/verified_rules.json-7025-      "topic": "marriage/sexuality",
+--
+backend/deep_matrix/extracted_knowledge/rag_knowledge.json-978-      "topic": "family",
+backend/deep_matrix/extracted_knowledge/rag_knowledge.json-979-      "sub_topic": "siblings",
+backend/deep_matrix/extracted_knowledge/rag_knowledge.json-980-      "rule_type": "house_effect",
+backend/deep_matrix/extracted_knowledge/rag_knowledge.json:981:[Omitted long matching line]
+backend/deep_matrix/extracted_knowledge/rag_knowledge.json:982:      "original_text": "If the Moon is loncly placed in the 3rd in aspect to male planets, there will be younger brothers while the aspect of Venus denotes younger sisters.",
+backend/deep_matrix/extracted_knowledge/rag_knowledge.json-983-      "conditions": [
+/home/ubunutu/backend/deep_matrix/extracted_knowledge/rag_knowledge.json-984-        {
+backend/deep_matrix/extracted_knowledge/rag_knowledge.json-985-          "type": "planet_in_house",
+--
+backend/deep_matrix/extracted_knowledge/rag_knowledge.json-4628-      "topic": "general",
+backend/deep_matrix/extracted_knowledge/rag_knowledge.json-4629-      "sub_topic": "benefic results, children",
+backend/deep_matrix/extracted_knowledge/rag_knowledge.json-4630-      "rule_type": "house_effect",
+backend/deep_matrix/extracted_knowledge/rag_knowledge.json:4631:[Omitted long matching line]
+backend/deep_matrix/extracted_knowledge/rag_knowledge.json-4632-      "original_text": "Venus in Taurus ascendant will particularly give benefic results in full measure as stated. He will also not stall obtaining of children. There will, however, be more daughters than sons, while the first child will be a male.",
+backend/deep_matrix/extracted_knowledge/rag_knowledge.json-4633-      "conditions": [
+/home/ubunutu/backend/deep_matrix/extracted_knowledge/rag_knowledge.json-4634-        {
+--
+backend/deep_matrix/extracted_knowledge/rag_knowledge.json-7480-      "topic": "general",
+backend/deep_matrix/extracted_knowledge/rag_knowledge.json-7481-      "sub_topic": "personal traits and happiness",
+backend/deep_matrix/extracted_knowledge/rag_knowledge.json-7482-      "rule_type": "yoga",
+backend/deep_matrix/extracted_knowledge/rag_knowledge.json:7483:[Omitted long matching line]
+backend/deep_matrix/extracted_knowledge/rag_knowledge.json-7484-      "original_text": "If Dhwaja is in the 10th, the native will be endowed with happiness and fortunes, be fond of females, charitable and will befriend Brahmins.",
+backend/deep_matrix/extracted_knowledge/rag_knowledge.json-7485-      "conditions": [
+/home/ubunutu/backend/deep_matrix/extracted_knowledge/rag_knowledge.json-7486-        {
+--
+backend/extracted_knowledge/refined_rules_llm.json-8621-    "result": {
+backend/extracted_knowledge/refined_rules_llm.json-8622-      "description": "Benefics: Jupiter (9th+12th, but 9th trinal lord), Sun (5th lord). Malefics: Mercury (3rd+6th), Saturn (10th+11th). Yoga Karaka: Sun (5th lord). Mars is neutral as lagna lord. Venus (2nd+7th) is a maraka (killer). Saturn despite 10th lordship is malefic due to 11th. Jupiter-Sun conjunction gives Raja Yoga.",
+backend/extracted_knowledge/refined_rules_llm.json-8623-      "nature": "mixed",
+backend/extracted_knowledge/refined_rules_llm.json:8624:      "planets_classification": "benefic_planets: Sun, Jupiter. malefic_planets: Mercury, Saturn. yoga_karaka: Sun. maraka: Venus"
+/home/ubunutu/backend/extracted_knowledge/refined_rules_llm.json-8625-    },
+backend/extracted_knowledge/refined_rules_llm.json-8626-    "llm_confidence": 0.95,
+backend/extracted_knowledge/refined_rules_llm.json-8627-    "refined_text": "Aries Lagna: Benefics: Jupiter (9th+12th, but 9th trinal lord), Sun (5th lord). Malefics: Mercury (3rd+6th), Satu",
+--
+backend/extracted_knowledge/refined_rules_llm.json-8678-    "result": {
+backend/extracted_knowledge/refined_rules_llm.json-8679-      "description": "Benefics: Mars (5th+10th — YOGA KARAKA, most powerful), Jupiter (6th+9th, 9th predominates), Moon (lagna lord). Malefics: Venus (4th+11th), Mercury (3rd+12th), Saturn (7th+8th). Mars is the single best planet — its dasha gives Raja Yoga. Sun as 2nd lord is maraka.",
+backend/extracted_knowledge/refined_rules_llm.json-8680-      "nature": "mixed",
+backend/extracted_knowledge/refined_rules_llm.json:8681:      "planets_classification": "benefic_planets: Mars, Jupiter, Moon. malefic_planets: Venus, Mercury, Saturn. yoga_karaka: Mars. maraka: Sun"
+/home/ubunutu/backend/extracted_knowledge/refined_rules_llm.json-8682-    },
+backend/extracted_knowledge/refined_rules_llm.json-8683-    "llm_confidence": 0.95,
+backend/extracted_knowledge/refined_rules_llm.json-8684-    "refined_text": "Cancer Lagna: Benefics: Mars (5th+10th — YOGA KARAKA, most powerful), Jupiter (6th+9th, 9th predominates), Moon (l",
+--
+backend/extracted_knowledge/refined_rules_llm.json-8697-    "result": {
+backend/extracted_knowledge/refined_rules_llm.json-8698-      "description": "Benefics: Mars (4th+9th — YOGA KARAKA), Jupiter (5th+8th, 5th predominates), Sun (lagna lord). Malefics: Mercury (2nd+11th), Venus (3rd+10th). Saturn (6th+7th) is dire malefic. Moon (12th lord) is adverse. Mars-Jupiter conjunction is extremely auspicious.",
+backend/extracted_knowledge/refined_rules_llm.json-8699-      "nature": "mixed",
+backend/extracted_knowledge/refined_rules_llm.json:8700:      "planets_classification": "benefic_planets: Mars, Jupiter, Sun. malefic_planets: Mercury, Venus, Saturn. yoga_karaka: Mars. maraka: Saturn, Mercury"
+/home/ubunutu/backend/extracted_knowledge/refined_rules_llm.json-8701-    },
+backend/extracted_knowledge/refined_rules_llm.json-8702-    "llm_confidence": 0.95,
+backend/extracted_knowledge/refined_rules_llm.json-8703-    "refined_text": "Leo Lagna: Benefics: Mars (4th+9th — YOGA KARAKA), Jupiter (5th+8th, 5th predominates), Sun (lagna lord). Malef",
+--
+backend/extracted_knowledge/refined_rules_llm.json-8716-    "result": {
+backend/extracted_knowledge/refined_rules_llm.json-8717-      "description": "Benefics: Mercury (1st+10th), Venus (2nd+9th). Malefics: Mars (3rd+8th), Jupiter (4th+7th), Moon (11th lord). Venus-Mercury conjunction produces yoga. Venus is also a maraka (2nd lord). Sun's role depends on association.",
+backend/extracted_knowledge/refined_rules_llm.json-8718-      "nature": "mixed",
+backend/extracted_knowledge/refined_rules_llm.json:8719:      "planets_classification": "benefic_planets: Mercury, Venus. malefic_planets: Mars, Jupiter, Moon. yoga_karaka: None specific. maraka: Venus"
+/home/ubunutu/backend/extracted_knowledge/refined_rules_llm.json-8720-    },
+backend/extracted_knowledge/refined_rules_llm.json-8721-    "llm_confidence": 0.95,
+backend/extracted_knowledge/refined_rules_llm.json-8722-    "refined_text": "Virgo Lagna: Benefics: Mercury (1st+10th), Venus (2nd+9th). Malefics: Mars (3rd+8th), Jupiter (4th+7th), Moon (11",
+--
+backend/extracted_knowledge/refined_rules_llm.json-8754-    "result": {
+backend/extracted_knowledge/refined_rules_llm.json-8755-      "description": "Benefics: Jupiter (2nd+5th), Moon (9th lord), Sun (10th lord — YOGA KARAKA with Moon). Malefics: Venus (7th+12th), Mercury (8th+11th), Saturn (3rd+4th). Mars is neutral as lagna lord. Sun-Moon conjunction gives exceptional Raja Yoga.",
+backend/extracted_knowledge/refined_rules_llm.json-8756-      "nature": "mixed",
+backend/extracted_knowledge/refined_rules_llm.json:8757:      "planets_classification": "benefic_planets: Jupiter, Moon, Sun. malefic_planets: Venus, Mercury, Saturn. yoga_karaka: Sun, Moon. maraka: Venus"
+/home/ubunutu/backend/extracted_knowledge/refined_rules_llm.json-8758-    },
+backend/extracted_knowledge/refined_rules_llm.json-8759-    "llm_confidence": 0.95,
+backend/extracted_knowledge/refined_rules_llm.json-8760-    "refined_text": "Scorpio Lagna: Benefics: Jupiter (2nd+5th), Moon (9th lord), Sun (10th lord — YOGA KARAKA with Moon). Malefics: Ven",
+--
+backend/extracted_knowledge/refined_rules_llm.json-8773-    "result": {
+backend/extracted_knowledge/refined_rules_llm.json-8774-      "description": "Benefics: Mars (5th+12th, 5th predominates), Sun (9th lord). Malefics: Venus (6th+11th, only true malefic). Saturn (2nd+3rd) is maraka/killer. Mercury (7th+10th) gives yoga with Sun. Jupiter is neutral as lagna lord.",
+backend/extracted_knowledge/refined_rules_llm.json-8775-      "nature": "mixed",
+backend/extracted_knowledge/refined_rules_llm.json:8776:      "planets_classification": "benefic_planets: Mars, Sun. malefic_planets: Venus. yoga_karaka: None specific. maraka: Saturn"
+/home/ubunutu/backend/extracted_knowledge/refined_rules_llm.json-8777-    },
+backend/extracted_knowledge/refined_rules_llm.json-8778-    "llm_confidence": 0.95,
+backend/extracted_knowledge/refined_rules_llm.json-8779-    "refined_text": "Sagittarius Lagna: Benefics: Mars (5th+12th, 5th predominates), Sun (9th lord). Malefics: Venus (6th+11th, only true ma",
+--
+backend/extracted_knowledge/refined_rules_llm.json-8792-    "result": {
+backend/extracted_knowledge/refined_rules_llm.json-8793-      "description": "Benefics: Venus (5th+10th — YOGA KARAKA), Mercury (6th+9th, 9th predominates). Malefics: Mars (4th+11th), Jupiter (3rd+12th), Moon (7th lord — maraka). Saturn is neutral as lagna lord. Sun (8th lord) is adverse. Venus-Mercury conjunction gives Superior Yoga.",
+backend/extracted_knowledge/refined_rules_llm.json-8794-      "nature": "mixed",
+backend/extracted_knowledge/refined_rules_llm.json:8795:      "planets_classification": "benefic_planets: Venus, Mercury. malefic_planets: Mars, Jupiter, Moon. yoga_karaka: Venus. maraka: Moon"
+/home/ubunutu/backend/extracted_knowledge/refined_rules_llm.json-8796-    },
+backend/extracted_knowledge/refined_rules_llm.json-8797-    "llm_confidence": 0.95,
+backend/extracted_knowledge/refined_rules_llm.json-8798-    "refined_text": "Capricorn Lagna: Benefics: Venus (5th+10th — YOGA KARAKA), Mercury (6th+9th, 9th predominates). Malefics: Mars (4th+1",
+--
+backend/extracted_knowledge/refined_rules_llm.json-8811-    "result": {
+backend/extracted_knowledge/refined_rules_llm.json-8812-      "description": "Benefics: Venus (4th+9th — YOGA KARAKA, only Raja Yoga planet), Saturn (1st+12th). Malefics: Jupiter (2nd+11th, dire malefic), Moon (6th lord), Mars (3rd+10th). Mercury gives middling results. Sun-Mars-Jupiter are killers.",
+backend/extracted_knowledge/refined_rules_llm.json-8813-      "nature": "mixed",
+backend/extracted_knowledge/refined_rules_llm.json:8814:      "planets_classification": "benefic_planets: Venus, Saturn. malefic_planets: Jupiter, Moon, Mars. yoga_karaka: Venus. maraka: Jupiter, Sun, Mars"
+/home/ubunutu/backend/extracted_knowledge/refined_rules_llm.json-8815-    },
+backend/extracted_knowledge/refined_rules_llm.json-8816-    "llm_confidence": 0.95,
+backend/extracted_knowledge/refined_rules_llm.json-8817-    "refined_text": "Aquarius Lagna: Benefics: Venus (4th+9th — YOGA KARAKA, only Raja Yoga planet), Saturn (1st+12th). Malefics: Jupiter",
+--
+backend/extracted_knowledge/refined_rules_llm.json-8828-      "description": "Functional benefics and malefics for Pisces Lagna"
+/home/ubunutu/backend/extracted_knowledge/refined_rules_llm.json-8829-    },
+backend/extracted_knowledge/refined_rules_llm.json-8830-    "result": {
+backend/extracted_knowledge/refined_rules_llm.json:8831:      "description": "Benefics: Mars (2nd+9th, exempt from killing despite 2nd lordship), Moon (5th lord). Malefics: Saturn (11th+12th, dire malefic), Venus (3rd+8th), Sun (6th lord), Mercury (4th+7th, killer). Mars-Jupiter conjunction gives yoga.",
+backend/extracted_knowledge/refined_rules_llm.json-8832-      "nature": "mixed",
+backend/extracted_knowledge/refined_rules_llm.json:8833:      "planets_classification": "benefic_planets: Mars, Moon. malefic_planets: Saturn, Venus, Sun, Mercury. yoga_karaka: None specific. maraka: Mercury"
+/home/ubunutu/backend/extracted_knowledge/refined_rules_llm.json-8834-    },
+backend/extracted_knowledge/refined_rules_llm.json-8835-    "llm_confidence": 0.95,
+backend/extracted_knowledge/refined_rules_llm.json-8836-    "refined_text": "Pisces Lagna: Benefics: Mars (2nd+9th, exempt from killing despite 2nd lordship), Moon (5th lord). Malefics: Satur",
+--
+/home/ubunutu/backend/extracted_knowledge/refined_rules_llm.json-13728-[Omitted long context line]
+backend/extracted_knowledge/refined_rules_llm.json-13729-      "nature": "mixed",
+backend/extracted_knowledge/refined_rules_llm.json-13730-      "modern_context": "Tech entrepreneur, foreign company executive, unconventional teacher, religious reformer, immigration lawyer, international business. NOT inherently evil — depends on house, sign, and aspects.",
+backend/extracted_knowledge/refined_rules_llm.json:13731:      "strength_note": "In Jupiter's signs (Sagittarius/Pisces): Rahu gets controlled by Jupiter, much better results. In Saturn's signs: double malefic effect. In Venus signs: material gains through unconventional means.",
+backend/extracted_knowledge/refined_rules_llm.json-13732-      "common_misconception": "Guru Chandal Yoga is NOT always a dosha (affliction). In the modern globalized world, it often indicates EXACTLY the kind of unconventional wisdom that creates billionaires, tech leaders, and international figures. Evaluate house, sign, and aspects before condemning."
+/home/ubunutu/backend/extracted_knowledge/refined_rules_llm.json-13733-    },
+backend/extracted_knowledge/refined_rules_llm.json-13734-    "llm_confidence": 0.88,
+--
+backend/extracted_knowledge/refined_rules_llm.json-16415-    "condition": {
+backend/extracted_knowledge/refined_rules_llm.json-16416-      "planets": [],
+backend/extracted_knowledge/refined_rules_llm.json-16417-      "houses": [],
+backend/extracted_knowledge/refined_rules_llm.json:16418:      "description": "In female chart: 7th house, its lord, and Jupiter determine husband's nature"
+/home/ubunutu/backend/extracted_knowledge/refined_rules_llm.json-16419-    },
+backend/extracted_knowledge/refined_rules_llm.json-16420-    "result": {
+backend/extracted_knowledge/refined_rules_llm.json-16421-      "description": "For women: 7th lord's dignity = husband's character. Jupiter strong = noble husband. Mars in 7th = aggressive/military husband. Saturn = older/serious husband. Venus = romantic husband.",
+--
+backend/extracted_knowledge/refined_rules_llm.json-16432-    "condition": {
+backend/extracted_knowledge/refined_rules_llm.json-16433-      "planets": [],
+backend/extracted_knowledge/refined_rules_llm.json-16434-      "houses": [],
+backend/extracted_knowledge/refined_rules_llm.json:16435:      "description": "In female chart: 8th house severely afflicted by Mars/Saturn/Rahu without Jupiter aspect"
+/home/ubunutu/backend/extracted_knowledge/refined_rules_llm.json-16436-    },
+backend/extracted_knowledge/refined_rules_llm.json-16437-    "result": {
+backend/extracted_knowledge/refined_rules_llm.json-16438-      "description": "Risk of widowhood or husband's severe health issues. Jupiter's aspect on 8th protects from this. Modern: separation rather than literal widowhood.",
+--
+backend/extracted_knowledge/refined_rules_llm.json-16449-    "condition": {
+backend/extracted_knowledge/refined_rules_llm.json-16450-      "planets": [],
+backend/extracted_knowledge/refined_rules_llm.json-16451-      "houses": [],
+backend/extracted_knowledge/refined_rules_llm.json:16452:      "description": "In female chart: 5th house, Jupiter, and Moon determine fertility and children"
+/home/ubunutu/backend/extracted_knowledge/refined_rules_llm.json-16453-    },
+backend/extracted_knowledge/refined_rules_llm.json-16454-    "result": {
+backend/extracted_knowledge/refined_rules_llm.json-16455-      "description": "Jupiter strong = many children. 5th lord in 5th = devoted mother. Saturn/Ketu in 5th = delayed/fewer children. Moon afflicted = emotional difficulty with children.",
+--
+backend/extracted_knowledge/refined_rules_llm.json-16469-      "description": "Mars in 7th house in female chart (Manglik)"
+/home/ubunutu/backend/extracted_knowledge/refined_rules_llm.json-16470-    },
+backend/extracted_knowledge/refined_rules_llm.json-16471-    "result": {
+backend/extracted_knowledge/refined_rules_llm.json:16472:      "description": "More severe in female charts per classical texts. Husband aggressive, marital discord, possible widowhood. BUT same cancellation conditions apply (Mars own/exalt, Jupiter aspect, both Manglik).",
+backend/extracted_knowledge/refined_rules_llm.json-16473-      "nature": "malefic"
+/home/ubunutu/backend/extracted_knowledge/refined_rules_llm.json-16474-    },
+backend/extracted_knowledge/refined_rules_llm.json-16475-    "llm_confidence": 0.88,
+--
+backend/extracted_knowledge/refined_rules_llm.json-17615-      "description": "Moon+Venus+Ketu any two linked to Saturn or Jupiter"
+/home/ubunutu/backend/extracted_knowledge/refined_rules_llm.json-17616-    },
+backend/extracted_knowledge/refined_rules_llm.json-17617-    "result": {
+backend/extracted_knowledge/refined_rules_llm.json:17618:      "description": "Female will have uterus problems. Venus+Moon (female reproductive) afflicted by nodes = gynecological issues.",
+backend/extracted_knowledge/refined_rules_llm.json-17619-      "nature": "malefic"
+/home/ubunutu/backend/extracted_knowledge/refined_rules_llm.json-17620-    },
+backend/extracted_knowledge/refined_rules_llm.json-17621-    "llm_confidence": 0.88,
+backend/extracted_knowledge/refined_rules_llm.json:17622:    "refined_text": "med_uterus_female: Female will have uterus problems. Venus+Moon (female reproductive) afflicted by ",
+backend/extracted_knowledge/refined_rules_llm.json-17623-    "classical_reference": "Roots of Nadi Astrology (Naik) pp.196-199, Bhrigu Nandi Nadi medical rules"
+/home/ubunutu/backend/extracted_knowledge/refined_rules_llm.json-17624-  },
+/home/ubunutu/backend/extracted_knowledge/refined_rules_llm.json-17625-  {
+--
+backend/extracted_knowledge/refined_rules_llm.json-17785-      "description": "Above heart combo + linked to Venus for females"
+/home/ubunutu/backend/extracted_knowledge/refined_rules_llm.json-17786-    },
+backend/extracted_knowledge/refined_rules_llm.json-17787-    "result": {
+backend/extracted_knowledge/refined_rules_llm.json:17788:      "description": "Heart related problems in females. Same as male combo but Venus involvement indicates female cardiac issues.",
+backend/extracted_knowledge/refined_rules_llm.json-17789-      "nature": "malefic"
+/home/ubunutu/backend/extracted_knowledge/refined_rules_llm.json-17790-    },
+backend/extracted_knowledge/refined_rules_llm.json-17791-    "llm_confidence": 0.88,
+backend/extracted_knowledge/refined_rules_llm.json:17792:    "refined_text": "med_heart_female: Heart related problems in females. Same as male combo but Venus involvement indi",
+backend/extracted_knowledge/refined_rules_llm.json-17793-    "classical_reference": "Roots of Nadi Astrology (Naik) pp.196-199, Bhrigu Nandi Nadi medical rules"
+/home/ubunutu/backend/extracted_knowledge/refined_rules_llm.json-17794-  },
+/home/ubunutu/backend/extracted_knowledge/refined_rules_llm.json-17795-  {
+--
+backend/extracted_knowledge/refined_rules_llm.json-17867-    "condition": {
+backend/extracted_knowledge/refined_rules_llm.json-17868-      "planets": [],
+backend/extracted_knowledge/refined_rules_llm.json-17869-      "houses": [],
+backend/extracted_knowledge/refined_rules_llm.json:17870:      "description": "Moon+Mars+Ketu with Jupiter (males) or Venus (females)"
+/home/ubunutu/backend/extracted_knowledge/refined_rules_llm.json-17871-    },
+backend/extracted_knowledge/refined_rules_llm.json-17872-    "result": {
+backend/extracted_knowledge/refined_rules_llm.json-17873-      "description": "Carcinoma in body parts. Also indicates removal of a body part. Moon (growth) + Mars (abnormal) + Ketu (mysterious) = cancer indicator. CRITICAL: multiple confirmation needed.",
+
+[Showing results with pagination = limit: 250]

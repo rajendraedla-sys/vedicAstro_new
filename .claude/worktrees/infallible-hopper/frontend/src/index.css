@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+    background-color: #0a0a14;
+    color: #e2e8f0;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0f0f1a;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background: rgba(15, 15, 26, 0.8);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(51, 65, 85, 0.5);
+    border-radius: 16px;
+  }
+
+  .gold-text {
+    color: #fbbf24;
+  }
+
+  .cosmic-glow {
+    box-shadow: 0 0 20px rgba(95, 77, 255, 0.3);
+  }
+
+  .trust-arc-fill {
+    transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .planet-dot {
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .planet-dot:hover {
+    filter: brightness(1.5);
+  }
+
+  .swipe-card {
+    user-select: none;
+    touch-action: none;
+  }
+
+  .streaming-cursor::after {
+    content: '▊';
+    animation: blink 1s step-end infinite;
+    color: #5f4dff;
+    margin-left: 2px;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  .dasha-band {
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+
+  .dasha-band:hover {
+    opacity: 1;
+  }
+}

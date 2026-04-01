@@ -1,0 +1,1056 @@
+{
+  "session_id": "0c630ba8-201f-4c2b-9f3f-6591a154d77c",
+  "generated_at": "2026-03-23T22:29:23.129388",
+  "forecast_years": 10,
+  "windows": [
+    {
+      "start_date": "2026-03-23",
+      "end_date": "2026-06-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.3,
+        "relationship": 0.3,
+        "health": 0.49999999999999994,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Moon",
+      "antardasha_lord": "Jupiter",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Benefic Moon Mahadasha",
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2026-06-23",
+      "end_date": "2026-09-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.3,
+        "relationship": 0.3,
+        "health": 0.49999999999999994,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Moon",
+      "antardasha_lord": "Jupiter",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Benefic Moon Mahadasha",
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2026-09-23",
+      "end_date": "2026-12-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.3,
+        "relationship": 0.3,
+        "health": 0.49999999999999994,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Moon",
+      "antardasha_lord": "Jupiter",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Benefic Moon Mahadasha",
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2026-12-23",
+      "end_date": "2027-03-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.3,
+        "relationship": 0.3,
+        "health": 0.49999999999999994,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Moon",
+      "antardasha_lord": "Jupiter",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Benefic Moon Mahadasha",
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2027-03-23",
+      "end_date": "2027-06-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.3,
+        "relationship": 0.3,
+        "health": 0.49999999999999994,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Moon",
+      "antardasha_lord": "Jupiter",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Benefic Moon Mahadasha",
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2027-06-23",
+      "end_date": "2027-09-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.7,
+        "relationship": 0.3,
+        "health": 0.7,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Moon",
+      "antardasha_lord": "Saturn",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Benefic Moon Mahadasha",
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2027-09-23",
+      "end_date": "2027-12-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.7,
+        "relationship": 0.3,
+        "health": 0.7,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Moon",
+      "antardasha_lord": "Saturn",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Benefic Moon Mahadasha",
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2027-12-23",
+      "end_date": "2028-03-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.7,
+        "relationship": 0.3,
+        "health": 0.7,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Moon",
+      "antardasha_lord": "Saturn",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Benefic Moon Mahadasha",
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2028-03-23",
+      "end_date": "2028-06-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.7,
+        "relationship": 0.3,
+        "health": 0.7,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Moon",
+      "antardasha_lord": "Saturn",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Benefic Moon Mahadasha",
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2028-06-23",
+      "end_date": "2028-09-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.7,
+        "relationship": 0.3,
+        "health": 0.7,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Moon",
+      "antardasha_lord": "Saturn",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Benefic Moon Mahadasha",
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2028-09-23",
+      "end_date": "2028-12-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.7,
+        "relationship": 0.3,
+        "health": 0.7,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Moon",
+      "antardasha_lord": "Saturn",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Benefic Moon Mahadasha",
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2028-12-23",
+      "end_date": "2029-03-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.3,
+        "relationship": 0.3,
+        "health": 0.7,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Moon",
+      "antardasha_lord": "Mercury",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Harmonious Moon-Mercury dasha period",
+        "Benefic Moon Mahadasha",
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2029-03-23",
+      "end_date": "2029-06-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.3,
+        "relationship": 0.3,
+        "health": 0.7,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Moon",
+      "antardasha_lord": "Mercury",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Harmonious Moon-Mercury dasha period",
+        "Benefic Moon Mahadasha",
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2029-06-23",
+      "end_date": "2029-09-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.3,
+        "relationship": 0.3,
+        "health": 0.7,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Moon",
+      "antardasha_lord": "Mercury",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Harmonious Moon-Mercury dasha period",
+        "Benefic Moon Mahadasha",
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2029-09-23",
+      "end_date": "2029-12-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.3,
+        "relationship": 0.3,
+        "health": 0.7,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Moon",
+      "antardasha_lord": "Mercury",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Harmonious Moon-Mercury dasha period",
+        "Benefic Moon Mahadasha",
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2029-12-23",
+      "end_date": "2030-03-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.3,
+        "relationship": 0.3,
+        "health": 0.7,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Moon",
+      "antardasha_lord": "Mercury",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Harmonious Moon-Mercury dasha period",
+        "Benefic Moon Mahadasha",
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2030-03-23",
+      "end_date": "2030-06-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.3,
+        "relationship": 0.3,
+        "health": 0.7,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Moon",
+      "antardasha_lord": "Mercury",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Harmonious Moon-Mercury dasha period",
+        "Benefic Moon Mahadasha",
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2030-06-23",
+      "end_date": "2030-09-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.3,
+        "relationship": 0.3,
+        "health": 0.7,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Moon",
+      "antardasha_lord": "Ketu",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Benefic Moon Mahadasha",
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2030-09-23",
+      "end_date": "2030-12-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.3,
+        "relationship": 0.3,
+        "health": 0.7,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Moon",
+      "antardasha_lord": "Ketu",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Benefic Moon Mahadasha",
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2030-12-23",
+      "end_date": "2031-03-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.3,
+        "relationship": 0.6,
+        "health": 0.49999999999999994,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Moon",
+      "antardasha_lord": "Venus",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Benefic Moon Mahadasha",
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2031-03-23",
+      "end_date": "2031-06-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.3,
+        "relationship": 0.6,
+        "health": 0.49999999999999994,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Moon",
+      "antardasha_lord": "Venus",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Benefic Moon Mahadasha",
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2031-06-23",
+      "end_date": "2031-09-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.3,
+        "relationship": 0.6,
+        "health": 0.49999999999999994,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Moon",
+      "antardasha_lord": "Venus",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Benefic Moon Mahadasha",
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2031-09-23",
+      "end_date": "2031-12-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.3,
+        "relationship": 0.6,
+        "health": 0.49999999999999994,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Moon",
+      "antardasha_lord": "Venus",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Benefic Moon Mahadasha",
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2031-12-23",
+      "end_date": "2032-03-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.3,
+        "relationship": 0.6,
+        "health": 0.49999999999999994,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Moon",
+      "antardasha_lord": "Venus",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Benefic Moon Mahadasha",
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2032-03-23",
+      "end_date": "2032-06-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.3,
+        "relationship": 0.6,
+        "health": 0.49999999999999994,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Moon",
+      "antardasha_lord": "Venus",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Benefic Moon Mahadasha",
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2032-06-23",
+      "end_date": "2032-09-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.3,
+        "relationship": 0.6,
+        "health": 0.49999999999999994,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Moon",
+      "antardasha_lord": "Venus",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Benefic Moon Mahadasha",
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2032-09-23",
+      "end_date": "2032-12-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.5,
+        "relationship": 0.3,
+        "health": 0.7,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Moon",
+      "antardasha_lord": "Sun",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Harmonious Moon-Sun dasha period",
+        "Benefic Moon Mahadasha",
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2032-12-23",
+      "end_date": "2033-03-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.5,
+        "relationship": 0.3,
+        "health": 0.7,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Moon",
+      "antardasha_lord": "Sun",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Harmonious Moon-Sun dasha period",
+        "Benefic Moon Mahadasha",
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2033-03-23",
+      "end_date": "2033-06-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.3,
+        "relationship": 0.7,
+        "health": 0.7,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Mars",
+      "antardasha_lord": "Mars",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Harmonious Mars-Mars dasha period",
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [
+        "Mars Mahadasha requires patience"
+      ],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2033-06-23",
+      "end_date": "2033-09-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.3,
+        "relationship": 0.7,
+        "health": 0.7,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Mars",
+      "antardasha_lord": "Mars",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Harmonious Mars-Mars dasha period",
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [
+        "Mars Mahadasha requires patience"
+      ],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2033-09-23",
+      "end_date": "2033-12-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.3,
+        "relationship": 0.7,
+        "health": 0.7,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Mars",
+      "antardasha_lord": "Rahu",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [
+        "Mars Mahadasha requires patience"
+      ],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2033-12-23",
+      "end_date": "2034-03-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.3,
+        "relationship": 0.7,
+        "health": 0.7,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Mars",
+      "antardasha_lord": "Rahu",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [
+        "Mars Mahadasha requires patience"
+      ],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2034-03-23",
+      "end_date": "2034-06-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.3,
+        "relationship": 0.7,
+        "health": 0.7,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Mars",
+      "antardasha_lord": "Rahu",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [
+        "Mars Mahadasha requires patience"
+      ],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2034-06-23",
+      "end_date": "2034-09-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.3,
+        "relationship": 0.7,
+        "health": 0.7,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Mars",
+      "antardasha_lord": "Rahu",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [
+        "Mars Mahadasha requires patience"
+      ],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2034-09-23",
+      "end_date": "2034-12-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.3,
+        "relationship": 0.7,
+        "health": 0.49999999999999994,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Mars",
+      "antardasha_lord": "Jupiter",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Harmonious Mars-Jupiter dasha period",
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [
+        "Mars Mahadasha requires patience"
+      ],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2034-12-23",
+      "end_date": "2035-03-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.3,
+        "relationship": 0.7,
+        "health": 0.49999999999999994,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Mars",
+      "antardasha_lord": "Jupiter",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Harmonious Mars-Jupiter dasha period",
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [
+        "Mars Mahadasha requires patience"
+      ],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2035-03-23",
+      "end_date": "2035-06-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.3,
+        "relationship": 0.7,
+        "health": 0.49999999999999994,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Mars",
+      "antardasha_lord": "Jupiter",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Harmonious Mars-Jupiter dasha period",
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [
+        "Mars Mahadasha requires patience"
+      ],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2035-06-23",
+      "end_date": "2035-09-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.3,
+        "relationship": 0.7,
+        "health": 0.49999999999999994,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Mars",
+      "antardasha_lord": "Jupiter",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Harmonious Mars-Jupiter dasha period",
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [
+        "Mars Mahadasha requires patience"
+      ],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2035-09-23",
+      "end_date": "2035-12-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.7,
+        "relationship": 0.7,
+        "health": 0.7,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Mars",
+      "antardasha_lord": "Saturn",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [
+        "Mars Mahadasha requires patience"
+      ],
+      "matched_patterns": []
+    },
+    {
+      "start_date": "2035-12-23",
+      "end_date": "2036-03-23",
+      "duration_months": 3,
+      "overall_score": 0.656,
+      "category_scores": {
+        "career": 0.7,
+        "relationship": 0.7,
+        "health": 0.7,
+        "finance": 0.656
+      },
+      "confidence": 0.4,
+      "data_quality": "low",
+      "mahadasha_lord": "Mars",
+      "antardasha_lord": "Saturn",
+      "transit_summary": "Favorable transit period",
+      "positive_factors": [
+        "Planets matured: Sun, Moon, Mars"
+      ],
+      "challenging_factors": [
+        "Mars Mahadasha requires patience"
+      ],
+      "matched_patterns": []
+    }
+  ],
+  "category_forecasts": {
+    "career": {
+      "average_outlook": 0.39,
+      "peak_period": {
+        "score": 0.7,
+        "start": "2027-06-23",
+        "end": "2027-09-23"
+      },
+      "trend": "improving",
+      "key_dasha": "Moon"
+    },
+    "relationship": {
+      "average_outlook": 0.472,
+      "peak_period": {
+        "score": 0.7,
+        "start": "2033-03-23",
+        "end": "2033-06-23"
+      },
+      "trend": "improving",
+      "key_dasha": "Mars"
+    },
+    "health": {
+      "average_outlook": 0.62,
+      "peak_period": {
+        "score": 0.7,
+        "start": "2027-06-23",
+        "end": "2027-09-23"
+      },
+      "trend": "improving",
+      "key_dasha": "Moon"
+    },
+    "finance": {
+      "average_outlook": 0.656,
+      "peak_period": {
+        "score": 0.656,
+        "start": "2026-03-23",
+        "end": "2026-06-23"
+      },
+      "trend": "challenging",
+      "key_dasha": "Moon"
+    },
+    "education": {
+      "average_outlook": 0.656,
+      "peak_period": {
+        "score": 0.656,
+        "start": "2026-03-23",
+        "end": "2026-06-23"
+      },
+      "trend": "challenging",
+      "key_dasha": "Moon"
+    },
+    "family": {
+      "average_outlook": 0.656,
+      "peak_period": {
+        "score": 0.656,
+        "start": "2026-03-23",
+        "end": "2026-06-23"
+      },
+      "trend": "challenging",
+      "key_dasha": "Moon"
+    },
+    "spiritual": {
+      "average_outlook": 0.656,
+      "peak_period": {
+        "score": 0.656,
+        "start": "2026-03-23",
+        "end": "2026-06-23"
+      },
+      "trend": "challenging",
+      "key_dasha": "Moon"
+    },
+    "travel": {
+      "average_outlook": 0.656,
+      "peak_period": {
+        "score": 0.656,
+        "start": "2026-03-23",
+        "end": "2026-06-23"
+      },
+      "trend": "challenging",
+      "key_dasha": "Moon"
+    },
+    "legal": {
+      "average_outlook": 0.656,
+      "peak_period": {
+        "score": 0.656,
+        "start": "2026-03-23",
+        "end": "2026-06-23"
+      },
+      "trend": "challenging",
+      "key_dasha": "Moon"
+    },
+    "other": {
+      "average_outlook": 0.656,
+      "peak_period": {
+        "score": 0.656,
+        "start": "2026-03-23",
+        "end": "2026-06-23"
+      },
+      "trend": "challenging",
+      "key_dasha": "Moon"
+    }
+  },
+  "overall_outlook": "A period of emotional growth and nurturing with favorable opportunities"
+}

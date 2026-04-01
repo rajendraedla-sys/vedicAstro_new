@@ -1,0 +1,754 @@
+  ---
+  The Deep Matrix Architecture: Astrology as Feature Engineering
+
+  The fundamental shift is this:
+
+  TRADITIONAL APPROACH (What I was doing)
+  ═══════════════════════════════════════
+  Chart → Apply known rules → Predictions
+          (Human-coded)
+
+  AI RESEARCH APPROACH (What we need)
+  ═══════════════════════════════════════
+  Chart → Extract EVERY feature → ML discovers patterns → Predictions
+          (1000+ dimensions)      (Auto-correlation)     (+ Confidence)
+                                        ↑
+                                  User Outcomes
+                                 (Labeled Data)
+
+  ---
+  The Complete Feature Matrix
+
+  Let me design the DEEP MATRIX that captures ALL astrological information:
+
+  ┌─────────────────────────────────────────────────────────────────────────────┐
+  │                    ASTROLOGICAL FEATURE MATRIX                               │
+  │                    ══════════════════════════════                            │
+  │                                                                              │
+  │  Total Dimensions: ~2,500+ features per chart                               │
+  │                                                                              │
+  ├─────────────────────────────────────────────────────────────────────────────┤
+  │                                                                              │
+  │  1. PLANET POSITION TENSOR (9 planets × 7 attributes = 63 features)         │
+  │  ══════════════════════════════════════════════════════════════════         │
+  │                                                                              │
+  │  For EACH of 9 planets (Su, Mo, Ma, Me, Ju, Ve, Sa, Ra, Ke):               │
+  │  ┌─────────────────────────────────────────────────────────────┐           │
+  │  │  longitude: 0-360 (continuous)                              │           │
+  │  │  sign: 1-12 (categorical → one-hot: 12 dims)               │           │
+  │  │  house: 1-12 (categorical → one-hot: 12 dims)              │           │
+  │  │  degree_in_sign: 0-30 (continuous)                         │           │
+  │  │  nakshatra: 1-27 (categorical → one-hot: 27 dims)          │           │
+  │  │  nakshatra_pada: 1-4                                        │           │
+  │  │  nakshatra_lord: planet (9 dims)                           │           │
+  │  └─────────────────────────────────────────────────────────────┘           │
+  │                                                                              │
+  │  2. DIGNITY MATRIX (9 planets × 6 states = 54 features)                     │
+  │  ═══════════════════════════════════════════════════════                    │
+  │                                                                              │
+  │  For EACH planet:                                                           │
+  │  ┌─────────────────────────────────────────────────────────────┐           │
+  │  │  is_exalted: bool (+ exaltation_degree proximity 0-1)       │           │
+  │  │  is_debilitated: bool (+ debilitation_degree proximity)     │           │
+  │  │  is_own_sign: bool                                          │           │
+  │  │  is_moolatrikona: bool (+ degree range check)               │           │
+  │  │  is_friend_sign: bool                                       │           │
+  │  │  is_enemy_sign: bool                                        │           │
+  │  │  dignity_score: -2 to +2 (computed)                         │           │
+  │  └─────────────────────────────────────────────────────────────┘           │
+  │                                                                              │
+  │  3. COMBUSTION MATRIX (8 planets × 3 features = 24)                         │
+  │  ══════════════════════════════════════════════════                         │
+  │                                                                              │
+  │  For each planet (except Sun):                                              │
+  │  ┌─────────────────────────────────────────────────────────────┐           │
+  │  │  is_combust: bool                                           │           │
+  │  │  combustion_degree: 0-17 (distance from Sun)                │           │
+  │  │  combustion_strength: 0-1 (1=fully combust, 0=not)          │           │
+  │  │  is_cazimi: bool (within 17' - extremely strong)            │           │
+  │  └─────────────────────────────────────────────────────────────┘           │
+  │                                                                              │
+  │  4. RETROGRADE MATRIX (7 planets × 2 = 14 features)                         │
+  │  ══════════════════════════════════════════════════                         │
+  │                                                                              │
+  │  ┌─────────────────────────────────────────────────────────────┐           │
+  │  │  is_retrograde: bool                                        │           │
+  │  │  retrograde_strength: 0-1 (how deep in retrograde)          │           │
+  │  │  is_stationary: bool (about to turn - powerful)             │           │
+  │  └─────────────────────────────────────────────────────────────┘           │
+  │                                                                              │
+  │  5. PLANET-PLANET ASPECT MATRIX (9×9×4 = 324 features)                      │
+  │  ═════════════════════════════════════════════════════                      │
+  │                                                                              │
+  │  For EVERY planet pair (A, B):                                              │
+  │  ┌─────────────────────────────────────────────────────────────┐           │
+  │  │  aspect_exists: bool                                        │           │
+  │  │  aspect_type: conjunction/opposition/trine/square/sextile   │           │
+  │  │  aspect_strength: 0.25, 0.50, 0.75, 1.0                     │           │
+  │  │  aspect_applying: bool (approaching exact)                  │           │
+  │  │  orb_degrees: 0-15                                          │           │
+  │  │                                                              │           │
+  │  │  Mars aspects: 4th (0.75), 7th (1.0), 8th (1.0)             │           │
+  │  │  Jupiter aspects: 5th (1.0), 7th (1.0), 9th (1.0)           │           │
+  │  │  Saturn aspects: 3rd (0.75), 7th (1.0), 10th (1.0)          │           │
+  │  │  All planets: 7th aspect (1.0)                              │           │
+  │  └─────────────────────────────────────────────────────────────┘           │
+  │                                                                              │
+  │  6. CONJUNCTION MATRIX (36 unique pairs × 3 = 108 features)                 │
+  │  ═══════════════════════════════════════════════════════════               │
+  │                                                                              │
+  │  ┌─────────────────────────────────────────────────────────────┐           │
+  │  │  For each planet pair:                                       │           │
+  │  │  is_conjunct: bool (same sign)                              │           │
+  │  │  conjunction_tightness: orb in degrees                      │           │
+  │  │  is_combust_conjunction: bool (with Sun)                    │           │
+  │  │  is_war: bool (graha yuddha - within 1°)                    │           │
+  │  │  war_winner: which planet (if applicable)                   │           │
+  │  └─────────────────────────────────────────────────────────────┘           │
+  │                                                                              │
+  │  7. DISPOSITOR MATRIX (9×9 = 81 features)                                   │
+  │  ═══════════════════════════════════════                                    │
+  │                                                                              │
+  │  ┌─────────────────────────────────────────────────────────────┐           │
+  │  │  For each planet:                                            │           │
+  │  │  dispositor: which planet rules its sign                    │           │
+  │  │  dispositor_strength: dignity of dispositor                 │           │
+  │  │  dispositor_chain: final dispositor (atmakaraka-like)       │           │
+  │  │  mutual_reception: bool (parivartana yoga)                  │           │
+  │  │  dispositor_aspects_planet: bool                            │           │
+  │  └─────────────────────────────────────────────────────────────┘           │
+  │                                                                              │
+  │  8. HOUSE LORD PLACEMENT MATRIX (12×12 = 144 features)                      │
+  │  ═════════════════════════════════════════════════════                      │
+  │                                                                              │
+  │  ┌─────────────────────────────────────────────────────────────┐           │
+  │  │  For each house (1-12):                                      │           │
+  │  │  lord_planet: which planet                                  │           │
+  │  │  lord_placed_in_house: 1-12 (the KEY relationship!)         │           │
+  │  │  lord_dignity: exalted/own/friend/enemy/debil               │           │
+  │  │  lord_combust: bool                                         │           │
+  │  │  lord_retrograde: bool                                      │           │
+  │  │  lord_aspected_by: [planets]                                │           │
+  │  │  lord_conjunct_with: [planets]                              │           │
+  │  │                                                              │           │
+  │  │  Example: "7th lord in 10th" is ONE cell in this matrix     │           │
+  │  │  This is the CORE of predictive astrology!                  │           │
+  │  └─────────────────────────────────────────────────────────────┘           │
+  │                                                                              │
+  │  9. HOUSE OCCUPANCY MATRIX (12 houses × 9 planets = 108 features)           │
+  │  ════════════════════════════════════════════════════════════               │
+  │                                                                              │
+  │  ┌─────────────────────────────────────────────────────────────┐           │
+  │  │  For each house:                                             │           │
+  │  │  planets_in_house: [list]                                   │           │
+  │  │  benefics_count: 0-4                                        │           │
+  │  │  malefics_count: 0-4                                        │           │
+  │  │  total_planets: 0-9                                         │           │
+  │  │  strongest_planet: which one                                │           │
+  │  │  is_empty: bool                                             │           │
+  │  │  aspected_by_benefics: count                                │           │
+  │  │  aspected_by_malefics: count                                │           │
+  │  └─────────────────────────────────────────────────────────────┘           │
+  │                                                                              │
+  │  10. KARAKA MATRIX (Natural + Chara = ~50 features)                         │
+  │  ══════════════════════════════════════════════════                         │
+  │                                                                              │
+  │  ┌─────────────────────────────────────────────────────────────┐           │
+  │  │  NATURAL KARAKAS (Naisargika):                               │           │
+  │  │  ─────────────────────────────                               │           │
+  │  │  Sun: soul, father, authority → position, dignity, aspects  │           │
+  │  │  Moon: mind, mother → position, dignity, nakshatra          │           │
+  │  │  Mars: siblings, courage → position, dignity                │           │
+  │  │  Mercury: speech, intellect → position, dignity             │           │
+  │  │  Jupiter: children, wisdom, husband → position              │           │
+  │  │  Venus: spouse, luxury, wife → position                     │           │
+  │  │  Saturn: longevity, karma → position                        │           │
+  │  │                                                              │           │
+  │  │  For each karaka:                                            │           │
+  │  │  karaka_house_from_lagna: where is it                       │           │
+  │  │  karaka_house_from_moon: where from chandra                 │           │
+  │  │  karaka_strength: shadbala or computed                      │           │
+  │  │  karaka_afflicted: malefic aspects/conjunction              │           │
+  │  │                                                              │           │
+  │  │  CHARA KARAKAS (Jaimini - degree-based):                     │           │
+  │  │  ─────────────────────────────────────                       │           │
+  │  │  atmakaraka: highest degree planet (soul)                   │           │
+  │  │  amatyakaraka: 2nd highest (career)                         │           │
+  │  │  bhratrikaraka: 3rd (siblings)                              │           │
+  │  │  matrikaraka: 4th (mother)                                  │           │
+  │  │  putrakaraka: 5th (children)                                │           │
+  │  │  gnatikaraka: 6th (relatives)                               │           │
+  │  │  darakaraka: 7th lowest (spouse)                            │           │
+  │  │                                                              │           │
+  │  │  For each chara karaka: position, dignity, navamsa          │           │
+  │  └─────────────────────────────────────────────────────────────┘           │
+  │                                                                              │
+  │  11. NAKSHATRA DEEP MATRIX (9 planets × 27 nakshatras × features)           │
+  │  ════════════════════════════════════════════════════════════               │
+  │                                                                              │
+  │  ┌─────────────────────────────────────────────────────────────┐           │
+  │  │  For EACH planet's nakshatra (not just Moon!):               │           │
+  │  │                                                              │           │
+  │  │  nakshatra_id: 1-27                                         │           │
+  │  │  nakshatra_lord: planet                                     │           │
+  │  │  nakshatra_deity: symbolic influence                        │           │
+  │  │  nakshatra_gana: deva/manushya/rakshasa                     │           │
+  │  │  nakshatra_guna: sattva/rajas/tamas                         │           │
+  │  │  nakshatra_tattva: fire/earth/air/water/ether               │           │
+  │  │  nakshatra_yoni: animal symbol (compatibility)              │           │
+  │  │  nakshatra_nadi: vata/pitta/kapha                           │           │
+  │  │  pada: 1-4 (navamsa mapping)                                │           │
+  │  │                                                              │           │
+  │  │  CROSS-NAKSHATRA ANALYSIS:                                   │           │
+  │  │  ─────────────────────────                                   │           │
+  │  │  moon_nakshatra_lord_position: where is Moon's nak lord     │           │
+  │  │  lagna_nakshatra_lord_position: where is Lagna's nak lord   │           │
+  │  │  sun_nakshatra_lord_dasha: when does Sun's nak lord run     │           │
+  │  │                                                              │           │
+  │  │  NAME SYLLABLE ANALYSIS:                                     │           │
+  │  │  ────────────────────────                                    │           │
+  │  │  moon_nakshatra_syllables: ["Ti", "Tu", "Te", "To"]         │           │
+  │  │  user_name_first_syllable: "Pra"                            │           │
+  │  │  name_nakshatra_match: bool                                 │           │
+  │  │  name_match_score: 0-1                                      │           │
+  │  └─────────────────────────────────────────────────────────────┘           │
+  │                                                                              │
+  │  12. YOGA DETECTION MATRIX (~100 yogas × strength = 200 features)           │
+  │  ════════════════════════════════════════════════════════════               │
+  │                                                                              │
+  │  ┌─────────────────────────────────────────────────────────────┐           │
+  │  │  For EACH classical yoga:                                    │           │
+  │  │                                                              │           │
+  │  │  PANCHA MAHAPURUSHA:                                         │           │
+  │  │  yoga_ruchaka: Mars in kendra in own/exalted                │           │
+  │  │  yoga_bhadra: Mercury in kendra in own/exalted              │           │
+  │  │  yoga_hamsa: Jupiter in kendra in own/exalted               │           │
+  │  │  yoga_malavya: Venus in kendra in own/exalted               │           │
+  │  │  yoga_shasha: Saturn in kendra in own/exalted               │           │
+  │  │                                                              │           │
+  │  │  RAJA YOGAS:                                                 │           │
+  │  │  yoga_raja_1: kendra lord + trikona lord conjunction        │           │
+  │  │  yoga_raja_2: 9th + 10th lord exchange                      │           │
+  │  │  ... (detect ALL combinations)                              │           │
+  │  │                                                              │           │
+  │  │  DHANA YOGAS (wealth):                                       │           │
+  │  │  yoga_dhana_1: 2nd + 11th lords conjunction                 │           │
+  │  │  yoga_dhana_2: Jupiter in 2nd or 11th                       │           │
+  │  │                                                              │           │
+  │  │  ARISHTA YOGAS (difficulties):                               │           │
+  │  │  yoga_kemadruma: Moon with no planets 2nd/12th              │           │
+  │  │  yoga_daridra: 11th lord in 6th/8th/12th                    │           │
+  │  │                                                              │           │
+  │  │  For each yoga:                                              │           │
+  │  │  yoga_present: bool                                         │           │
+  │  │  yoga_strength: 0-1 (based on planet dignity)               │           │
+  │  │  yoga_activation_dasha: when will it activate               │           │
+  │  └─────────────────────────────────────────────────────────────┘           │
+  │                                                                              │
+  │  13. DIVISIONAL CHART FEATURES (D9, D10, D7, etc.)                          │
+  │  ════════════════════════════════════════════════                           │
+  │                                                                              │
+  │  ┌─────────────────────────────────────────────────────────────┐           │
+  │  │  NAVAMSA (D-9) - Marriage & Dharma:                          │           │
+  │  │  ─────────────────────────────────                           │           │
+  │  │  d9_lagna: sign                                             │           │
+  │  │  d9_planet_positions: [9 planets × sign]                    │           │
+  │  │  vargottama_planets: [which planets same sign D1-D9]        │           │
+  │  │  pushkara_navamsa: [planets in auspicious navamsas]         │           │
+  │  │  d9_7th_lord: marriage indicator                            │           │
+  │  │  d9_venus_position: spouse nature                           │           │
+  │  │                                                              │           │
+  │  │  DASHAMSA (D-10) - Career:                                   │           │
+  │  │  ──────────────────────                                      │           │
+  │  │  d10_lagna: sign                                            │           │
+  │  │  d10_10th_lord: career direction                            │           │
+  │  │  d10_sun_position: authority in career                      │           │
+  │  │                                                              │           │
+  │  │  SAPTAMSA (D-7) - Children:                                  │           │
+  │  │  ─────────────────────────                                   │           │
+  │  │  d7_5th_lord: children indicator                            │           │
+  │  │  d7_jupiter: putra karaka in D7                             │           │
+  │  └─────────────────────────────────────────────────────────────┘           │
+  │                                                                              │
+  │  14. SHADBALA (6-fold strength) - 9 planets × 6 = 54 features               │
+  │  ═══════════════════════════════════════════════════════════               │
+  │                                                                              │
+  │  ┌─────────────────────────────────────────────────────────────┐           │
+  │  │  For each planet:                                            │           │
+  │  │  sthana_bala: positional strength (sign, house, direction)  │           │
+  │  │  dig_bala: directional strength (kendras)                   │           │
+  │  │  kala_bala: temporal strength (day/night, hora, year)       │           │
+  │  │  cheshta_bala: motional strength (retrograde bonus)         │           │
+  │  │  naisargika_bala: natural strength (Sun>Moon>Mars...)       │           │
+  │  │  drik_bala: aspectual strength (benefic vs malefic)         │           │
+  │  │  total_shadbala: weighted sum                               │           │
+  │  │  required_shadbala: minimum for full effect                 │           │
+  │  │  shadbala_ratio: total/required (>1 = strong)               │           │
+  │  └─────────────────────────────────────────────────────────────┘           │
+  │                                                                              │
+  │  15. ASHTAKAVARGA MATRIX (7 planets × 12 houses = 84 features)              │
+  │  ═════════════════════════════════════════════════════════════             │
+  │                                                                              │
+  │  ┌─────────────────────────────────────────────────────────────┐           │
+  │  │  For each planet (Sun to Saturn):                            │           │
+  │  │  house_points: [8 points distributed across 12 houses]      │           │
+  │  │  sarvashtakavarga: total points per house                   │           │
+  │  │  kaksha: which planet's contribution triggered              │           │
+  │  │                                                              │           │
+  │  │  For transits:                                               │           │
+  │  │  transit_bindus: points in transit sign                     │           │
+  │  │  transit_favorable: >4 bindus = good transit                │           │
+  │  └─────────────────────────────────────────────────────────────┘           │
+  │                                                                              │
+  │  16. DASHA SEQUENCE FEATURES                                                │
+  │  ══════════════════════════                                                 │
+  │                                                                              │
+  │  ┌─────────────────────────────────────────────────────────────┐           │
+  │  │  birth_dasha: starting mahadasha at birth                   │           │
+  │  │  birth_dasha_balance: years remaining at birth              │           │
+  │  │                                                              │           │
+  │  │  For each dasha period (past & future):                      │           │
+  │  │  mahadasha_lord: planet                                     │           │
+  │  │  md_houses_ruled: [list]                                    │           │
+  │  │  md_house_placed: where is MD lord                          │           │
+  │  │  md_dignity: exalted/own/friend/enemy/debil                 │           │
+  │  │  md_nakshatra: which nakshatra                              │           │
+  │  │  md_nakshatra_lord: secondary influence                     │           │
+  │  │  md_yogas_activated: which yogas become active              │           │
+  │  │  md_houses_activated: which houses become prominent         │           │
+  │  │                                                              │           │
+  │  │  antardasha_lord: planet                                    │           │
+  │  │  ad_relationship_to_md: friend/neutral/enemy                │           │
+  │  │  ad_house_from_md: 1-12                                     │           │
+  │  │  ad_mutual_aspect: bool                                     │           │
+  │  │                                                              │           │
+  │  │  pratyantardasha_lord: planet                               │           │
+  │  │  pd_fine_timing: daily/weekly influence                     │           │
+  │  └─────────────────────────────────────────────────────────────┘           │
+  │                                                                              │
+  │  17. TRANSIT OVERLAY FEATURES (for any date)                                │
+  │  ═══════════════════════════════════════════                                │
+  │                                                                              │
+  │  ┌─────────────────────────────────────────────────────────────┐           │
+  │  │  For each transiting planet:                                 │           │
+  │  │  transit_sign: current sign                                 │           │
+  │  │  transit_house_from_lagna: 1-12                             │           │
+  │  │  transit_house_from_moon: 1-12 (Gochara)                    │           │
+  │  │  transit_nakshatra: current nakshatra                       │           │
+  │  │  transit_over_natal: conjunct natal planets?                │           │
+  │  │  transit_aspect_natal: aspecting natal planets?             │           │
+  │  │                                                              │           │
+  │  │  SPECIAL TRANSITS:                                           │           │
+  │  │  saturn_sade_sati: phase (rising/peak/setting)              │           │
+  │  │  jupiter_transit_house: fortune indicator                   │           │
+  │  │  rahu_ketu_axis: eclipse sensitive points                   │           │
+  │  │                                                              │           │
+  │  │  DOUBLE TRANSIT (Parashari):                                 │           │
+  │  │  jupiter_saturn_double_transit: [houses both aspect]        │           │
+  │  │  → Events happen when BOTH Jupiter AND Saturn aspect house  │           │
+  │  └─────────────────────────────────────────────────────────────┘           │
+  │                                                                              │
+  └─────────────────────────────────────────────────────────────────────────────┘
+
+  ---
+  The Auto-Correlation Discovery Engine
+
+  Now HERE is where AI/ML transforms astrology:
+
+  ┌─────────────────────────────────────────────────────────────────────────────┐
+  │                    AUTO-CORRELATION DISCOVERY ENGINE                         │
+  │                    ═════════════════════════════════                         │
+  ├─────────────────────────────────────────────────────────────────────────────┤
+  │                                                                              │
+  │  TRADITIONAL: Astrologer says "7th lord in 10th = spouse from workplace"    │
+  │  AI APPROACH: Find this pattern automatically from 10,000 charts            │
+  │                                                                              │
+  │  ┌────────────────────────────────────────────────────────────────────┐    │
+  │  │                                                                     │    │
+  │  │   STEP 1: FEATURE EXTRACTION (Done above - 2500+ features)         │    │
+  │  │   ═══════════════════════════════════════════════════════          │    │
+  │  │                                                                     │    │
+  │  │   STEP 2: OUTCOME LABELING (From user feedback)                    │    │
+  │  │   ══════════════════════════════════════════════                   │    │
+  │  │                                                                     │    │
+  │  │   User provides timestamped events:                                │    │
+  │  │   ┌───────────────────────────────────────────────────────┐       │    │
+  │  │   │  event_type: "marriage"                                │       │    │
+  │  │   │  event_date: "2005-03-15"                              │       │    │
+  │  │   │  event_details: {                                      │       │    │
+  │  │   │    met_spouse: "at_work"        ← Labeled outcome!     │       │    │
+  │  │   │    spouse_nature: "ambitious"                          │       │    │
+  │  │   │    age_at_marriage: 27                                 │       │    │
+  │  │   │  }                                                     │       │    │
+  │  │   │  dasha_at_event: "Saturn-Mars-Venus"                   │       │    │
+  │  │   │  transits_at_event: {...}                              │       │    │
+  │  │   └───────────────────────────────────────────────────────┘       │    │
+  │  │                                                                     │    │
+  │  │   STEP 3: PATTERN MINING                                           │    │
+  │  │   ═══════════════════════                                          │    │
+  │  │                                                                     │    │
+  │  │   Query: "What features correlate with met_spouse='at_work'?"      │    │
+  │  │                                                                     │    │
+  │  │   ML discovers:                                                    │    │
+  │  │   ┌───────────────────────────────────────────────────────┐       │    │
+  │  │   │  Feature                        | Correlation | P-value│       │    │
+  │  │   │  ──────────────────────────────────────────────────── │       │    │
+  │  │   │  7th_lord_in_10th              | 0.72        | <0.001 │       │    │
+  │  │   │  10th_lord_aspects_7th         | 0.65        | <0.001 │       │    │
+  │  │   │  venus_in_10th                 | 0.58        | 0.003  │       │    │
+  │  │   │  7th_lord_conjunct_mercury     | 0.45        | 0.012  │       │    │
+  │  │   │  d9_7th_lord_in_10th           | 0.41        | 0.018  │       │    │
+  │  │   │  saturn_aspects_7th_AND_10th   | 0.38        | 0.024  │       │    │
+  │  │   └───────────────────────────────────────────────────────┘       │    │
+  │  │                                                                     │    │
+  │  │   → RULE GENERATED: "When 7th lord is in 10th AND 10th lord        │    │
+  │  │     aspects 7th, probability of meeting spouse at work = 72%"      │    │
+  │  │                                                                     │    │
+  │  │   This is DISCOVERED, not hand-coded!                              │    │
+  │  │                                                                     │    │
+  │  └────────────────────────────────────────────────────────────────────┘    │
+  │                                                                              │
+  │  STEP 4: MULTI-DIMENSIONAL PATTERN DISCOVERY                                │
+  │  ═══════════════════════════════════════════════                            │
+  │                                                                              │
+  │  ┌────────────────────────────────────────────────────────────────────┐    │
+  │  │                                                                     │    │
+  │  │  GRADIENT BOOSTING / RANDOM FOREST for feature importance:         │    │
+  │  │                                                                     │    │
+  │  │  Target: "Will marriage happen in this dasha?"                     │    │
+  │  │                                                                     │    │
+  │  │  Top 20 features (auto-discovered):                                │    │
+  │  │  ┌─────────────────────────────────────────────────────┐          │    │
+  │  │  │  1. dasha_lord_rules_7th           : 0.152 importance│          │    │
+  │  │  │  2. dasha_lord = venus             : 0.134           │          │    │
+  │  │  │  3. jupiter_transit_7th_from_moon  : 0.098           │          │    │
+  │  │  │  4. d9_7th_lord_dignity            : 0.087           │          │    │
+  │  │  │  5. venus_not_combust              : 0.076           │          │    │
+  │  │  │  6. 7th_house_not_afflicted        : 0.068           │          │    │
+  │  │  │  7. darakaraka_strength            : 0.062           │          │    │
+  │  │  │  8. double_transit_on_7th          : 0.058           │          │    │
+  │  │  │  9. moon_nakshatra_favorable       : 0.054           │          │    │
+  │  │  │ 10. antardasha_lord_relationship   : 0.051           │          │    │
+  │  │  │ ...                                                  │          │    │
+  │  │  └─────────────────────────────────────────────────────┘          │    │
+  │  │                                                                     │    │
+  │  │  INTERACTION EFFECTS (discovered automatically):                   │    │
+  │  │  ───────────────────────────────────────────────                   │    │
+  │  │  • venus_dasha × jupiter_transit_7th → +23% marriage probability  │    │
+  │  │  • saturn_dasha × saturn_transit_7th → -15% (Sade Sati delay)     │    │
+  │  │  • 7th_lord_retrograde × rahu_7th → +18% unconventional marriage  │    │
+  │  │                                                                     │    │
+  │  │  These interactions may not be in classical texts but are REAL!   │    │
+  │  │                                                                     │    │
+  │  └────────────────────────────────────────────────────────────────────┘    │
+  │                                                                              │
+  │  STEP 5: CONFIDENCE CALIBRATION                                             │
+  │  ══════════════════════════════                                             │
+  │                                                                              │
+  │  ┌────────────────────────────────────────────────────────────────────┐    │
+  │  │                                                                     │    │
+  │  │  Not just "marriage likely" but:                                   │    │
+  │  │                                                                     │    │
+  │  │  "Marriage probability: 78% ± 8%"                                  │    │
+  │  │                                                                     │    │
+  │  │  Based on:                                                         │    │
+  │  │  • 847 similar charts in database                                  │    │
+  │  │  • 661 had marriage in this dasha combination (78%)                │    │
+  │  │  • Confidence interval from bootstrap sampling                     │    │
+  │  │                                                                     │    │
+  │  │  Broken down by factor:                                            │    │
+  │  │  ┌───────────────────────────────────────────────────┐            │    │
+  │  │  │  Factor                    │ Contribution │ Conf  │            │    │
+  │  │  │  ─────────────────────────────────────────────── │            │    │
+  │  │  │  7th lord in Venus dasha   │ +28%         │ 92%   │            │    │
+  │  │  │  Jupiter transit to 7th    │ +18%         │ 85%   │            │    │
+  │  │  │  D9 7th lord strong        │ +12%         │ 78%   │            │    │
+  │  │  │  Venus not combust         │ +8%          │ 88%   │            │    │
+  │  │  │  No malefic in 7th         │ +7%          │ 72%   │            │    │
+  │  │  │  Nakshatra compatibility   │ +5%          │ 65%   │            │    │
+  │  │  │  ─────────────────────────────────────────────── │            │    │
+  │  │  │  Base rate                 │ 15%          │ N/A   │            │    │
+  │  │  │  TOTAL                     │ 78%          │       │            │    │
+  │  │  └───────────────────────────────────────────────────┘            │    │
+  │  │                                                                     │    │
+  │  └────────────────────────────────────────────────────────────────────┘    │
+  │                                                                              │
+  └─────────────────────────────────────────────────────────────────────────────┘
+
+  ---
+  The Feedback-Driven Learning Loop
+
+  ┌─────────────────────────────────────────────────────────────────────────────┐
+  │                    CONTINUOUS LEARNING ARCHITECTURE                          │
+  ├─────────────────────────────────────────────────────────────────────────────┤
+  │                                                                              │
+  │                         ┌──────────────────┐                                │
+  │                         │   KNOWLEDGE BASE  │                                │
+  │                         │   (18,444 rules)  │                                │
+  │                         └────────┬─────────┘                                │
+  │                                  │                                           │
+  │                                  ▼                                           │
+  │  ┌────────────────┐    ┌──────────────────┐    ┌────────────────┐          │
+  │  │                │    │                  │    │                │          │
+  │  │  User Chart    │───▶│  FEATURE MATRIX  │───▶│  ML PREDICTOR  │          │
+  │  │  (2500+ dims)  │    │  EXTRACTION      │    │  (Ensemble)    │          │
+  │  │                │    │                  │    │                │          │
+  │  └────────────────┘    └──────────────────┘    └───────┬────────┘          │
+  │                                                         │                    │
+  │                                                         ▼                    │
+  │                                               ┌──────────────────┐          │
+  │                                               │   PREDICTIONS    │          │
+  │                                               │   + Confidence   │          │
+  │                                               │   + Reasoning    │          │
+  │                                               └────────┬─────────┘          │
+  │                                                        │                    │
+  │             ┌──────────────────────────────────────────┤                    │
+  │             │                                          │                    │
+  │             ▼                                          ▼                    │
+  │  ┌──────────────────┐                       ┌──────────────────┐           │
+  │  │  SHOWN TO USER   │                       │  STORED FOR      │           │
+  │  │                  │                       │  VALIDATION      │           │
+  │  │  "Career change  │                       │                  │           │
+  │  │   likely 2025-06 │                       │  pred_id: xxx    │           │
+  │  │   to 2026-02"    │                       │  features: {...} │           │
+  │  │                  │                       │  prediction: ... │           │
+  │  └────────┬─────────┘                       │  confidence: 0.7 │           │
+  │           │                                  │  rules_used: [...│           │
+  │           │                                  └──────────────────┘           │
+  │           │                                           │                     │
+  │           │    ┌────────────────────────┐            │                     │
+  │           │    │                        │            │                     │
+  │           └───▶│   USER LIVES LIFE...   │◀───────────┘                     │
+  │                │                        │                                   │
+  │                └───────────┬────────────┘                                   │
+  │                            │                                                │
+  │                            ▼                                                │
+  │                ┌───────────────────────┐                                   │
+  │                │  EVENT HAPPENS!       │                                   │
+  │                │  Career change: 2025-09│                                   │
+  │                └───────────┬───────────┘                                   │
+  │                            │                                                │
+  │                            ▼                                                │
+  │                ┌───────────────────────────────────────────────┐           │
+  │                │           USER FEEDBACK CAPTURE               │           │
+  │                │           ═════════════════════               │           │
+  │                │                                               │           │
+  │                │  Event Type: Career Change                    │           │
+  │                │  Date: 2025-09-15                             │           │
+  │                │                                               │           │
+  │                │  Q: Was this predicted? [Yes ●] [No] [Partial]│           │
+  │                │  Q: How accurate was timing? [████░] 4/5     │           │
+  │                │  Q: Nature of change:                         │           │
+  │                │     [●] Promotion  [ ] New job  [ ] Fired     │           │
+  │                │  Q: Any additional context? [______________]  │           │
+  │                │                                               │           │
+  │                │  [Submit Feedback]                            │           │
+  │                └───────────────────┬───────────────────────────┘           │
+  │                                    │                                        │
+  │                                    ▼                                        │
+  │                ┌───────────────────────────────────────────────┐           │
+  │                │           OUTCOME CORRELATION ENGINE          │           │
+  │                │           ══════════════════════════          │           │
+  │                │                                               │           │
+  │                │  Prediction ID: xxx                           │           │
+  │                │  Predicted: "Career change 2025-06 to 2026-02"│           │
+  │                │  Actual: "Career change 2025-09-15"           │           │
+  │                │                                               │           │
+  │                │  ANALYSIS:                                    │           │
+  │                │  ─────────                                    │           │
+  │                │  • Timing accuracy: 85% (within window)       │           │
+  │                │  • Event type: EXACT MATCH                    │           │
+  │                │  • Dasha at event: Saturn-Jupiter-Mercury     │           │
+  │                │  • Jupiter transit: 10th house ✓              │           │
+  │                │                                               │           │
+  │                │  RULE VALIDATION:                             │           │
+  │                │  ────────────────                             │           │
+  │                │  Rule "10th lord dasha = career change"       │           │
+  │                │    Previous confidence: 0.72                  │           │
+  │                │    This outcome: CONFIRMED                    │           │
+  │                │    Updated confidence: 0.73 (+0.01)           │           │
+  │                │                                               │           │
+  │                │  Rule "Jupiter transit 10th = promotion"      │           │
+  │                │    Previous confidence: 0.68                  │           │
+  │                │    This outcome: CONFIRMED (was promotion)    │           │
+  │                │    Updated confidence: 0.69 (+0.01)           │           │
+  │                │                                               │           │
+  │                └───────────────────┬───────────────────────────┘           │
+  │                                    │                                        │
+  │                                    ▼                                        │
+  │                ┌───────────────────────────────────────────────┐           │
+  │                │           MODEL RETRAINING QUEUE              │           │
+  │                │           ═════════════════════               │           │
+  │                │                                               │           │
+  │                │  New labeled datapoint added to training set  │           │
+  │                │  Training set size: 12,847 events             │           │
+  │                │                                               │           │
+  │                │  Retrain trigger: Every 100 new events        │           │
+  │                │  Last retrain: 2026-03-20                     │           │
+  │                │  Next retrain: After 47 more events           │           │
+  │                │                                               │           │
+  │                │  A/B test: New model vs current model         │           │
+  │                │  If new model accuracy > current + 2%: DEPLOY │           │
+  │                │                                               │           │
+  │                └───────────────────────────────────────────────┘           │
+  │                                                                              │
+  └─────────────────────────────────────────────────────────────────────────────┘
+
+  ---
+  Revised Architecture Phases
+
+  Now thinking as an AI research architect:
+
+  PHASE 1: DEEP FEATURE ENGINEERING
+  ═════════════════════════════════
+  Not coding predictions, but building the COMPLETE feature extraction pipeline.
+
+  Deliverables:
+  ├── feature_extractor.py
+  │   ├── extract_planet_positions(chart) → 63 features
+  │   ├── extract_dignity_matrix(chart) → 54 features
+  │   ├── extract_aspect_matrix(chart) → 324 features
+  │   ├── extract_house_lord_matrix(chart) → 144 features
+  │   ├── extract_karaka_matrix(chart) → 50 features
+  │   ├── extract_nakshatra_matrix(chart) → 243 features
+  │   ├── extract_yoga_matrix(chart) → 200 features
+  │   ├── extract_divisional_charts(chart) → 150 features
+  │   ├── extract_shadbala(chart) → 54 features
+  │   ├── extract_ashtakavarga(chart) → 84 features
+  │   └── extract_all() → 2500+ feature vector
+  │
+  ├── feature_storage.py
+  │   └── Store feature vectors in efficient format (Parquet/HDF5)
+  │
+  └── Tests: Verify feature extraction on 100 known charts
+
+
+  PHASE 2: OUTCOME DATA COLLECTION
+  ════════════════════════════════
+  Build the infrastructure to collect and label life events.
+
+  Deliverables:
+  ├── event_capture_ui.py
+  │   ├── Detailed event forms (marriage, career, children, health, etc.)
+  │   ├── Date precision (year/month/day/time if known)
+  │   ├── Event attributes (e.g., spouse_met_where, child_gender)
+  │   └── Prediction linkage (was this predicted?)
+  │
+  ├── outcome_schema.py
+  │   ├── Event types with attributes
+  │   ├── Validation rules
+  │   └── Anonymization for research
+  │
+  ├── data_pipeline.py
+  │   ├── Link event to chart features at event time
+  │   ├── Calculate dasha/antardasha/pratyantardasha at event
+  │   ├── Calculate transits at event
+  │   └── Store as labeled training example
+  │
+  └── Bootstrap: Import existing events with full feature computation
+
+
+  PHASE 3: PATTERN DISCOVERY ENGINE
+  ═════════════════════════════════
+  Build ML infrastructure to discover patterns.
+
+  Deliverables:
+  ├── correlation_finder.py
+  │   ├── Univariate: Which single features predict which outcomes?
+  │   ├── Bivariate: Which feature PAIRS predict outcomes?
+  │   ├── Statistical significance testing
+  │   └── Effect size calculation
+  │
+  ├── model_training.py
+  │   ├── Gradient Boosting for feature importance
+  │   ├── Random Forest for interaction discovery
+  │   ├── Neural network for complex patterns
+  │   └── Ensemble for final predictions
+  │
+  ├── rule_validator.py
+  │   ├── Take each rule from 18,444 KB rules
+  │   ├── Test against outcome data
+  │   ├── Calculate empirical confidence
+  │   └── Flag rules that don't validate
+  │
+  ├── pattern_discovery.py
+  │   ├── Find NEW patterns not in classical texts
+  │   ├── Surface surprising correlations
+  │   └── Human review queue for new rules
+  │
+  └── Model versioning and A/B testing infrastructure
+
+
+  PHASE 4: PREDICTION GENERATION
+  ══════════════════════════════
+  Generate predictions WITH confidence intervals.
+
+  Deliverables:
+  ├── prediction_engine.py
+  │   ├── For each dasha period, compute:
+  │   │   ├── Probability of each event type
+  │   │   ├── Confidence interval
+  │   │   ├── Contributing factors (explainability)
+  │   │   └── Similar chart outcomes (evidence)
+  │   │
+  │   ├── Monthly granularity (pratyantardasha level)
+  │   └── 10-15 year forecast
+  │
+  ├── timing_refinement.py
+  │   ├── Use transit overlays to narrow windows
+  │   ├── Double transit for major events
+  │   ├── Nakshatra transits for fine timing
+  │   └── Ashtakavarga for transit strength
+  │
+  ├── explainable_predictions.py
+  │   ├── "This prediction because..."
+  │   ├── List contributing rules with sources
+  │   ├── Show similar charts and their outcomes
+  │   └── Confidence breakdown by factor
+  │
+  └── Research report generator
+
+
+  PHASE 5: CONTINUOUS LEARNING
+  ════════════════════════════
+  Close the loop for continuous improvement.
+
+  Deliverables:
+  ├── feedback_processor.py
+  │   ├── Match outcomes to predictions
+  │   ├── Update rule confidences
+  │   ├── Queue model retraining
+  │   └── Surface anomalies for human review
+  │
+  ├── model_deployment.py
+  │   ├── A/B testing framework
+  │   ├── Gradual rollout
+  │   ├── Rollback capability
+  │   └── Performance monitoring
+  │
+  ├── research_dashboard.py
+  │   ├── Aggregate statistics
+  │   ├── Rule validation status
+  │   ├── New pattern discoveries
+  │   └── Model performance over time
+  │
+  └── API for researchers to query anonymized data
+
+  ---
+  The Key Insight
+
+  Traditional astrology: "Apply rule X when condition Y is met"
+
+  AI astrology:
+  1. Extract EVERY possible feature from the chart (2500+)
+  2. Collect labeled outcomes from users
+  3. Let ML discover which feature combinations predict which outcomes
+  4. Continuously validate and improve
+
+  The 18,444 rules become our starting hypothesis, not our final answer. ML either validates them (and gives confidence scores) or discovers they don't hold (and we flag them). Plus, ML can discover NEW
+  patterns that B.V. Raman never documented because he didn't have 10,000 charts with labeled outcomes.
+
+  ---
+  This is how we re-engineer heavenly knowledge with AI.
+
+  Should I start designing the deep feature extraction system, or would you like to discuss specific aspects of this architecture further?

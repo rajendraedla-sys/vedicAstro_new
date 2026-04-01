@@ -1,0 +1,252 @@
+/home/ubunutu/backend/ashtakavarga.py-269-    Classification:
+/home/ubunutu/backend/ashtakavarga.py-270-    - 30+ bindus: "excellent"
+/home/ubunutu/backend/ashtakavarga.py-271-    - 25-29 bindus: "strong"
+/home/ubunutu/backend/ashtakavarga.py:272:    - 20-24 bindus: "average"
+/home/ubunutu/backend/ashtakavarga.py-273-    - 15-19 bindus: "weak"
+/home/ubunutu/backend/ashtakavarga.py-274-    - <15 bindus: "afflicted"
+/home/ubunutu/backend/ashtakavarga.py-275-
+--
+/home/ubunutu/backend/ashtakavarga.py-287-        elif bindus >= 25:
+/home/ubunutu/backend/ashtakavarga.py-288-            assessment = "strong"
+/home/ubunutu/backend/ashtakavarga.py-289-        elif bindus >= 20:
+/home/ubunutu/backend/ashtakavarga.py:290:            assessment = "average"
+/home/ubunutu/backend/ashtakavarga.py-291-        elif bindus >= 15:
+/home/ubunutu/backend/ashtakavarga.py-292-            assessment = "weak"
+/home/ubunutu/backend/ashtakavarga.py-293-        else:
+--
+/home/ubunutu/backend/ashtakavarga.py-342-        "sarvashtakavarga": sav,
+/home/ubunutu/backend/ashtakavarga.py-343-        "house_strength": house_strength,
+/home/ubunutu/backend/ashtakavarga.py-344-        "total_bindus": total_bindus,
+/home/ubunutu/backend/ashtakavarga.py:345:        "average_per_house": round(total_bindus / 12, 1),
+/home/ubunutu/backend/ashtakavarga.py-346-        "strongest_house": {
+/home/ubunutu/backend/ashtakavarga.py-347-            "house": strongest_house,
+/home/ubunutu/backend/ashtakavarga.py-348-            "bindus": sav[strongest_house],
+--
+/home/ubunutu/backend/ashtakavarga.py-363-            "total_bindus": planet_totals[weakest_planet]
+/home/ubunutu/backend/ashtakavarga.py-364-        },
+/home/ubunutu/backend/ashtakavarga.py-365-        "summary": {
+/home/ubunutu/backend/ashtakavarga.py:366:            "overall_strength": "strong" if total_bindus >= 300 else "average" if total_bindus >= 250 else "weak",
+/home/ubunutu/backend/ashtakavarga.py-367-            "note": _get_ashtakavarga_note(total_bindus, house_strength)
+/home/ubunutu/backend/ashtakavarga.py-368-        }
+/home/ubunutu/backend/ashtakavarga.py-369-    }
+--
+/home/ubunutu/backend/ashtakavarga.py-378-        return "Overall strong chart with good bindu distribution"
+/home/ubunutu/backend/ashtakavarga.py-379-    elif afflicted_houses:
+/home/ubunutu/backend/ashtakavarga.py-380-        house_names = {
+/home/ubunutu/backend/ashtakavarga.py:381:            1: "self/health", 2: "wealth/family", 3: "siblings/courage",
+/home/ubunutu/backend/ashtakavarga.py-382-            4: "home/mother", 5: "children/creativity", 6: "enemies/health",
+/home/ubunutu/backend/ashtakavarga.py-383-            7: "spouse/partnerships", 8: "longevity/obstacles", 9: "fortune/father",
+/home/ubunutu/backend/ashtakavarga.py-384-            10: "career/status", 11: "gains/income", 12: "losses/moksha"
+--
+/home/ubunutu/backend/ashtakavarga.py-388-    elif excellent_houses:
+/home/ubunutu/backend/ashtakavarga.py-389-        return f"Strong houses: {', '.join(str(h) for h in excellent_houses)}"
+/home/ubunutu/backend/ashtakavarga.py-390-    else:
+/home/ubunutu/backend/ashtakavarga.py:391:        return "Average bindu distribution"
+/home/ubunutu/backend/ashtakavarga.py-392-
+/home/ubunutu/backend/ashtakavarga.py-393-
+/home/ubunutu/backend/ashtakavarga.py-394-def analyze_transit_with_ashtakavarga(
+--
+/home/ubunutu/backend/dasha_life_mapper.py-266-    event_type: str
+/home/ubunutu/backend/dasha_life_mapper.py-267-    natural_age_range: Tuple[int, int]
+/home/ubunutu/backend/dasha_life_mapper.py-268-
+/home/ubunutu/backend/dasha_life_mapper.py:269:    # Dasha coverage during natural range
+/home/ubunutu/backend/dasha_life_mapper.py-270-    periods_in_range: List[DashaPeriod] = field(default_factory=list)
+/home/ubunutu/backend/dasha_life_mapper.py-271-    favorability_scores: List[FavorabilityScore] = field(default_factory=list)
+/home/ubunutu/backend/dasha_life_mapper.py-272-
+--
+/home/ubunutu/backend/nadi_search.py-79-        self.chart_model = ChartEmbeddingModel()
+/home/ubunutu/backend/nadi_search.py-80-        self.life_model = LifeEmbeddingModel()
+/home/ubunutu/backend/nadi_search.py-81-
+/home/ubunutu/backend/nadi_search.py:82:        # In-memory storage for development
+/home/ubunutu/backend/nadi_search.py-83-        self._profiles: Dict[str, Dict] = {}
+/home/ubunutu/backend/nadi_search.py-84-        self._chart_embeddings: Dict[str, np.ndarray] = {}
+/home/ubunutu/backend/nadi_search.py-85-        self._life_embeddings: Dict[str, np.ndarray] = {}
+--
+/home/ubunutu/backend/explanation_generator.py-27-class ExplanationLevel(Enum):
+/home/ubunutu/backend/explanation_generator.py-28-    """Level of explanation detail."""
+/home/ubunutu/backend/explanation_generator.py-29-    BRIEF = "brief"          # 2-3 sentences
+/home/ubunutu/backend/explanation_generator.py:30:    STANDARD = "standard"    # Paragraph with key points
+/home/ubunutu/backend/explanation_generator.py-31-    DETAILED = "detailed"    # Full analysis with factors
+/home/ubunutu/backend/explanation_generator.py-32-    TECHNICAL = "technical"  # Include astrological terminology
+/home/ubunutu/backend/explanation_generator.py-33-
+--
+/home/ubunutu/backend/explanation_generator.py-85-        self.planet_descriptions = {
+/home/ubunutu/backend/explanation_generator.py-86-            "Sun": "represents your core self, authority, and life force",
+/home/ubunutu/backend/explanation_generator.py-87-            "Moon": "governs your emotions, mind, and inner needs",
+/home/ubunutu/backend/explanation_generator.py:88:            "Mars": "drives your energy, courage, and assertiveness",
+/home/ubunutu/backend/explanation_generator.py-89-            "Mercury": "rules your intellect, communication, and adaptability",
+/home/ubunutu/backend/explanation_generator.py-90-            "Jupiter": "brings expansion, wisdom, and good fortune",
+/home/ubunutu/backend/explanation_generator.py-91-            "Venus": "influences love, beauty, and material pleasures",
+--
+/home/ubunutu/backend/explanation_generator.py-98-        self.house_descriptions = {
+/home/ubunutu/backend/explanation_generator.py-99-            1: "self, personality, and physical body",
+/home/ubunutu/backend/explanation_generator.py-100-            2: "wealth, family, and speech",
+/home/ubunutu/backend/explanation_generator.py:101:            3: "courage, siblings, and communication",
+/home/ubunutu/backend/explanation_generator.py-102-            4: "home, mother, and emotional security",
+/home/ubunutu/backend/explanation_generator.py-103-            5: "creativity, children, and intelligence",
+/home/ubunutu/backend/explanation_generator.py-104-            6: "health challenges, enemies, and service",
+--
+/home/ubunutu/backend/explanation_generator.py-167-        prediction: PredictionResult,
+/home/ubunutu/backend/explanation_generator.py-168-        level: ExplanationLevel
+/home/ubunutu/backend/explanation_generator.py-169-    ) -> str:
+/home/ubunutu/backend/explanation_generator.py:170:        """Generate summary paragraph."""
+/home/ubunutu/backend/explanation_generator.py-171-        topic = prediction.topic.replace("_", " ")
+/home/ubunutu/backend/explanation_generator.py-172-
+/home/ubunutu/backend/explanation_generator.py-173-        # Count positive vs negative factors
+--
+/home/ubunutu/backend/explanation_generator.py-221-        level: ExplanationLevel
+/home/ubunutu/backend/explanation_generator.py-222-    ) -> str:
+/home/ubunutu/backend/explanation_generator.py-223-        """Generate narrative-style explanation."""
+/home/ubunutu/backend/explanation_generator.py:224:        paragraphs = []
+/home/ubunutu/backend/explanation_generator.py-225-
+/home/ubunutu/backend/explanation_generator.py-226-        # Group factors by influence
+/home/ubunutu/backend/explanation_generator.py-227-        positive_factors = [f for f in prediction.factors if f.influence == "positive"]
+/home/ubunutu/backend/explanation_generator.py-228-        negative_factors = [f for f in prediction.factors if f.influence == "negative"]
+/home/ubunutu/backend/explanation_generator.py-229-        neutral_factors = [f for f in prediction.factors if f.influence == "neutral"]
+/home/ubunutu/backend/explanation_generator.py-230-
+/home/ubunutu/backend/explanation_generator.py:231:        # Positive factors paragraph
+/home/ubunutu/backend/explanation_generator.py-232-        if positive_factors:
+/home/ubunutu/backend/explanation_generator.py-233-            positive_text = "The chart shows several supportive elements. "
+/home/ubunutu/backend/explanation_generator.py-234-
+--
+/home/ubunutu/backend/explanation_generator.py-237-                plain = self._factor_to_plain_english(factor)
+/home/ubunutu/backend/explanation_generator.py-238-                positive_text += f"{plain} "
+/home/ubunutu/backend/explanation_generator.py-239-
+/home/ubunutu/backend/explanation_generator.py:240:            paragraphs.append(positive_text.strip())
+/home/ubunutu/backend/explanation_generator.py-241-
+/home/ubunutu/backend/explanation_generator.py:242:        # Negative factors paragraph
+/home/ubunutu/backend/explanation_generator.py-243-        if negative_factors and level in [ExplanationLevel.DETAILED, ExplanationLevel.TECHNICAL]:
+/home/ubunutu/backend/explanation_generator.py-244-            negative_text = "There are areas that may require attention. "
+/home/ubunutu/backend/explanation_generator.py-245-
+--
+/home/ubunutu/backend/explanation_generator.py-248-                plain = self._factor_to_plain_english(factor)
+/home/ubunutu/backend/explanation_generator.py-249-                negative_text += f"{plain} "
+/home/ubunutu/backend/explanation_generator.py-250-
+/home/ubunutu/backend/explanation_generator.py:251:            paragraphs.append(negative_text.strip())
+/home/ubunutu/backend/explanation_generator.py-252-
+/home/ubunutu/backend/explanation_generator.py:253:        # Timing paragraph if available
+/home/ubunutu/backend/explanation_generator.py-254-        if prediction.timing_windows and level != ExplanationLevel.BRIEF:
+/home/ubunutu/backend/explanation_generator.py-255-            timing_text = "Regarding timing, "
+/home/ubunutu/backend/explanation_generator.py-256-            for window in prediction.timing_windows[:2]:
+/home/ubunutu/backend/explanation_generator.py-257-                timing_text += f"{window.description}. "
+/home/ubunutu/backend/explanation_generator.py:258:            paragraphs.append(timing_text.strip())
+/home/ubunutu/backend/explanation_generator.py-259-
+/home/ubunutu/backend/explanation_generator.py:260:        return "\n\n".join(paragraphs)
+/home/ubunutu/backend/explanation_generator.py-261-
+/home/ubunutu/backend/explanation_generator.py-262-    def _generate_structured_body(
+/home/ubunutu/backend/explanation_generator.py-263-        self,
+--
+/home/ubunutu/backend/tajaka.py-261-    house_interpretations = {
+/home/ubunutu/backend/tajaka.py-262-        1: "Excellent year for self, health, and new beginnings",
+/home/ubunutu/backend/tajaka.py-263-        2: "Focus on wealth, family, and resources",
+/home/ubunutu/backend/tajaka.py:264:        3: "Year of courage, siblings, short travels, communications",
+/home/ubunutu/backend/tajaka.py-265-        4: "Domestic matters, property, mother, emotional security",
+/home/ubunutu/backend/tajaka.py-266-        5: "Children, romance, creativity, speculation, intelligence",
+/home/ubunutu/backend/tajaka.py-267-        6: "Health vigilance needed, competition, service, enemies",
+--
+/home/ubunutu/backend/tajaka.py-329-    themes = {
+/home/ubunutu/backend/tajaka.py-330-        "Sun": "authority, recognition, health, government",
+/home/ubunutu/backend/tajaka.py-331-        "Moon": "emotions, public life, travel, mother",
+/home/ubunutu/backend/tajaka.py:332:        "Mars": "energy, courage, property, competition",
+/home/ubunutu/backend/tajaka.py-333-        "Mercury": "communication, business, education, skills",
+/home/ubunutu/backend/tajaka.py-334-        "Jupiter": "wisdom, expansion, fortune, children",
+/home/ubunutu/backend/tajaka.py-335-        "Venus": "relationships, arts, luxury, happiness",
+--
+/home/ubunutu/backend/tajaka.py-468-    Returns:
+/home/ubunutu/backend/tajaka.py-469-        Dict with Ithasala analysis
+/home/ubunutu/backend/tajaka.py-470-    """
+/home/ubunutu/backend/tajaka.py:471:    # Planet speeds (average degrees per day)
+/home/ubunutu/backend/tajaka.py-472-    speeds = {
+/home/ubunutu/backend/tajaka.py-473-        "Moon": 13.0, "Mercury": 1.5, "Venus": 1.2, "Sun": 1.0,
+/home/ubunutu/backend/tajaka.py-474-        "Mars": 0.5, "Jupiter": 0.08, "Saturn": 0.03,
+--
+/home/ubunutu/backend/rule_refinement_pipeline.py-64-- Only mark is_valid_rule=true if this is a SPECIFIC, ACTIONABLE astrological rule
+/home/ubunutu/backend/rule_refinement_pipeline.py-65-- Generic statements like "planets affect houses" are NOT valid rules
+/home/ubunutu/backend/rule_refinement_pipeline.py-66-- Rules must have clear CONDITIONS and RESULTS
+/home/ubunutu/backend/rule_refinement_pipeline.py:67:- If the text is fragmentary or unclear, mark as invalid
+/home/ubunutu/backend/rule_refinement_pipeline.py-68-"""
+/home/ubunutu/backend/rule_refinement_pipeline.py-69-
+/home/ubunutu/backend/rule_refinement_pipeline.py-70-BATCH_SIZE = 20  # Rules to process per batch
+--
+/home/ubunutu/backend/rule_refinement_pipeline.py-138-            'rejected_rules': 0,
+/home/ubunutu/backend/rule_refinement_pipeline.py-139-            'errors': 0
+/home/ubunutu/backend/rule_refinement_pipeline.py-140-        }
+/home/ubunutu/backend/rule_refinement_pipeline.py:141:        self.refined_rules = []  # In-memory storage if no DB
+/home/ubunutu/backend/rule_refinement_pipeline.py-142-
+/home/ubunutu/backend/rule_refinement_pipeline.py-143-    async def refine_rule(self, raw_rule: Dict) -> Optional[Dict]:
+/home/ubunutu/backend/rule_refinement_pipeline.py-144-        """
+--
+/home/ubunutu/backend/models.py-104-    contradicted_events: int
+/home/ubunutu/backend/models.py-105-    inconclusive_events: int
+/home/ubunutu/backend/models.py-106-
+/home/ubunutu/backend/models.py:107:    average_match_score: float
+/home/ubunutu/backend/models.py-108-    overall_confidence_adjustment: float
+/home/ubunutu/backend/models.py-109-
+/home/ubunutu/backend/models.py-110-    strongest_validations: List[dict] = []
+--
+/home/ubunutu/backend/intelligent_narrative_generator.py-280-STYLE:
+/home/ubunutu/backend/intelligent_narrative_generator.py-281-- Address native as "you/your"
+/home/ubunutu/backend/intelligent_narrative_generator.py-282-- Use MD-AD-PAD terminology with actual dates when provided
+/home/ubunutu/backend/intelligent_narrative_generator.py:283:- 2-3 SHORT paragraphs maximum, each paragraph 3-4 sentences
+/home/ubunutu/backend/intelligent_narrative_generator.py-284-- Specific ages, dates, months — not vague "soon" or "in the coming years"
+/home/ubunutu/backend/intelligent_narrative_generator.py-285-- End each section with 1 specific actionable recommendation
+/home/ubunutu/backend/intelligent_narrative_generator.py-286-
+--
+/home/ubunutu/backend/intelligent_narrative_generator.py-310-
+/home/ubunutu/backend/intelligent_narrative_generator.py-311-GENDER-SPECIFIC: For marriage topic — if male, Venus is wife karaka; if female, Jupiter is husband karaka. Use the correct karaka.
+/home/ubunutu/backend/intelligent_narrative_generator.py-312-
+/home/ubunutu/backend/intelligent_narrative_generator.py:313:INSTRUCTION: Write 2-3 SHORT paragraphs. Start with the house lord position. Explain what the dasha periods activated. If window hasn't started yet, state "This window has not yet begun" and SKIP this section."""
+/home/ubunutu/backend/intelligent_narrative_generator.py-314-
+/home/ubunutu/backend/intelligent_narrative_generator.py-315-PRESENT_SECTION_PROMPT = """Generate the "Current Situation (Present)" section for {topic}.
+/home/ubunutu/backend/intelligent_narrative_generator.py-316-
+--
+/home/ubunutu/backend/intelligent_narrative_generator.py-332-
+/home/ubunutu/backend/intelligent_narrative_generator.py-333-GENDER-SPECIFIC: For marriage — male: Venus is wife karaka; female: Jupiter is husband karaka.
+/home/ubunutu/backend/intelligent_narrative_generator.py-334-
+/home/ubunutu/backend/intelligent_narrative_generator.py:335:INSTRUCTION: Write 2-3 SHORT paragraphs. Start with current dasha lord's effect on {topic}. Explain what the AD/PAD activates in the next 3-6 months. Be specific about months/dates, not vague.
+/home/ubunutu/backend/intelligent_narrative_generator.py-336-
+/home/ubunutu/backend/intelligent_narrative_generator.py-337-End with ONE specific actionable recommendation. For career: "switch vs stay", "leadership vs technical path". For wealth: "save vs invest", "real estate vs equity". For marriage: "actively pursue vs let it come". Base advice on dominant planet and dasha lord."""
+/home/ubunutu/backend/intelligent_narrative_generator.py-338-
+--
+/home/ubunutu/backend/intelligent_narrative_generator.py-356-=== CHALLENGING PERIODS (navigate carefully) ===
+/home/ubunutu/backend/intelligent_narrative_generator.py-357-{challenging_periods}
+/home/ubunutu/backend/intelligent_narrative_generator.py-358-
+/home/ubunutu/backend/intelligent_narrative_generator.py:359:INSTRUCTION: Write 2-3 SHORT paragraphs. Give SPECIFIC dates (e.g., "Venus-Mars AD from Dec 2026 to Feb 2028"). Rank the windows. State exactly what Jupiter/Saturn transits to watch. No placeholder text like "[Year, e.g., 2026]".
+/home/ubunutu/backend/intelligent_narrative_generator.py-360-
+/home/ubunutu/backend/intelligent_narrative_generator.py-361-End with a SPECIFIC action plan: what to do in the next 3 months, next 6 months, and next 12 months. Be concrete: "apply for promotions during Venus AD (March-August 2027)" not "good things will happen"."""
+/home/ubunutu/backend/intelligent_narrative_generator.py-362-
+--
+/home/ubunutu/backend/timing_engine_v2.py-310-        analysis = {"available": True, "houses": {}}
+/home/ubunutu/backend/timing_engine_v2.py-311-
+/home/ubunutu/backend/timing_engine_v2.py-312-        for house in topic_houses:
+/home/ubunutu/backend/timing_engine_v2.py:313:            bindus = sav.get(house, 28)  # Default to average
+/home/ubunutu/backend/timing_engine_v2.py-314-            gate = "open" if bindus >= 25 else "partial" if bindus >= 20 else "blocked"
+/home/ubunutu/backend/timing_engine_v2.py-315-
+/home/ubunutu/backend/timing_engine_v2.py-316-            analysis["houses"][house] = {
+--
+/home/ubunutu/backend/main.py-1883-# =========== Knowledge Base API ===========
+/home/ubunutu/backend/main.py-1884-
+/home/ubunutu/backend/main.py-1885-# Initialize the RAG system (lazy loading)
+/home/ubunutu/backend/main.py:1886:_rag_instance = None
+/home/ubunutu/backend/main.py-1887-
+/home/ubunutu/backend/main.py:1888:def get_rag_instance():
+/home/ubunutu/backend/main.py-1889-    """Get or create the RAG system instance."""
+/home/ubunutu/backend/main.py:1890:    global _rag_instance
+/home/ubunutu/backend/main.py:1891:    if _rag_instance is None:
+/home/ubunutu/backend/main.py-1892-        try:
+/home/ubunutu/backend/main.py:1893:            from enhanced_rag import EnhancedAstroRAG
+/home/ubunutu/backend/main.py-1894-            knowledge_dir = Path(__file__).parent / "extracted_knowledge"
+/home/ubunutu/backend/main.py-1895-            if knowledge_dir.exists():
+/home/ubunutu/backend/main.py:1896:                _rag_instance = EnhancedAstroRAG(str(knowledge_dir))
+/home/ubunutu/backend/main.py-1897-        except Exception as e:
+/home/ubunutu/backend/main.py-1898-            print(f"Failed to initialize RAG: {e}")
+/home/ubunutu/backend/main.py:1899:    return _rag_instance
+/home/ubunutu/backend/main.py-1900-
+/home/ubunutu/backend/main.py-1901-
+/home/ubunutu/backend/main.py-1902-@app.get("/knowledge/stats")
+/home/ubunutu/backend/main.py-1903-async def get_knowledge_stats():
+/home/ubunutu/backend/main.py-1904-    """Get statistics about the extracted knowledge base."""
+/home/ubunutu/backend/main.py:1905:    rag = get_rag_instance()
+/home/ubunutu/backend/main.py:1906:    if not rag:
+
+[Showing results with pagination = limit: 250]

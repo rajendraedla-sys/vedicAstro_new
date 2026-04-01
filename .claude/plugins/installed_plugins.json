@@ -1,0 +1,42 @@
+{
+  "version": 2,
+  "plugins": {
+    "pyright-lsp@claude-plugins-official": [
+      {
+        "scope": "project",
+        "projectPath": "/home/ubunutu",
+        "installPath": "/home/ubunutu/.claude/plugins/cache/claude-plugins-official/pyright-lsp/1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2026-03-30T03:57:58.489Z",
+        "lastUpdated": "2026-03-30T03:57:58.489Z"
+      }
+    ],
+    "frontend-design@claude-plugins-official": [
+      {
+        "scope": "project",
+        "projectPath": "/home/ubunutu",
+        "installPath": "/home/ubunutu/.claude/plugins/cache/claude-plugins-official/frontend-design/unknown",
+        "version": "unknown",
+        "installedAt": "2026-03-30T03:58:13.580Z",
+        "lastUpdated": "2026-03-30T03:58:13.580Z"
+      },
+      {
+        "scope": "user",
+        "installPath": "/home/ubunutu/.claude/plugins/cache/claude-plugins-official/frontend-design/unknown",
+        "version": "unknown",
+        "installedAt": "2026-03-30T06:27:56.603Z",
+        "lastUpdated": "2026-03-30T06:27:56.603Z"
+      }
+    ],
+    "playwright@claude-plugins-official": [
+      {
+        "scope": "project",
+        "installPath": "/home/ubunutu/.claude/plugins/cache/claude-plugins-official/playwright/unknown",
+        "version": "unknown",
+        "installedAt": "2026-03-30T06:29:00.521Z",
+        "lastUpdated": "2026-03-31T03:53:57.642Z",
+        "projectPath": "/home/ubunutu"
+      }
+    ]
+  }
+}

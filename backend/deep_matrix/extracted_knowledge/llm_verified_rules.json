@@ -1,0 +1,5244 @@
+{
+  "labeling_functions": {
+    "general": [
+      {
+        "rule_id": "4c296d1c5c91",
+        "name": "rule_4c296d1c5c91",
+        "conditions": [],
+        "weight": 1.0,
+        "positive_score": 1.0,
+        "negative_score": 0.2,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "0d642f94e15f",
+        "name": "rule_0d642f94e15f",
+        "conditions": [],
+        "weight": 1.0,
+        "positive_score": 1.0,
+        "negative_score": 0.2,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "27737cc69955",
+        "name": "rule_27737cc69955",
+        "conditions": [],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "8e01771401ca",
+        "name": "rule_8e01771401ca",
+        "conditions": [
+          {
+            "feature": "any_in_house_any",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "any",
+              "house": "any"
+            }
+          }
+        ],
+        "weight": 1.0,
+        "positive_score": 1.0,
+        "negative_score": 0.2,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "b1e6c4b98e7e",
+        "name": "rule_b1e6c4b98e7e",
+        "conditions": [],
+        "weight": 1.0,
+        "positive_score": 1.0,
+        "negative_score": 0.2,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "cae146a5c7ba",
+        "name": "rule_cae146a5c7ba",
+        "conditions": [
+          {
+            "feature": "2nd_lord_dignity_own_sign",
+            "original": {
+              "type": "dignity",
+              "planet": "2nd_lord",
+              "state": "own_sign"
+            }
+          },
+          {
+            "feature": "2nd_lord_dignity_exalted",
+            "original": {
+              "type": "dignity",
+              "planet": "2nd_lord",
+              "state": "exalted"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "2c1bd395b55d",
+        "name": "rule_2c1bd395b55d",
+        "conditions": [
+          {
+            "feature": "benefic_in_house_3",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "benefic",
+              "house": 3
+            }
+          },
+          {
+            "feature": "aspect_benefic_to_3",
+            "original": {
+              "type": "aspect",
+              "from": "benefic",
+              "to": 3
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "ae9f75bd28ae",
+        "name": "rule_ae9f75bd28ae",
+        "conditions": [
+          {
+            "feature": "Mars_in_house_8",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Mars",
+              "house": 8
+            }
+          },
+          {
+            "feature": "3rd lord_in_house_8",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "3rd lord",
+              "house": 8
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "997dfd2d7644",
+        "name": "rule_997dfd2d7644",
+        "conditions": [
+          {
+            "feature": "Moon_in_house_4",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Moon",
+              "house": 4
+            }
+          },
+          {
+            "feature": "Lagna Lord_in_house_4",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Lagna Lord",
+              "house": 4
+            }
+          },
+          {
+            "feature": "aspect_benefic_to_Moon",
+            "original": {
+              "type": "aspect",
+              "from": "benefic",
+              "to": "Moon"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "9dc6aff91bb1",
+        "name": "rule_9dc6aff91bb1",
+        "conditions": [
+          {
+            "feature": "5th lord_dignity_own_house",
+            "original": {
+              "type": "dignity",
+              "planet": "5th lord",
+              "state": "own_house"
+            }
+          },
+          {
+            "feature": "5th lord_dignity_own_navamsa",
+            "original": {
+              "type": "dignity",
+              "planet": "5th lord",
+              "state": "own_navamsa"
+            }
+          },
+          {
+            "feature": "5th lord_dignity_exalted",
+            "original": {
+              "type": "dignity",
+              "planet": "5th lord",
+              "state": "exalted"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "8e5ce0964e4d",
+        "name": "rule_8e5ce0964e4d",
+        "conditions": [
+          {
+            "feature": "Mercury_in_house_1",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Mercury",
+              "house": 1
+            }
+          },
+          {
+            "feature": "aspect_benefic_to_4th_lord",
+            "original": {
+              "type": "aspect",
+              "from": "benefic",
+              "to": "4th_lord"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "150d4d16d39b",
+        "name": "rule_150d4d16d39b",
+        "conditions": [
+          {
+            "feature": "benefic_in_house_4",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "benefic",
+              "house": 4
+            }
+          },
+          {
+            "feature": "benefic_in_house_4th house lord's house",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "benefic",
+              "house": "4th house lord's house"
+            }
+          },
+          {
+            "feature": "malefic_in_house_4",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "malefic",
+              "house": 4
+            }
+          },
+          {
+            "feature": "malefic_in_house_4th house lord's house",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "malefic",
+              "house": "4th house lord's house"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "d1fa5c3f4587",
+        "name": "rule_d1fa5c3f4587",
+        "conditions": [
+          {
+            "feature": "benefic_in_house_4",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "benefic",
+              "house": 4
+            }
+          },
+          {
+            "feature": "aspect_benefic_to_4",
+            "original": {
+              "type": "aspect",
+              "from": "benefic",
+              "to": 4
+            }
+          },
+          {
+            "feature": "aspect_benefic_to_4th_house_lord",
+            "original": {
+              "type": "aspect",
+              "from": "benefic",
+              "to": "4th_house_lord"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "b6fe38b0fab1",
+        "name": "rule_b6fe38b0fab1",
+        "conditions": [
+          {
+            "feature": "5th lord_dignity_exalted",
+            "original": {
+              "type": "dignity",
+              "planet": "5th lord",
+              "state": "exalted"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "b7f9a5728b6d",
+        "name": "rule_b7f9a5728b6d",
+        "conditions": [
+          {
+            "feature": "Jupiter_in_house_9",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Jupiter",
+              "house": 9
+            }
+          },
+          {
+            "feature": "9th lord_in_house_angle",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "9th lord",
+              "house": "angle"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "0595b759855c",
+        "name": "rule_0595b759855c",
+        "conditions": [
+          {
+            "feature": "Sun_dignity_deep exaltation",
+            "original": {
+              "type": "dignity",
+              "planet": "Sun",
+              "state": "deep exaltation"
+            }
+          },
+          {
+            "feature": "9th lord_in_house_11",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "9th lord",
+              "house": 11
+            }
+          },
+          {
+            "feature": "Sun_in_house_trine from Ascendant",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Sun",
+              "house": "trine from Ascendant"
+            }
+          },
+          {
+            "feature": "9th lord_in_house_7",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "9th lord",
+              "house": 7
+            }
+          },
+          {
+            "feature": "aspect_9th lord_to_Jupiter",
+            "original": {
+              "type": "aspect",
+              "from": "9th lord",
+              "to": "Jupiter"
+            }
+          },
+          {
+            "feature": "conjunction_9th lord_Jupiter",
+            "original": {
+              "type": "conjunction",
+              "planet1": "9th lord",
+              "planet2": "Jupiter"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "4ee0c7b237cf",
+        "name": "rule_4ee0c7b237cf",
+        "conditions": [
+          {
+            "feature": "5th lord_in_house_1",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "5th lord",
+              "house": 1
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "e1c24fe36e1e",
+        "name": "rule_e1c24fe36e1e",
+        "conditions": [
+          {
+            "feature": "5th lord_in_house_2",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "5th lord",
+              "house": 2
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "c70e420f5639",
+        "name": "rule_c70e420f5639",
+        "conditions": [
+          {
+            "feature": "5th lord_in_house_4",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "5th lord",
+              "house": 4
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "c497edfd5396",
+        "name": "rule_c497edfd5396",
+        "conditions": [
+          {
+            "feature": "5th lord_in_house_5",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "5th lord",
+              "house": 5
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "4604b2d021d2",
+        "name": "rule_4604b2d021d2",
+        "conditions": [
+          {
+            "feature": "5th lord_in_house_11",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "5th lord",
+              "house": 11
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "96625aca2a9c",
+        "name": "rule_96625aca2a9c",
+        "conditions": [
+          {
+            "feature": "Venus_in_house_1",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Venus",
+              "house": 1
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "bd6618680f53",
+        "name": "rule_bd6618680f53",
+        "conditions": [
+          {
+            "feature": "6th lord_in_house_4",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "6th lord",
+              "house": 4
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "0b5b3ec577f0",
+        "name": "rule_0b5b3ec577f0",
+        "conditions": [
+          {
+            "feature": "6th lord_in_house_5",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "6th lord",
+              "house": 5
+            }
+          }
+        ],
+        "weight": 0.9,
+        "positive_score": 0.95,
+        "negative_score": 0.22999999999999998,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "09a57acc9bff",
+        "name": "rule_09a57acc9bff",
+        "conditions": [
+          {
+            "feature": "7th lord_in_house_5",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "7th lord",
+              "house": 5
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "8a07700f3d2c",
+        "name": "rule_8a07700f3d2c",
+        "conditions": [
+          {
+            "feature": "8th lord_in_house_3",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "8th lord",
+              "house": 3
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "855fc5f16fc4",
+        "name": "rule_855fc5f16fc4",
+        "conditions": [
+          {
+            "feature": "8th lord_in_house_4",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "8th lord",
+              "house": 4
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "e2d018f7f4a8",
+        "name": "rule_e2d018f7f4a8",
+        "conditions": [
+          {
+            "feature": "8th lord_in_house_6",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "8th lord",
+              "house": 6
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "7f56f3858cfb",
+        "name": "rule_7f56f3858cfb",
+        "conditions": [
+          {
+            "feature": "8th lord_in_house_10",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "8th lord",
+              "house": 10
+            }
+          },
+          {
+            "feature": "aspect_benefic_to_8th lord",
+            "original": {
+              "type": "aspect",
+              "from": "benefic",
+              "to": "8th lord"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "0d18c8de21ce",
+        "name": "rule_0d18c8de21ce",
+        "conditions": [
+          {
+            "feature": "9th lord_in_house_1",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "9th lord",
+              "house": 1
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "94f46e8cc224",
+        "name": "rule_94f46e8cc224",
+        "conditions": [
+          {
+            "feature": "9th lord_in_house_2",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "9th lord",
+              "house": 2
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "676c5e6fbc1d",
+        "name": "rule_676c5e6fbc1d",
+        "conditions": [
+          {
+            "feature": "9th lord_in_house_5",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "9th lord",
+              "house": 5
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "238e438805e6",
+        "name": "rule_238e438805e6",
+        "conditions": [
+          {
+            "feature": "9th lord_in_house_8",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "9th lord",
+              "house": 8
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "33e6df721c19",
+        "name": "rule_33e6df721c19",
+        "conditions": [
+          {
+            "feature": "9th lord_in_house_9",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "9th lord",
+              "house": 9
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "5a66ce8ef24b",
+        "name": "rule_5a66ce8ef24b",
+        "conditions": [],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "6728246629e5",
+        "name": "rule_6728246629e5",
+        "conditions": [],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "a8bdc62e45e9",
+        "name": "rule_a8bdc62e45e9",
+        "conditions": [
+          {
+            "feature": "11th lord_in_house_1",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "11th lord",
+              "house": 1
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "483ffc119e37",
+        "name": "rule_483ffc119e37",
+        "conditions": [
+          {
+            "feature": "llth lord_in_house_10",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "llth lord",
+              "house": 10
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "c8d05928ab6b",
+        "name": "rule_c8d05928ab6b",
+        "conditions": [
+          {
+            "feature": "12th lord_in_house_6",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "12th lord",
+              "house": 6
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "783ae8bee589",
+        "name": "rule_783ae8bee589",
+        "conditions": [
+          {
+            "feature": "12th lord_in_house_8",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "12th lord",
+              "house": 8
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "fd6d73788d44",
+        "name": "rule_fd6d73788d44",
+        "conditions": [
+          {
+            "feature": "12th lord_in_house_9",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "12th lord",
+              "house": 9
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "6062c7429d11",
+        "name": "rule_6062c7429d11",
+        "conditions": [
+          {
+            "feature": "12th lord_in_house_12",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "12th lord",
+              "house": 12
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "d385c3e2f381",
+        "name": "rule_d385c3e2f381",
+        "conditions": [
+          {
+            "feature": "yoga_unknown",
+            "original": {
+              "type": "yoga",
+              "yoga_name": "Dhuma"
+            }
+          },
+          {
+            "feature": "yoga_unknown",
+            "original": {
+              "type": "yoga",
+              "yoga_name": "Gulika"
+            }
+          },
+          {
+            "feature": "Gulika_in_house_Virgo",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Gulika",
+              "house": "Virgo"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "ed135a96c197",
+        "name": "rule_ed135a96c197",
+        "conditions": [
+          {
+            "feature": "yoga_unknown",
+            "original": {
+              "type": "yoga",
+              "yoga_name": "Vyatipata",
+              "position": "ascendant"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "463f0b37c264",
+        "name": "rule_463f0b37c264",
+        "conditions": [
+          {
+            "feature": "yoga_Vyatipata",
+            "original": {
+              "type": "yoga",
+              "name": "Vyatipata",
+              "house": 5
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "a43ea4a84156",
+        "name": "rule_a43ea4a84156",
+        "conditions": [
+          {
+            "feature": "yoga_unknown",
+            "original": {
+              "type": "yoga",
+              "yoga_name": "Vyati-pata",
+              "house": 6
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "548ac9cbd63f",
+        "name": "rule_548ac9cbd63f",
+        "conditions": [
+          {
+            "feature": "yoga_Vyatipata",
+            "original": {
+              "type": "yoga",
+              "name": "Vyatipata",
+              "house": 7
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "180a78315e93",
+        "name": "rule_180a78315e93",
+        "conditions": [
+          {
+            "feature": "yoga_unknown",
+            "original": {
+              "type": "yoga",
+              "yoga_name": "Paridhi",
+              "house": 1
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "e0f0c9e3bc85",
+        "name": "rule_e0f0c9e3bc85",
+        "conditions": [
+          {
+            "feature": "yoga_Paridhi",
+            "original": {
+              "type": "yoga",
+              "name": "Paridhi",
+              "house": 6
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "f98db2332307",
+        "name": "rule_f98db2332307",
+        "conditions": [
+          {
+            "feature": "yoga_unknown",
+            "original": {
+              "type": "yoga",
+              "yoga_name": "Chapa",
+              "house": 4
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "52e66f6e5aad",
+        "name": "rule_52e66f6e5aad",
+        "conditions": [
+          {
+            "feature": "Dhwhaja_in_house_1",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Dhwhaja",
+              "house": 1
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "030bd10dff96",
+        "name": "rule_030bd10dff96",
+        "conditions": [
+          {
+            "feature": "Dhwaja_in_house_5",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Dhwaja",
+              "house": 5
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "0fe83c067033",
+        "name": "rule_0fe83c067033",
+        "conditions": [
+          {
+            "feature": "Dhwaja_in_house_6",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Dhwaja",
+              "house": 6
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "ffd57fe120e1",
+        "name": "rule_ffd57fe120e1",
+        "conditions": [
+          {
+            "feature": "Dhwaja_in_house_10",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Dhwaja",
+              "house": 10
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "2e4e79730b8e",
+        "name": "rule_2e4e79730b8e",
+        "conditions": [
+          {
+            "feature": "Dhwaja_in_house_11",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Dhwaja",
+              "house": 11
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "54f2a11d2d5e",
+        "name": "rule_54f2a11d2d5e",
+        "conditions": [
+          {
+            "feature": "Saturn_in_house_8",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Saturn",
+              "house": 8
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "19c03a205e47",
+        "name": "rule_19c03a205e47",
+        "conditions": [
+          {
+            "feature": "Saturn_in_house_9",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Saturn",
+              "house": 9
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "f5330e8ab173",
+        "name": "rule_f5330e8ab173",
+        "conditions": [
+          {
+            "feature": "Pranapada_in_house_4",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Pranapada",
+              "house": 4
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "7d13b3cbb041",
+        "name": "rule_7d13b3cbb041",
+        "conditions": [
+          {
+            "feature": "Pranapada_in_house_5",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Pranapada",
+              "house": 5
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "b69b6aa633ab",
+        "name": "rule_b69b6aa633ab",
+        "conditions": [
+          {
+            "feature": "Pranapada_in_house_11",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Pranapada",
+              "house": 11
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      }
+    ],
+    "wealth": [
+      {
+        "rule_id": "c13f80317fc1",
+        "name": "rule_c13f80317fc1",
+        "conditions": [
+          {
+            "feature": "lord_of_2nd_in_house_2",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "lord_of_2nd",
+              "house": 2
+            }
+          },
+          {
+            "feature": "lord_of_2nd_in_house_1",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "lord_of_2nd",
+              "house": 1
+            }
+          },
+          {
+            "feature": "lord_of_2nd_in_house_5",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "lord_of_2nd",
+              "house": 5
+            }
+          },
+          {
+            "feature": "lord_of_2nd_in_house_9",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "lord_of_2nd",
+              "house": 9
+            }
+          },
+          {
+            "feature": "lord_of_2nd_in_house_6",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "lord_of_2nd",
+              "house": 6
+            }
+          },
+          {
+            "feature": "lord_of_2nd_in_house_8",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "lord_of_2nd",
+              "house": 8
+            }
+          },
+          {
+            "feature": "lord_of_2nd_in_house_12",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "lord_of_2nd",
+              "house": 12
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "1f52468fb41a",
+        "name": "rule_1f52468fb41a",
+        "conditions": [
+          {
+            "feature": "benefic_in_house_2",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "benefic",
+              "house": 2
+            }
+          },
+          {
+            "feature": "malefic_in_house_2",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "malefic",
+              "house": 2
+            }
+          }
+        ],
+        "weight": 1.0,
+        "positive_score": 1.0,
+        "negative_score": 0.2,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "b044a6f48e07",
+        "name": "rule_b044a6f48e07",
+        "conditions": [
+          {
+            "feature": "Venus_in_house_2",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Venus",
+              "house": 2
+            }
+          },
+          {
+            "feature": "Jupiter_in_house_2",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Jupiter",
+              "house": 2
+            }
+          },
+          {
+            "feature": "aspect_Jupiter_to_ruling_house",
+            "original": {
+              "type": "aspect",
+              "from": "Jupiter",
+              "to": "ruling_house"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "7fa1d9682650",
+        "name": "rule_7fa1d9682650",
+        "conditions": [
+          {
+            "feature": "Jupiter_in_house_2",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Jupiter",
+              "house": 2
+            }
+          },
+          {
+            "feature": "Mars_in_house_2",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Mars",
+              "house": 2
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "fe79706e2148",
+        "name": "rule_fe79706e2148",
+        "conditions": [
+          {
+            "feature": "2nd lord_in_house_11",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "2nd lord",
+              "house": 11
+            }
+          },
+          {
+            "feature": "11th lord_in_house_2",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "11th lord",
+              "house": 2
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "9bae547251e1",
+        "name": "rule_9bae547251e1",
+        "conditions": [
+          {
+            "feature": "2nd lord_in_house_evil",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "2nd lord",
+              "house": "evil"
+            }
+          },
+          {
+            "feature": "5th lord_in_house_evil",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "5th lord",
+              "house": "evil"
+            }
+          },
+          {
+            "feature": "malefic_in_house_2",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "malefic",
+              "house": 2
+            }
+          },
+          {
+            "feature": "aspect_malefic_to_2nd lord",
+            "original": {
+              "type": "aspect",
+              "from": "malefic",
+              "to": "2nd lord"
+            }
+          },
+          {
+            "feature": "aspect_malefic_to_5th lord",
+            "original": {
+              "type": "aspect",
+              "from": "malefic",
+              "to": "5th lord"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "39482b17b2c0",
+        "name": "rule_39482b17b2c0",
+        "conditions": [
+          {
+            "feature": "2nd lord_in_house_6th/8th/12th",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "2nd lord",
+              "house": "6th/8th/12th"
+            }
+          },
+          {
+            "feature": "5th lord_in_house_6th/8th/12th",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "5th lord",
+              "house": "6th/8th/12th"
+            }
+          },
+          {
+            "feature": "malefic_in_house_7th",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "malefic",
+              "house": "7th"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "7b7fc91a6c0c",
+        "name": "rule_7b7fc91a6c0c",
+        "conditions": [
+          {
+            "feature": "2nd lord_in_house_with a severe malefic",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "2nd lord",
+              "house": "with a severe malefic"
+            }
+          },
+          {
+            "feature": "5th lord_in_house_with a severe malefic",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "5th lord",
+              "house": "with a severe malefic"
+            }
+          },
+          {
+            "feature": "aspect_Yogakarka_to_2nd lord",
+            "original": {
+              "type": "aspect",
+              "from": "Yogakarka",
+              "to": "2nd lord"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "42f5372bcb17",
+        "name": "rule_42f5372bcb17",
+        "conditions": [
+          {
+            "feature": "L2_in_house_6",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "L2",
+              "house": 6
+            }
+          },
+          {
+            "feature": "L2_in_house_8",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "L2",
+              "house": 8
+            }
+          },
+          {
+            "feature": "L11_in_house_6",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "L11",
+              "house": 6
+            }
+          },
+          {
+            "feature": "L11_in_house_8",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "L11",
+              "house": 8
+            }
+          },
+          {
+            "feature": "Mars_in_house_11",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Mars",
+              "house": 11
+            }
+          },
+          {
+            "feature": "Rahu_in_house_2",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Rahu",
+              "house": 2
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "0be1657048a1",
+        "name": "rule_0be1657048a1",
+        "conditions": [
+          {
+            "feature": "2nd lord_in_house_2",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "2nd lord",
+              "house": 2
+            }
+          },
+          {
+            "feature": "aspect_benefic_to_2nd lord",
+            "original": {
+              "type": "aspect",
+              "from": "benefic",
+              "to": "2nd lord"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "4ef658a28fe4",
+        "name": "rule_4ef658a28fe4",
+        "conditions": [
+          {
+            "feature": "aspect_benefic_to_7th lord",
+            "original": {
+              "type": "aspect",
+              "from": "benefic",
+              "to": "7th lord"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "748d104175ec",
+        "name": "rule_748d104175ec",
+        "conditions": [
+          {
+            "feature": "9th lord_in_house_9",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "9th lord",
+              "house": 9
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "9744651dcc16",
+        "name": "rule_9744651dcc16",
+        "conditions": [
+          {
+            "feature": "9th lord_dignity_debilitated",
+            "original": {
+              "type": "dignity",
+              "planet": "9th lord",
+              "state": "debilitated"
+            }
+          },
+          {
+            "feature": "Mars_in_house_10",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Mars",
+              "house": 10
+            }
+          },
+          {
+            "feature": "Mars_in_house_12",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Mars",
+              "house": 12
+            }
+          },
+          {
+            "feature": "Mars_dignity_not_in_own_house_or_exalted",
+            "original": {
+              "type": "dignity",
+              "planet": "Mars",
+              "state": "not_in_own_house_or_exalted"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "71484f49a0e6",
+        "name": "rule_71484f49a0e6",
+        "conditions": [
+          {
+            "feature": "Venus_dignity_deep_exaltation",
+            "original": {
+              "type": "dignity",
+              "planet": "Venus",
+              "state": "deep_exaltation"
+            }
+          },
+          {
+            "feature": "9th_house_lord_in_house_Venus",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "9th_house_lord",
+              "house": "Venus"
+            }
+          },
+          {
+            "feature": "Saturn_in_house_3",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Saturn",
+              "house": 3
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "0541e2b40b1c",
+        "name": "rule_0541e2b40b1c",
+        "conditions": [
+          {
+            "feature": "Jupiter_in_house_9",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Jupiter",
+              "house": 9
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "ea906bb6edf4",
+        "name": "rule_ea906bb6edf4",
+        "conditions": [
+          {
+            "feature": "Mercury_dignity_deep_exaltation",
+            "original": {
+              "type": "dignity",
+              "planet": "Mercury",
+              "state": "deep_exaltation"
+            }
+          },
+          {
+            "feature": "Mercury_in_house_9",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Mercury",
+              "house": 9
+            }
+          },
+          {
+            "feature": "9th_lord_in_house_9",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "9th_lord",
+              "house": 9
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "12ce5fe81434",
+        "name": "rule_12ce5fe81434",
+        "conditions": [
+          {
+            "feature": "ascendant_lord_in_house_9",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "ascendant_lord",
+              "house": 9
+            }
+          },
+          {
+            "feature": "9th_lord_in_house_1",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "9th_lord",
+              "house": 1
+            }
+          },
+          {
+            "feature": "Jupiter_in_house_2",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Jupiter",
+              "house": 2
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "03bfef56bb52",
+        "name": "rule_03bfef56bb52",
+        "conditions": [
+          {
+            "feature": "6th lord_in_house_11",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "6th lord",
+              "house": 11
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "3befa49f3fd5",
+        "name": "rule_3befa49f3fd5",
+        "conditions": [
+          {
+            "feature": "7th lord_in_house_11",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "7th lord",
+              "house": 11
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "0d2d223b1cf7",
+        "name": "rule_0d2d223b1cf7",
+        "conditions": [
+          {
+            "feature": "9th lord_in_house_4",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "9th lord",
+              "house": 4
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "d599220f2906",
+        "name": "rule_d599220f2906",
+        "conditions": [
+          {
+            "feature": "9th lord_in_house_11",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "9th lord",
+              "house": 11
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "55340e20ff36",
+        "name": "rule_55340e20ff36",
+        "conditions": [],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "cfe03eeb60a0",
+        "name": "rule_cfe03eeb60a0",
+        "conditions": [],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "6ada2558f274",
+        "name": "rule_6ada2558f274",
+        "conditions": [],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "4f61f2e0e5c4",
+        "name": "rule_4f61f2e0e5c4",
+        "conditions": [],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "6d69c5e49280",
+        "name": "rule_6d69c5e49280",
+        "conditions": [
+          {
+            "feature": "11th lord_in_house_2",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "11th lord",
+              "house": 2
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "1d27f006c3e2",
+        "name": "rule_1d27f006c3e2",
+        "conditions": [
+          {
+            "feature": "yoga_unknown",
+            "original": {
+              "type": "yoga",
+              "yoga_name": "Vyatipata",
+              "house": 11
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "fb2960574214",
+        "name": "rule_fb2960574214",
+        "conditions": [
+          {
+            "feature": "Chapa_in_house_10",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Chapa",
+              "house": 10
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      }
+    ],
+    "expenses": [
+      {
+        "rule_id": "43283d75e7c9",
+        "name": "rule_43283d75e7c9",
+        "conditions": [
+          {
+            "feature": "Jupiter_in_house_11",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Jupiter",
+              "house": 11
+            }
+          },
+          {
+            "feature": "Venus_in_house_2",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Venus",
+              "house": 2
+            }
+          },
+          {
+            "feature": "benefic_in_house_12",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "benefic",
+              "house": 12
+            }
+          },
+          {
+            "feature": "aspect_2nd lord_to_benefic",
+            "original": {
+              "type": "aspect",
+              "from": "2nd lord",
+              "to": "benefic",
+              "house": 2
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      }
+    ],
+    "character/personality": [
+      {
+        "rule_id": "046b38630d5b",
+        "name": "rule_046b38630d5b",
+        "conditions": [
+          {
+            "feature": "Rahu_in_house_2",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Rahu",
+              "house": 2
+            }
+          },
+          {
+            "feature": "Ketu_in_house_2",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Ketu",
+              "house": 2
+            }
+          },
+          {
+            "feature": "Saturn_in_house_2",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Saturn",
+              "house": 2
+            }
+          },
+          {
+            "feature": "Mars_in_house_2",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Mars",
+              "house": 2
+            }
+          },
+          {
+            "feature": "Rahu_in_house_2nd lord",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Rahu",
+              "house": "2nd lord"
+            }
+          },
+          {
+            "feature": "Ketu_in_house_2nd lord",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Ketu",
+              "house": "2nd lord"
+            }
+          },
+          {
+            "feature": "Saturn_in_house_2nd lord",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Saturn",
+              "house": "2nd lord"
+            }
+          },
+          {
+            "feature": "Mars_in_house_2nd lord",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Mars",
+              "house": "2nd lord"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "c59256ec7f50",
+        "name": "rule_c59256ec7f50",
+        "conditions": [
+          {
+            "feature": "5th lord_in_house_7",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "5th lord",
+              "house": 7
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      }
+    ],
+    "health": [
+      {
+        "rule_id": "ebfb88a6faf3",
+        "name": "rule_ebfb88a6faf3",
+        "conditions": [
+          {
+            "feature": "Saturn_in_house_2",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Saturn",
+              "house": 2
+            }
+          },
+          {
+            "feature": "Mercury_in_house_2",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Mercury",
+              "house": 2
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "4ef549eb3c95",
+        "name": "rule_4ef549eb3c95",
+        "conditions": [
+          {
+            "feature": "6th lord_in_house_6",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "6th lord",
+              "house": 6
+            }
+          },
+          {
+            "feature": "6th lord_in_house_1",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "6th lord",
+              "house": 1
+            }
+          },
+          {
+            "feature": "6th lord_in_house_8",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "6th lord",
+              "house": 8
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "bb34bff85263",
+        "name": "rule_bb34bff85263",
+        "conditions": [
+          {
+            "feature": "Karaka of relative_in_house_6",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Karaka of relative",
+              "house": 6
+            }
+          },
+          {
+            "feature": "Karaka of relative_in_house_8",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Karaka of relative",
+              "house": 8
+            }
+          },
+          {
+            "feature": "aspect_Karaka of relative_to_6th lord",
+            "original": {
+              "type": "aspect",
+              "from": "Karaka of relative",
+              "to": "6th lord"
+            }
+          },
+          {
+            "feature": "6th lord_in_house_6",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "6th lord",
+              "house": 6
+            }
+          },
+          {
+            "feature": "6th lord_in_house_8",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "6th lord",
+              "house": 8
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "6f9c60ede4ae",
+        "name": "rule_6f9c60ede4ae",
+        "conditions": [
+          {
+            "feature": "Sun_in_house_6",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Sun",
+              "house": 6
+            }
+          },
+          {
+            "feature": "Sun_in_house_8",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Sun",
+              "house": 8
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "cdfde2c22c65",
+        "name": "rule_cdfde2c22c65",
+        "conditions": [
+          {
+            "feature": "Rahu_in_house_6",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Rahu",
+              "house": 6
+            }
+          },
+          {
+            "feature": "Rahu_in_house_8",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Rahu",
+              "house": 8
+            }
+          },
+          {
+            "feature": "Ketu_in_house_6",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Ketu",
+              "house": 6
+            }
+          },
+          {
+            "feature": "Ketu_in_house_8",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Ketu",
+              "house": 8
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "d5220d33ffeb",
+        "name": "rule_d5220d33ffeb",
+        "conditions": [
+          {
+            "feature": "Mars_in_house_1",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Mars",
+              "house": 1
+            }
+          },
+          {
+            "feature": "Sun_in_house_absent",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Sun",
+              "house": "absent"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "44d68c06c148",
+        "name": "rule_44d68c06c148",
+        "conditions": [
+          {
+            "feature": "5th lord_in_house_8",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "5th lord",
+              "house": 8
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "8920b0cad394",
+        "name": "rule_8920b0cad394",
+        "conditions": [],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "08c423e4bb1d",
+        "name": "rule_08c423e4bb1d",
+        "conditions": [
+          {
+            "feature": "6th lord_in_house_8",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "6th lord",
+              "house": 8
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "21ada5a4d71f",
+        "name": "rule_21ada5a4d71f",
+        "conditions": [],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "7c33b12e5fc8",
+        "name": "rule_7c33b12e5fc8",
+        "conditions": [
+          {
+            "feature": "11th lord_in_house_6",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "11th lord",
+              "house": 6
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "96389f7fe893",
+        "name": "rule_96389f7fe893",
+        "conditions": [
+          {
+            "feature": "Saturn_in_house_1",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Saturn",
+              "house": 1
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "0e9d5998d2bd",
+        "name": "rule_0e9d5998d2bd",
+        "conditions": [
+          {
+            "feature": "Pranapada_in_house_8",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Pranapada",
+              "house": 8
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      }
+    ],
+    "family": [
+      {
+        "rule_id": "26e61eb1d7f2",
+        "name": "rule_26e61eb1d7f2",
+        "conditions": [
+          {
+            "feature": "female_planet_in_house_3",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "female_planet",
+              "house": 3
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "9e399cdc8790",
+        "name": "rule_9e399cdc8790",
+        "conditions": [
+          {
+            "feature": "Moon_in_house_3",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Moon",
+              "house": 3
+            }
+          },
+          {
+            "feature": "aspect_male_planets_to_Moon",
+            "original": {
+              "type": "aspect",
+              "from": "male_planets",
+              "to": "Moon"
+            }
+          },
+          {
+            "feature": "aspect_Venus_to_Moon",
+            "original": {
+              "type": "aspect",
+              "from": "Venus",
+              "to": "Moon"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "a79ef393370f",
+        "name": "rule_a79ef393370f",
+        "conditions": [
+          {
+            "feature": "Sun_in_house_3",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Sun",
+              "house": 3
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "b716cf89ee96",
+        "name": "rule_b716cf89ee96",
+        "conditions": [
+          {
+            "feature": "benefic_in_house_4",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "benefic",
+              "house": 4
+            }
+          },
+          {
+            "feature": "4th_house_lord_dignity_exalted",
+            "original": {
+              "type": "dignity",
+              "planet": "4th_house_lord",
+              "state": "exalted"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "abb1041324f9",
+        "name": "rule_abb1041324f9",
+        "conditions": [
+          {
+            "feature": "aspect_Mercury_to_5th",
+            "original": {
+              "type": "aspect",
+              "from": "Mercury",
+              "to": "5th",
+              "strength": "strong"
+            }
+          },
+          {
+            "feature": "aspect_Jupiter_to_5th",
+            "original": {
+              "type": "aspect",
+              "from": "Jupiter",
+              "to": "5th",
+              "strength": "strong"
+            }
+          },
+          {
+            "feature": "aspect_Venus_to_5th",
+            "original": {
+              "type": "aspect",
+              "from": "Venus",
+              "to": "5th",
+              "strength": "strong"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "c5dc564af309",
+        "name": "rule_c5dc564af309",
+        "conditions": [
+          {
+            "feature": "5th lord_in_house_5",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "5th lord",
+              "house": 5
+            }
+          },
+          {
+            "feature": "Moon_in_house_5",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Moon",
+              "house": 5
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "2b2e5e7fb057",
+        "name": "rule_2b2e5e7fb057",
+        "conditions": [
+          {
+            "feature": "any_malefic_in_house_5",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "any_malefic",
+              "house": 5,
+              "quantity": "3_or_4"
+            }
+          },
+          {
+            "feature": "5th_lord_dignity_fall",
+            "original": {
+              "type": "dignity",
+              "planet": "5th_lord",
+              "state": "fall"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "c5faaca6086f",
+        "name": "rule_c5faaca6086f",
+        "conditions": [
+          {
+            "feature": "Jupiter_in_house_[5, 9]",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Jupiter",
+              "house": [
+                5,
+                9
+              ]
+            }
+          },
+          {
+            "feature": "2nd lord_in_house_10",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "2nd lord",
+              "house": 10
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "0dc419645232",
+        "name": "rule_0dc419645232",
+        "conditions": [
+          {
+            "feature": "Venus_in_house_9",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Venus",
+              "house": 9
+            }
+          },
+          {
+            "feature": "Jupiter_in_house_angle",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Jupiter",
+              "house": "angle"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "8bf28f5cdeee",
+        "name": "rule_8bf28f5cdeee",
+        "conditions": [
+          {
+            "feature": "9th lord_dignity_debilitated",
+            "original": {
+              "type": "dignity",
+              "planet": "9th lord",
+              "state": "debilitated"
+            }
+          },
+          {
+            "feature": "Mars_in_house_2nd from 9th",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Mars",
+              "house": "2nd from 9th"
+            }
+          },
+          {
+            "feature": "Mars_in_house_4th from 9th",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Mars",
+              "house": "4th from 9th"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "6a110059a349",
+        "name": "rule_6a110059a349",
+        "conditions": [
+          {
+            "feature": "9th lord_in_house_angle",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "9th lord",
+              "house": "angle"
+            }
+          },
+          {
+            "feature": "aspect_9th lord_to_Jupiter",
+            "original": {
+              "type": "aspect",
+              "from": "9th lord",
+              "to": "Jupiter"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "9450c84ddf4a",
+        "name": "rule_9450c84ddf4a",
+        "conditions": [
+          {
+            "feature": "ascendant_lord_in_house_9",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "ascendant_lord",
+              "house": 9
+            }
+          },
+          {
+            "feature": "aspect_6th_lord_to_ascendant_lord",
+            "original": {
+              "type": "aspect",
+              "from": "6th_lord",
+              "to": "ascendant_lord"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "a49f7cfce963",
+        "name": "rule_a49f7cfce963",
+        "conditions": [
+          {
+            "feature": "5th lord_in_house_6",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "5th lord",
+              "house": 6
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "08d81654d3cf",
+        "name": "rule_08d81654d3cf",
+        "conditions": [
+          {
+            "feature": "5th lord_in_house_12",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "5th lord",
+              "house": 12
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "3215cce67f2d",
+        "name": "rule_3215cce67f2d",
+        "conditions": [
+          {
+            "feature": "11th lord_in_house_6",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "11th lord",
+              "house": 6
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "a734521bd4e1",
+        "name": "rule_a734521bd4e1",
+        "conditions": [],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      }
+    ],
+    "marriage": [
+      {
+        "rule_id": "5f44ea391a52",
+        "name": "rule_5f44ea391a52",
+        "conditions": [
+          {
+            "feature": "Venus_in_house_8",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Venus",
+              "house": 8
+            }
+          },
+          {
+            "feature": "7th_lord_in_house_8",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "7th_lord",
+              "house": 8
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "4da89c2e0b23",
+        "name": "rule_4da89c2e0b23",
+        "conditions": [
+          {
+            "feature": "Lagna Lord_dignity_own_sign",
+            "original": {
+              "type": "dignity",
+              "planet": "Lagna Lord",
+              "state": "own_sign"
+            }
+          },
+          {
+            "feature": "Lagna Lord_dignity_angle",
+            "original": {
+              "type": "dignity",
+              "planet": "Lagna Lord",
+              "state": "angle"
+            }
+          },
+          {
+            "feature": "Lagna Lord_dignity_trine",
+            "original": {
+              "type": "dignity",
+              "planet": "Lagna Lord",
+              "state": "trine"
+            }
+          },
+          {
+            "feature": "5th Lord_dignity_own_sign",
+            "original": {
+              "type": "dignity",
+              "planet": "5th Lord",
+              "state": "own_sign"
+            }
+          },
+          {
+            "feature": "5th Lord_dignity_angle",
+            "original": {
+              "type": "dignity",
+              "planet": "5th Lord",
+              "state": "angle"
+            }
+          },
+          {
+            "feature": "5th Lord_dignity_trine",
+            "original": {
+              "type": "dignity",
+              "planet": "5th Lord",
+              "state": "trine"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "6f31b7f14796",
+        "name": "rule_6f31b7f14796",
+        "conditions": [
+          {
+            "feature": "5th lord_in_house_6",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "5th lord",
+              "house": 6
+            }
+          },
+          {
+            "feature": "5th lord_in_house_8",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "5th lord",
+              "house": 8
+            }
+          },
+          {
+            "feature": "5th lord_in_house_12",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "5th lord",
+              "house": 12
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "7624a3beac5f",
+        "name": "rule_7624a3beac5f",
+        "conditions": [
+          {
+            "feature": "aspect_malefic_to_5th_house_lord",
+            "original": {
+              "type": "aspect",
+              "from": "malefic",
+              "to": "5th_house_lord"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "ee9403b1d96e",
+        "name": "rule_ee9403b1d96e",
+        "conditions": [
+          {
+            "feature": "5th lord_in_house_ascendant",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "5th lord",
+              "house": "ascendant"
+            }
+          },
+          {
+            "feature": "ascendant lord_in_house_ascendant",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "ascendant lord",
+              "house": "ascendant"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "a7d7c0460483",
+        "name": "rule_a7d7c0460483",
+        "conditions": [
+          {
+            "feature": "9th lord_in_house_1",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "9th lord",
+              "house": 1
+            }
+          },
+          {
+            "feature": "5th lord_dignity_fall",
+            "original": {
+              "type": "dignity",
+              "planet": "5th lord",
+              "state": "fall"
+            }
+          },
+          {
+            "feature": "Ketu_in_house_5",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Ketu",
+              "house": 5
+            }
+          },
+          {
+            "feature": "Mercury_in_house_5",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Mercury",
+              "house": 5
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "297b95145488",
+        "name": "rule_297b95145488",
+        "conditions": [
+          {
+            "feature": "5th lord_in_house_6",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "5th lord",
+              "house": 6
+            }
+          },
+          {
+            "feature": "5th lord_in_house_8",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "5th lord",
+              "house": 8
+            }
+          },
+          {
+            "feature": "5th lord_in_house_12",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "5th lord",
+              "house": 12
+            }
+          },
+          {
+            "feature": "5th lord_dignity_inimical",
+            "original": {
+              "type": "dignity",
+              "planet": "5th lord",
+              "state": "inimical"
+            }
+          },
+          {
+            "feature": "5th lord_dignity_fall",
+            "original": {
+              "type": "dignity",
+              "planet": "5th lord",
+              "state": "fall"
+            }
+          },
+          {
+            "feature": "5th lord_in_house_5",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "5th lord",
+              "house": 5
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "003712ec4038",
+        "name": "rule_003712ec4038",
+        "conditions": [
+          {
+            "feature": "sth_lord_dignity_exalted",
+            "original": {
+              "type": "dignity",
+              "planet": "sth_lord",
+              "state": "exalted"
+            }
+          },
+          {
+            "feature": "sth_lord_in_house_2",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "sth_lord",
+              "house": 2
+            }
+          },
+          {
+            "feature": "sth_lord_in_house_5",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "sth_lord",
+              "house": 5
+            }
+          },
+          {
+            "feature": "sth_lord_in_house_9",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "sth_lord",
+              "house": 9
+            }
+          },
+          {
+            "feature": "aspect_Jupiter_to_sth_lord",
+            "original": {
+              "type": "aspect",
+              "from": "Jupiter",
+              "to": "sth_lord"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "7c158179f176",
+        "name": "rule_7c158179f176",
+        "conditions": [
+          {
+            "feature": "5th lord_in_house_angle",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "5th lord",
+              "house": "angle"
+            }
+          },
+          {
+            "feature": "Jupiter_in_house_angle",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Jupiter",
+              "house": "angle"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "76aab09edfc9",
+        "name": "rule_76aab09edfc9",
+        "conditions": [
+          {
+            "feature": "7th_lord_dignity_own_sign",
+            "original": {
+              "type": "dignity",
+              "planet": "7th_lord",
+              "state": "own_sign"
+            }
+          },
+          {
+            "feature": "7th_lord_dignity_exalted",
+            "original": {
+              "type": "dignity",
+              "planet": "7th_lord",
+              "state": "exalted"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "8897a86093e0",
+        "name": "rule_8897a86093e0",
+        "conditions": [
+          {
+            "feature": "7th lord_in_house_6",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "7th lord",
+              "house": 6
+            }
+          },
+          {
+            "feature": "7th lord_in_house_8",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "7th lord",
+              "house": 8
+            }
+          },
+          {
+            "feature": "7th lord_in_house_12",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "7th lord",
+              "house": 12
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "7ba1b5ef14d6",
+        "name": "rule_7ba1b5ef14d6",
+        "conditions": [
+          {
+            "feature": "Moon_in_house_7",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Moon",
+              "house": 7
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "fbf98d4af2b3",
+        "name": "rule_fbf98d4af2b3",
+        "conditions": [
+          {
+            "feature": "Mars_in_house_7",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Mars",
+              "house": 7
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "9e7bb37e2c1b",
+        "name": "rule_9e7bb37e2c1b",
+        "conditions": [
+          {
+            "feature": "Saturn_in_house_7",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Saturn",
+              "house": 7
+            }
+          },
+          {
+            "feature": "Rahu_in_house_7",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Rahu",
+              "house": 7
+            }
+          },
+          {
+            "feature": "Ketu_in_house_7",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Ketu",
+              "house": 7
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "88adf0135748",
+        "name": "rule_88adf0135748",
+        "conditions": [
+          {
+            "feature": "Moon_in_house_5",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Moon",
+              "house": 5
+            }
+          },
+          {
+            "feature": "aspect_malefic_to_Moon",
+            "original": {
+              "type": "aspect",
+              "from": "malefic",
+              "to": "Moon"
+            }
+          },
+          {
+            "feature": "malefic_in_house_12",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "malefic",
+              "house": 12
+            }
+          },
+          {
+            "feature": "malefic_in_house_7",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "malefic",
+              "house": 7
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "c77ddeb1bb5d",
+        "name": "rule_c77ddeb1bb5d",
+        "conditions": [
+          {
+            "feature": "any_malefic_in_house_7",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "any_malefic",
+              "house": 7
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "6431cbfa46aa",
+        "name": "rule_6431cbfa46aa",
+        "conditions": [
+          {
+            "feature": "Moon_in_house_7",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Moon",
+              "house": 7
+            }
+          },
+          {
+            "feature": "4th_lord_in_house_12",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "4th_lord",
+              "house": 12
+            }
+          },
+          {
+            "feature": "Venus_dignity_bereft_of_strength",
+            "original": {
+              "type": "dignity",
+              "planet": "Venus",
+              "state": "bereft_of_strength"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "f767d9a610ee",
+        "name": "rule_f767d9a610ee",
+        "conditions": [
+          {
+            "feature": "Venus_in_house_dual",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Venus",
+              "house": "dual"
+            }
+          },
+          {
+            "feature": "Venus_dignity_exalted",
+            "original": {
+              "type": "dignity",
+              "planet": "Venus",
+              "state": "exalted"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "fcd8eeed789e",
+        "name": "rule_fcd8eeed789e",
+        "conditions": [
+          {
+            "feature": "Sun_in_house_7",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Sun",
+              "house": 7
+            }
+          },
+          {
+            "feature": "aspect_Venus_to_Sun",
+            "original": {
+              "type": "aspect",
+              "from": "Venus",
+              "to": "Sun",
+              "nature": "conjunct"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "81480abdaaec",
+        "name": "rule_81480abdaaec",
+        "conditions": [
+          {
+            "feature": "Venus_in_house_1",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Venus",
+              "house": 1
+            }
+          },
+          {
+            "feature": "5th_lord_in_house_7",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "5th_lord",
+              "house": 7
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "6fe9576c7055",
+        "name": "rule_6fe9576c7055",
+        "conditions": [
+          {
+            "feature": "Mars_in_house_6",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Mars",
+              "house": 6
+            }
+          },
+          {
+            "feature": "Rahu_in_house_7",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Rahu",
+              "house": 7
+            }
+          },
+          {
+            "feature": "Saturn_in_house_8",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Saturn",
+              "house": 8
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "5242a1da98fe",
+        "name": "rule_5242a1da98fe",
+        "conditions": [
+          {
+            "feature": "7th_lord_in_house_3",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "7th_lord",
+              "house": 3
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "f4e11f156cf2",
+        "name": "rule_f4e11f156cf2",
+        "conditions": [],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "3f7732ba4a15",
+        "name": "rule_3f7732ba4a15",
+        "conditions": [
+          {
+            "feature": "7th lord_in_house_6",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "7th lord",
+              "house": 6
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "027fd6bb3048",
+        "name": "rule_027fd6bb3048",
+        "conditions": [
+          {
+            "feature": "7th lord_in_house_7",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "7th lord",
+              "house": 7
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "5da4a77dde43",
+        "name": "rule_5da4a77dde43",
+        "conditions": [
+          {
+            "feature": "7th lord_in_house_8",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "7th lord",
+              "house": 8
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "708c99ee83e2",
+        "name": "rule_708c99ee83e2",
+        "conditions": [
+          {
+            "feature": "7th lord_in_house_9",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "7th lord",
+              "house": 9
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "680e830d628e",
+        "name": "rule_680e830d628e",
+        "conditions": [
+          {
+            "feature": "11th lord_in_house_7",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "11th lord",
+              "house": 7
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "9909d711457e",
+        "name": "rule_9909d711457e",
+        "conditions": [
+          {
+            "feature": "12th lord_in_house_5",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "12th lord",
+              "house": 5
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "2b50de865830",
+        "name": "rule_2b50de865830",
+        "conditions": [
+          {
+            "feature": "12th lord_in_house_7",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "12th lord",
+              "house": 7
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      }
+    ],
+    "property": [
+      {
+        "rule_id": "c9fa8d9d5245",
+        "name": "rule_c9fa8d9d5245",
+        "conditions": [
+          {
+            "feature": "10th lord_in_house_angle_or_trine",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "10th lord",
+              "house": "angle_or_trine"
+            }
+          },
+          {
+            "feature": "4th lord_in_house_same_as_10th_lord",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "4th lord",
+              "house": "same_as_10th_lord"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      }
+    ],
+    "marriage/relationships": [
+      {
+        "rule_id": "8404496b1e95",
+        "name": "rule_8404496b1e95",
+        "conditions": [
+          {
+            "feature": "Venus_in_house_7",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Venus",
+              "house": 7
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      }
+    ],
+    "career": [
+      {
+        "rule_id": "9cb2e402ce3b",
+        "name": "rule_9cb2e402ce3b",
+        "conditions": [
+          {
+            "feature": "Rahu_in_house_12",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Rahu",
+              "house": 12
+            }
+          },
+          {
+            "feature": "Ketu_in_house_12",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Ketu",
+              "house": 12
+            }
+          },
+          {
+            "feature": "Mars_in_house_7",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Mars",
+              "house": 7
+            }
+          },
+          {
+            "feature": "Rahu_in_house_7",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Rahu",
+              "house": 7
+            }
+          },
+          {
+            "feature": "Ketu_in_house_7",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Ketu",
+              "house": 7
+            }
+          },
+          {
+            "feature": "Saturn_in_house_7",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Saturn",
+              "house": 7
+            }
+          },
+          {
+            "feature": "Sun_in_house_7",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Sun",
+              "house": 7
+            }
+          },
+          {
+            "feature": "Moon_in_house_7",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Moon",
+              "house": 7
+            }
+          },
+          {
+            "feature": "aspect_Rahu_to_12th_house",
+            "original": {
+              "type": "aspect",
+              "from": "Rahu",
+              "to": "12th_house"
+            }
+          },
+          {
+            "feature": "aspect_Ketu_to_12th_house",
+            "original": {
+              "type": "aspect",
+              "from": "Ketu",
+              "to": "12th_house"
+            }
+          },
+          {
+            "feature": "aspect_Mars_to_12th_house",
+            "original": {
+              "type": "aspect",
+              "from": "Mars",
+              "to": "12th_house"
+            }
+          },
+          {
+            "feature": "aspect_Saturn_to_12th_house",
+            "original": {
+              "type": "aspect",
+              "from": "Saturn",
+              "to": "12th_house"
+            }
+          },
+          {
+            "feature": "aspect_Sun_to_12th_house",
+            "original": {
+              "type": "aspect",
+              "from": "Sun",
+              "to": "12th_house"
+            }
+          },
+          {
+            "feature": "aspect_Moon_to_12th_house",
+            "original": {
+              "type": "aspect",
+              "from": "Moon",
+              "to": "12th_house"
+            }
+          },
+          {
+            "feature": "aspect_Rahu_to_7th_house",
+            "original": {
+              "type": "aspect",
+              "from": "Rahu",
+              "to": "7th_house"
+            }
+          },
+          {
+            "feature": "aspect_Ketu_to_7th_house",
+            "original": {
+              "type": "aspect",
+              "from": "Ketu",
+              "to": "7th_house"
+            }
+          },
+          {
+            "feature": "aspect_Mars_to_7th_house",
+            "original": {
+              "type": "aspect",
+              "from": "Mars",
+              "to": "7th_house"
+            }
+          },
+          {
+            "feature": "aspect_Saturn_to_7th_house",
+            "original": {
+              "type": "aspect",
+              "from": "Saturn",
+              "to": "7th_house"
+            }
+          },
+          {
+            "feature": "aspect_Sun_to_7th_house",
+            "original": {
+              "type": "aspect",
+              "from": "Sun",
+              "to": "7th_house"
+            }
+          },
+          {
+            "feature": "aspect_Moon_to_7th_house",
+            "original": {
+              "type": "aspect",
+              "from": "Moon",
+              "to": "7th_house"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "4886a9d60851",
+        "name": "rule_4886a9d60851",
+        "conditions": [
+          {
+            "feature": "aspect_benefic_to_10th lord",
+            "original": {
+              "type": "aspect",
+              "from": "benefic",
+              "to": "10th lord"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "0bbec9b636f4",
+        "name": "rule_0bbec9b636f4",
+        "conditions": [
+          {
+            "feature": "10th lord_in_house_bereft of strength",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "10th lord",
+              "house": "bereft of strength"
+            }
+          },
+          {
+            "feature": "3rd lord_in_house_bereft of strength",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "3rd lord",
+              "house": "bereft of strength"
+            }
+          },
+          {
+            "feature": "9th lord_in_house_fall or combustion",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "9th lord",
+              "house": "fall or combustion"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "f575c7ff2408",
+        "name": "rule_f575c7ff2408",
+        "conditions": [],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "b9c56e8751be",
+        "name": "rule_b9c56e8751be",
+        "conditions": [
+          {
+            "feature": "lOth lord_in_house_10",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "lOth lord",
+              "house": 10
+            }
+          },
+          {
+            "feature": "lOth lord_in_house_auspicious",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "lOth lord",
+              "house": "auspicious"
+            }
+          },
+          {
+            "feature": "aspect_benefic_to_lOth lord",
+            "original": {
+              "type": "aspect",
+              "from": "benefic",
+              "to": "lOth lord"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "f89c523fefc4",
+        "name": "rule_f89c523fefc4",
+        "conditions": [
+          {
+            "feature": "Mars_in_house_2",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Mars",
+              "house": 2
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "d0d177936db8",
+        "name": "rule_d0d177936db8",
+        "conditions": [
+          {
+            "feature": "5th lord_in_house_2",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "5th lord",
+              "house": 2
+            }
+          },
+          {
+            "feature": "5th lord_dignity_strength_and_dignity",
+            "original": {
+              "type": "dignity",
+              "planet": "5th lord",
+              "state": "strength_and_dignity"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "358b0f75ac77",
+        "name": "rule_358b0f75ac77",
+        "conditions": [
+          {
+            "feature": "5th lord_in_house_9",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "5th lord",
+              "house": 9
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "6a40913840b0",
+        "name": "rule_6a40913840b0",
+        "conditions": [
+          {
+            "feature": "5th lord_in_house_10",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "5th lord",
+              "house": 10
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "1e151476b6f9",
+        "name": "rule_1e151476b6f9",
+        "conditions": [
+          {
+            "feature": "6th lord_in_house_9",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "6th lord",
+              "house": 9
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "e9acfaaa6706",
+        "name": "rule_e9acfaaa6706",
+        "conditions": [
+          {
+            "feature": "6th lord_in_house_10",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "6th lord",
+              "house": 10
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "aed2cf205770",
+        "name": "rule_aed2cf205770",
+        "conditions": [
+          {
+            "feature": "9th lord_in_house_10",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "9th lord",
+              "house": 10
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "6221e73fe9d1",
+        "name": "rule_6221e73fe9d1",
+        "conditions": [],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "455b20d82302",
+        "name": "rule_455b20d82302",
+        "conditions": [
+          {
+            "feature": "10th lord_in_house_6",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "10th lord",
+              "house": 6
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "d1d0c09ff4a2",
+        "name": "rule_d1d0c09ff4a2",
+        "conditions": [],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "a07661b33bf3",
+        "name": "rule_a07661b33bf3",
+        "conditions": [
+          {
+            "feature": "10th lord_in_house_10",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "10th lord",
+              "house": 10
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "0af298c457c5",
+        "name": "rule_0af298c457c5",
+        "conditions": [
+          {
+            "feature": "10th lord_in_house_12",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "10th lord",
+              "house": 12
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "112f714c592a",
+        "name": "rule_112f714c592a",
+        "conditions": [],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "9b3b5d905b6f",
+        "name": "rule_9b3b5d905b6f",
+        "conditions": [],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "bf83cb30128c",
+        "name": "rule_bf83cb30128c",
+        "conditions": [
+          {
+            "feature": "llth lord_in_house_11",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "llth lord",
+              "house": 11
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "cf62eb0f89c9",
+        "name": "rule_cf62eb0f89c9",
+        "conditions": [
+          {
+            "feature": "12th lord_in_house_10",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "12th lord",
+              "house": 10
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "4f5772e82ac1",
+        "name": "rule_4f5772e82ac1",
+        "conditions": [
+          {
+            "feature": "yoga_unknown",
+            "original": {
+              "type": "yoga",
+              "yoga_name": "Vyatipata",
+              "house": 9
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "e14434a4bc4b",
+        "name": "rule_e14434a4bc4b",
+        "conditions": [
+          {
+            "feature": "yoga_Pranapeda",
+            "original": {
+              "type": "yoga",
+              "name": "Pranapeda",
+              "planet": "Sun",
+              "house": 10
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      }
+    ],
+    "longevity": [
+      {
+        "rule_id": "7878b49e2e41",
+        "name": "rule_7878b49e2e41",
+        "conditions": [
+          {
+            "feature": "8th lord_in_house_angle",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "8th lord",
+              "house": "angle"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "9d102c6b4a83",
+        "name": "rule_9d102c6b4a83",
+        "conditions": [
+          {
+            "feature": "8th lord_in_house_1",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "8th lord",
+              "house": 1
+            }
+          },
+          {
+            "feature": "conjunction_unknown_unknown",
+            "original": {
+              "type": "conjunction",
+              "planet": "8th lord",
+              "with": "ascendant lord"
+            }
+          },
+          {
+            "feature": "conjunction_unknown_unknown",
+            "original": {
+              "type": "conjunction",
+              "planet": "8th lord",
+              "with": "malefic"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "8c2620eae5de",
+        "name": "rule_8c2620eae5de",
+        "conditions": [
+          {
+            "feature": "8th lord_in_house_8",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "8th lord",
+              "house": 8,
+              "additional_conditions": [
+                "with a malefic",
+                "with the ascendant lord"
+              ]
+            }
+          },
+          {
+            "feature": "Saturn_in_house_8",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Saturn",
+              "house": 8,
+              "additional_conditions": [
+                "with a malefic",
+                "with the ascendant lord"
+              ]
+            }
+          },
+          {
+            "feature": "10th lord_in_house_8",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "10th lord",
+              "house": 8,
+              "additional_conditions": [
+                "with a malefic planet",
+                "with the ascendant lord"
+              ]
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "6bc3b8721192",
+        "name": "rule_6bc3b8721192",
+        "conditions": [
+          {
+            "feature": "6th_lord_in_house_12",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "6th_lord",
+              "house": 12
+            }
+          },
+          {
+            "feature": "6th_lord_in_house_6",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "6th_lord",
+              "house": 6,
+              "additional_condition": "12th_lord_in_12th"
+            }
+          },
+          {
+            "feature": "6th_lord_in_house_1",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "6th_lord",
+              "house": 1
+            }
+          },
+          {
+            "feature": "12th_lord_in_house_8",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "12th_lord",
+              "house": 8
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "194e0c26ff0c",
+        "name": "rule_194e0c26ff0c",
+        "conditions": [
+          {
+            "feature": "L5_in_house_own_navamsa",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "L5",
+              "house": "own_navamsa"
+            }
+          },
+          {
+            "feature": "L5_in_house_own_rasi",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "L5",
+              "house": "own_rasi"
+            }
+          },
+          {
+            "feature": "L5_in_house_friendly_sign",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "L5",
+              "house": "friendly_sign"
+            }
+          },
+          {
+            "feature": "L8_in_house_own_navamsa",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "L8",
+              "house": "own_navamsa"
+            }
+          },
+          {
+            "feature": "L8_in_house_own_rasi",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "L8",
+              "house": "own_rasi"
+            }
+          },
+          {
+            "feature": "L8_in_house_friendly_sign",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "L8",
+              "house": "friendly_sign"
+            }
+          },
+          {
+            "feature": "L1_in_house_own_navamsa",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "L1",
+              "house": "own_navamsa"
+            }
+          },
+          {
+            "feature": "L1_in_house_own_rasi",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "L1",
+              "house": "own_rasi"
+            }
+          },
+          {
+            "feature": "L1_in_house_friendly_sign",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "L1",
+              "house": "friendly_sign"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "a1f676dccd78",
+        "name": "rule_a1f676dccd78",
+        "conditions": [
+          {
+            "feature": "Lagna Lord_in_house_angle",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Lagna Lord",
+              "house": "angle"
+            }
+          },
+          {
+            "feature": "8th Lord_in_house_angle",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "8th Lord",
+              "house": "angle"
+            }
+          },
+          {
+            "feature": "10th Lord_in_house_angle",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "10th Lord",
+              "house": "angle"
+            }
+          },
+          {
+            "feature": "Saturn_in_house_angle",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Saturn",
+              "house": "angle"
+            }
+          },
+          {
+            "feature": "Lagna Lord_in_house_trine",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Lagna Lord",
+              "house": "trine"
+            }
+          },
+          {
+            "feature": "8th Lord_in_house_trine",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "8th Lord",
+              "house": "trine"
+            }
+          },
+          {
+            "feature": "10th Lord_in_house_trine",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "10th Lord",
+              "house": "trine"
+            }
+          },
+          {
+            "feature": "Saturn_in_house_trine",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Saturn",
+              "house": "trine"
+            }
+          },
+          {
+            "feature": "Lagna Lord_in_house_11",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Lagna Lord",
+              "house": 11
+            }
+          },
+          {
+            "feature": "8th Lord_in_house_11",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "8th Lord",
+              "house": 11
+            }
+          },
+          {
+            "feature": "10th Lord_in_house_11",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "10th Lord",
+              "house": 11
+            }
+          },
+          {
+            "feature": "Saturn_in_house_11",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Saturn",
+              "house": 11
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "095b38ce7484",
+        "name": "rule_095b38ce7484",
+        "conditions": [
+          {
+            "feature": "8th_house_lord_dignity_fall",
+            "original": {
+              "type": "dignity",
+              "planet": "8th_house_lord",
+              "state": "fall"
+            }
+          },
+          {
+            "feature": "malefic_in_house_8",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "malefic",
+              "house": 8
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "b7edc0a59402",
+        "name": "rule_b7edc0a59402",
+        "conditions": [
+          {
+            "feature": "Rahu_in_house_5",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Rahu",
+              "house": 5
+            }
+          },
+          {
+            "feature": "Rahu_in_house_8",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Rahu",
+              "house": 8
+            }
+          },
+          {
+            "feature": "Rahu_in_house_8th lord",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Rahu",
+              "house": "8th lord"
+            }
+          },
+          {
+            "feature": "Ketu_in_house_5",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Ketu",
+              "house": 5
+            }
+          },
+          {
+            "feature": "Ketu_in_house_8",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Ketu",
+              "house": 8
+            }
+          },
+          {
+            "feature": "Ketu_in_house_8th lord",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Ketu",
+              "house": "8th lord"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "14af7083caa7",
+        "name": "rule_14af7083caa7",
+        "conditions": [
+          {
+            "feature": "ascendant_lord_dignity_exalted",
+            "original": {
+              "type": "dignity",
+              "planet": "ascendant_lord",
+              "state": "exalted"
+            }
+          },
+          {
+            "feature": "Moon_in_house_11",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Moon",
+              "house": 11
+            }
+          },
+          {
+            "feature": "Jupiter_in_house_10",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Jupiter",
+              "house": 10
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "f7da17e955e1",
+        "name": "rule_f7da17e955e1",
+        "conditions": [
+          {
+            "feature": "Jupiter_in_house_11",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Jupiter",
+              "house": 11
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "69dc0d409f24",
+        "name": "rule_69dc0d409f24",
+        "conditions": [
+          {
+            "feature": "Jupiter_in_house_10",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Jupiter",
+              "house": 10
+            }
+          },
+          {
+            "feature": "Moon_in_house_10",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Moon",
+              "house": 10
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "5c127da8dee3",
+        "name": "rule_5c127da8dee3",
+        "conditions": [
+          {
+            "feature": "9th lord_dignity_deep exaltation",
+            "original": {
+              "type": "dignity",
+              "planet": "9th lord",
+              "state": "deep exaltation"
+            }
+          },
+          {
+            "feature": "Venus_in_house_angle from Ascendant",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Venus",
+              "house": "angle from Ascendant"
+            }
+          },
+          {
+            "feature": "Jupiter_in_house_9th from Navamsa Ascendant",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Jupiter",
+              "house": "9th from Navamsa Ascendant"
+            }
+          }
+        ],
+        "weight": 0.9,
+        "positive_score": 0.95,
+        "negative_score": 0.22999999999999998,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "9f8593bdb7a0",
+        "name": "rule_9f8593bdb7a0",
+        "conditions": [
+          {
+            "feature": "8th lord_in_house_8",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "8th lord",
+              "house": 8
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "8c61b77a044a",
+        "name": "rule_8c61b77a044a",
+        "conditions": [
+          {
+            "feature": "8th lord_in_house_12",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "8th lord",
+              "house": 12
+            }
+          },
+          {
+            "feature": "malefic_in_house_12",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "malefic",
+              "house": 12
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      }
+    ],
+    "career/wealth": [
+      {
+        "rule_id": "d7ab87248629",
+        "name": "rule_d7ab87248629",
+        "conditions": [
+          {
+            "feature": "10th lord_dignity_exalted",
+            "original": {
+              "type": "dignity",
+              "planet": "10th lord",
+              "state": "exalted"
+            }
+          },
+          {
+            "feature": "aspect_Jupiter_to_10th lord",
+            "original": {
+              "type": "aspect",
+              "from": "Jupiter",
+              "to": "10th lord",
+              "aspect_type": "conjunction"
+            }
+          },
+          {
+            "feature": "9th lord_in_house_10",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "9th lord",
+              "house": 10
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      }
+    ],
+    "personality": [
+      {
+        "rule_id": "c3c137fee23e",
+        "name": "rule_c3c137fee23e",
+        "conditions": [
+          {
+            "feature": "5th lord_in_house_3",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "5th lord",
+              "house": 3
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "ce020161734b",
+        "name": "rule_ce020161734b",
+        "conditions": [
+          {
+            "feature": "6th lord_in_house_3",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "6th lord",
+              "house": 3
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      }
+    ],
+    "spiritual": [
+      {
+        "rule_id": "7354b09aa535",
+        "name": "rule_7354b09aa535",
+        "conditions": [
+          {
+            "feature": "Jupiter_dignity_exalted",
+            "original": {
+              "type": "dignity",
+              "planet": "Jupiter",
+              "state": "exalted"
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "2471fc40bca8",
+        "name": "rule_2471fc40bca8",
+        "conditions": [
+          {
+            "feature": "9th lord_in_house_11",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "9th lord",
+              "house": 11
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "243a02b72aab",
+        "name": "rule_243a02b72aab",
+        "conditions": [
+          {
+            "feature": "yoga_unknown",
+            "original": {
+              "type": "yoga",
+              "yoga_name": "Chapa",
+              "house": 9
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "96d18f7ed555",
+        "name": "rule_96d18f7ed555",
+        "conditions": [
+          {
+            "feature": "Dhwaja_in_house_9",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Dhwaja",
+              "house": 9
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      }
+    ],
+    "career/wealth/general": [
+      {
+        "rule_id": "36522ad1927b",
+        "name": "rule_36522ad1927b",
+        "conditions": [
+          {
+            "feature": "5th lord_in_house_11",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "5th lord",
+              "house": 11
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      },
+      {
+        "rule_id": "773bd3fcf660",
+        "name": "rule_773bd3fcf660",
+        "conditions": [],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      }
+    ],
+    "children": [
+      {
+        "rule_id": "5eb7c27ab55e",
+        "name": "rule_5eb7c27ab55e",
+        "conditions": [
+          {
+            "feature": "5th lord_in_house_12",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "5th lord",
+              "house": 12
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      }
+    ],
+    "health/general": [
+      {
+        "rule_id": "676f95b2df29",
+        "name": "rule_676f95b2df29",
+        "conditions": [
+          {
+            "feature": "6th lord_in_house_1",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "6th lord",
+              "house": 1
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      }
+    ],
+    "relationships": [
+      {
+        "rule_id": "36664c000f2e",
+        "name": "rule_36664c000f2e",
+        "conditions": [
+          {
+            "feature": "6th lord_in_house_6",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "6th lord",
+              "house": 6
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      }
+    ],
+    "career/wealth/marriage": [
+      {
+        "rule_id": "7bb9ed49820a",
+        "name": "rule_7bb9ed49820a",
+        "conditions": [
+          {
+            "feature": "7th lord_in_house_12",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "7th lord",
+              "house": 12
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      }
+    ],
+    "wealth/health": [
+      {
+        "rule_id": "9bf90940fe03",
+        "name": "rule_9bf90940fe03",
+        "conditions": [
+          {
+            "feature": "8th lord_in_house_2",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "8th lord",
+              "house": 2
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      }
+    ],
+    "wealth/longevity": [
+      {
+        "rule_id": "a950b3d17a11",
+        "name": "rule_a950b3d17a11",
+        "conditions": [
+          {
+            "feature": "8th lord_in_house_11",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "8th lord",
+              "house": 11
+            }
+          },
+          {
+            "feature": "aspect_malefic_to_8th lord",
+            "original": {
+              "type": "aspect",
+              "from": "malefic",
+              "to": "8th lord",
+              "condition": "conjunction"
+            }
+          },
+          {
+            "feature": "aspect_benefic_to_8th lord",
+            "original": {
+              "type": "aspect",
+              "from": "benefic",
+              "to": "8th lord",
+              "condition": "conjunction",
+              "alternative": true
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      }
+    ],
+    "career/wealth/education": [
+      {
+        "rule_id": "0d806f4e7fe1",
+        "name": "rule_0d806f4e7fe1",
+        "conditions": [],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      }
+    ],
+    "career/wealth/health": [
+      {
+        "rule_id": "6bed37d0c7b2",
+        "name": "rule_6bed37d0c7b2",
+        "conditions": [
+          {
+            "feature": "11th lord_in_house_3",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "11th lord",
+              "house": 3
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      }
+    ],
+    "career/wealth/health/marriage/spiritual/longevity/general": [
+      {
+        "rule_id": "e5ea68cbbd60",
+        "name": "rule_e5ea68cbbd60",
+        "conditions": [
+          {
+            "feature": "Saturn_in_house_5",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Saturn",
+              "house": 5
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      }
+    ],
+    "career/spiritual": [
+      {
+        "rule_id": "c46707e8634c",
+        "name": "rule_c46707e8634c",
+        "conditions": [
+          {
+            "feature": "yoga_unknown",
+            "original": {
+              "type": "yoga",
+              "yoga_name": "Vyatipata",
+              "house": 10
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      }
+    ],
+    "personality/spiritual": [
+      {
+        "rule_id": "a4ac5b734843",
+        "name": "rule_a4ac5b734843",
+        "conditions": [
+          {
+            "feature": "Dhwaja_in_house_4",
+            "original": {
+              "type": "planet_in_house",
+              "planet": "Dhwaja",
+              "house": 4
+            }
+          }
+        ],
+        "weight": 0.95,
+        "positive_score": 0.975,
+        "negative_score": 0.21500000000000002,
+        "source": "BPHS-Santhanam-Vol-1.pdf"
+      }
+    ]
+  },
+  "count": 209,
+  "by_topic": {
+    "general": 60,
+    "wealth": 28,
+    "expenses": 1,
+    "character/personality": 2,
+    "health": 13,
+    "family": 16,
+    "marriage": 30,
+    "property": 1,
+    "marriage/relationships": 1,
+    "career": 23,
+    "longevity": 14,
+    "career/wealth": 1,
+    "personality": 2,
+    "spiritual": 4,
+    "career/wealth/general": 2,
+    "children": 1,
+    "health/general": 1,
+    "relationships": 1,
+    "career/wealth/marriage": 1,
+    "wealth/health": 1,
+    "wealth/longevity": 1,
+    "career/wealth/education": 1,
+    "career/wealth/health": 1,
+    "career/wealth/health/marriage/spiritual/longevity/general": 1,
+    "career/spiritual": 1,
+    "personality/spiritual": 1
+  },
+  "generated_at": "2026-03-24T23:32:55.339444"
+}

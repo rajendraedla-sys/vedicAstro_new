@@ -1,0 +1,29 @@
+{
+  "chart_digest": {
+    "lagna": "Libra",
+    "lagna_lord": "Venus",
+    "moon_sign": "Cancer",
+    "moon_nakshatra": "Pushya",
+    "sun_sign": "Aries",
+    "planets": {
+      "Sun": {"sign": "Aries", "house": 7, "nakshatra": "Bharani"},
+      "Moon": {"sign": "Cancer", "house": 10, "nakshatra": "Pushya"},
+      "Mars": {"sign": "Capricorn", "house": 4, "nakshatra": "Uttara Ashadha"},
+      "Mercury": {"sign": "Pisces", "house": 6, "nakshatra": "Uttara Bhadrapada"},
+      "Jupiter": {"sign": "Aquarius", "house": 5, "nakshatra": "Dhanishta"},
+      "Venus": {"sign": "Taurus", "house": 8, "nakshatra": "Mrigashira"},
+      "Saturn": {"sign": "Scorpio", "house": 2, "nakshatra": "Anuradha"},
+      "Rahu": {"sign": "Virgo", "house": 12, "nakshatra": "Hasta"},
+      "Ketu": {"sign": "Pisces", "house": 6, "nakshatra": "Uttara Bhadrapada"}
+    },
+    "vimsottari_dasha": {
+      "current_maha_dasha": "Saturn",
+      "current_antar_dasha": "Venus",
+      "maha_dasha_start": "2019-05-15",
+      "maha_dasha_end": "2038-05-15"
+    }
+  },
+  "dob": "1990-05-15",
+  "name": "Rahul Kumar",
+  "gender": "male"
+}
